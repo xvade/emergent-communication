@@ -13,6 +13,9 @@
   does nothing). This trains the no-communication baseline pi_R0 for the
   reliance gain Delta = J(pi_R) - J(pi_R0); `aggregate.py` computes Delta
   from a comm run and a matched no-comm run.
+* `--freeze-sender` (with `--separate --fixed-roles`): agent 0, the sender, is
+  never updated. This is only useful when training starts from a trained
+  sender; `flip.py` does that through `train(rng, init_params)`.
 * Several seeds are trained in parallel with vmap (`--seeds`).
 
 Logged per update: success rate (correct pad / episodes), episode length, and
@@ -138,9 +141,18 @@ def make_train(cfg):
                           (rew, val, done), reverse=True)
     return adv, adv + val
 
-  def train(rng):
+  def train(rng, init_params=None):
+    """Train one seed.
+
+    init_params: optional starting parameters with the same structure as
+    init() returns, e.g. a trained sender stacked with another seed's
+    receiver (see flip.py). The optimizer state always starts fresh.
+    """
     rng, k_init, k_env = jax.random.split(rng, 3)
     params, opt = init(k_init)
+    if init_params is not None:
+      params = init_params
+      opt = jax.vmap(tx.init)(params) if sep else tx.init(params)
     obs, st = jax.vmap(env.reset)(jax.random.split(k_env, E))
 
     def update(carry, _):
@@ -171,7 +183,10 @@ def make_train(cfg):
       if sep:
         to_agent = lambda x: jnp.moveaxis(x, 2, 0).reshape((A, T * E) + x.shape[3:])
         batch = tuple(to_agent(x) for x in (tr["obs"], tr["act"], tr["logp"], adv, ret, tr["v"]))
+        old = params
         params, opt, losses = jax.vmap(ppo_update, in_axes=(0, 0, 0, None))(params, opt, batch, k_u)
+        if cfg.get("freeze_sender"):          # undo the update for agent 0 (the sender)
+          params = jax.tree.map(lambda n, o: n.at[0].set(o[0]), params, old)
         losses = losses.mean(0)
       else:
         flat = lambda x: x.reshape((T * E * A,) + x.shape[3:])
@@ -232,7 +247,8 @@ DEFAULTS = dict(
     total_steps=2e7, num_envs=512, num_steps=128, lr=3e-4, update_epochs=4,
     num_minibatches=8, gamma=0.99, gae_lambda=0.95, clip=0.2, ent_coef=0.01,
     vf_coef=0.5, max_grad_norm=0.5, exists_prob=0.5, max_steps=100,
-    separate=False, fixed_roles=False, no_comm=False, eval_steps=500,
+    separate=False, fixed_roles=False, no_comm=False, freeze_sender=False,
+    eval_steps=500,
 )
 
 

@@ -6,6 +6,8 @@
 | `test_toy_env.py` | 21 checks: no information leak, rooms can't see each other, rewards, comm timing, time limit, scripted solvability. |
 | `compare_lua.py` | Runs the same probes on the real Lua toy (Melting Pot container). |
 | `aggregate.py` | Pools seeds across runs: learned rate, J, Δ against the no-comm baseline, conventions, dips. |
+| `crossplay.py` | Plays every trained sender with every trained receiver; labels conventions. |
+| `flip.py` | Trains mismatched sender/receiver pairs to measure recovery after a convention flip. |
 | `ppo.py` | IPPO, fully jitted, seeds in parallel with vmap. Shared network (default) or `--separate` (one network per agent); random rooms (default) or `--fixed-roles`; `--no-comm` trains the no-communication baseline. Reports success, sender message rates by apple state, and success with the comm bit zeroed at evaluation ("ablation drop"). |
 
 Run from the repo root (each launcher is a Slurm job):
@@ -109,6 +111,77 @@ Reproduce: `sbatch agents/experiments/commsjax/sweep.sbatch`, then
 `python -m commsjax.aggregate agents/experiments/commsjax/results/sweep-<id>/*`.
 8 seeds per job fit on a 48 GB L40S and 16 run out of memory (9–15 untested).
 One GPU does about 150,000 env steps/s in total, so the sweep took 5.4 GPU-hours.
+
+## Cross-play and convention flips (plan E2, 2026-11-24)
+
+**Cross-play (job 43518970).** Every trained sender from the sweep played with
+every trained receiver, 512 episodes per pairing, no training. Seeds with
+separate networks and random roles count twice, once per room assignment, so
+there are 160 entries and the pairings aren't all independent. Each sender is
+labelled by the apple state in which it talks more, and each receiver by which
+of two scripted senders it succeeds with. The two labels agree for all 156
+entries whose own pair scores above 0.9 (35 "talk when the apple is there",
+121 "talk when it isn't").
+
+| Pairing | Pairings | Mean success (5%–95%) | Δ |
+|---|---|---|---|
+| Sender with its own receiver | 156 | 0.996 (0.973–1.000) | +0.496 |
+| Different seeds, same convention | 15,664 | 0.968 (0.768–1.000) | +0.468 |
+| Different seeds, opposite conventions | 8,456 | 0.062 (0.000–0.264) | −0.438 |
+
+* **Δ can be negative.** Every opposite-convention pairing scored below the
+  no-communication baseline of 0.5. A receiver that misreads the sender does
+  worse than one with no channel.
+* **Conventions mostly transfer across seeds and training setups.** Mean
+  same-convention success is between 0.92 and 0.99 for every combination of
+  sender setup and receiver setup. About 11% of same-convention pairings
+  score below 0.9. The weakest combinations are receivers trained with
+  separate networks and fixed roles reading senders from the other three
+  setups (0.92–0.94).
+* **The two collapsed seeds have an informative sender and a receiver that
+  ignores it.** Their own pairs score about 0.5, but their senders score 0.996
+  and 1.000 with other receivers of the matching convention. In the plan's
+  terms that is VoI near 0.5 and L near 0.5.
+* **The two seeds stuck at 0.74 work in one room assignment only.** The other
+  assignment scores 0.48–0.49, which confirms the 0.75 explanation above.
+
+**Recovery after a flip (job 43519179).** A trained receiver paired with a
+trained sender of the opposite convention is the state just after the sender
+flips its convention. Eight such pairs (separate networks, fixed roles, four
+per sender convention) were trained for 1e7 more steps in three ways. n = 8.
+
+| Mode | Success at the start | Reached 0.99 | Steps to 0.99 (range) |
+|---|---|---|---|
+| Sender frozen, trained receiver | 0.00 | 6/8 | 1.4e6–3.3e6 |
+| Sender frozen, new receiver | 0.49 | 8/8 | 0.8e6–1.2e6 |
+| Both keep learning | 0.00 | 6/8 | 1.2e6–9.2e6 |
+
+* **Retraining a mismatched receiver took longer than training a new one.**
+  Against the same frozen senders, the receivers that recovered needed
+  1.4e6–3.3e6 steps, and new receivers needed 0.8e6–1.2e6. This doesn't show
+  that the wrong reading itself is the cause: any converged network may be
+  slow to retrain. Retraining a converged no-communication receiver against
+  the same senders would separate the two.
+* **Two of eight trained receivers never fully recovered.** They stayed at
+  0.875 for the rest of the run. The same two pairs stalled in both mismatch
+  modes, but those modes share starting parameters and random keys, so that
+  isn't independent evidence. I haven't looked into why. 0.875 would fit a
+  failure in one of eight combinations of apple state and starting
+  orientation, which is untested.
+* **When both kept learning, the receiver usually adapted.** Of the 6 pairs
+  that recovered, the receiver changed its reading in 5 and the sender
+  changed its convention in 1. The other 2 never resolved.
+* **How this differs from a flip during training:** the runs start from the
+  mismatched pair with fresh optimizer state, not from a swap partway through
+  one run.
+
+Reproduce:
+
+```bash
+R=agents/experiments/commsjax/results
+sbatch agents/experiments/commsjax/crossplay.sbatch $R/sweep-<id>/*-comm-*
+sbatch agents/experiments/commsjax/flip.sbatch --crossplay $R/crossplay-<id> $R/sweep-<id>/separate-fixed-comm-*
+```
 
 **Ablation drop vs. Δ.** Zeroing the bit at evaluation on a pair trained with
 communication ("ablation drop") isn't the reliance gain Δ = J(π_R) − J(π_R0),
