@@ -16,10 +16,31 @@
 * `--freeze-sender` (with `--separate --fixed-roles`): agent 0, the sender, is
   never updated. This is only useful when training starts from a trained
   sender; `flip.py` does that through `train(rng, init_params)`.
+* `--random-sender Q` (with `--separate --fixed-roles --freeze-sender`):
+  agent 0's actions are replaced by a scripted sender that talks with
+  probability Q on every step, whatever the apple state. The receiver then
+  sees the bit change but can learn nothing from it. `flip.py` uses such
+  receivers as a control.
+* `--sender-bias B` (with `--fixed-roles`): the sender earns B extra whenever
+  the receiver enters the upper pad, right or wrong. The receiver's reward is
+  unchanged. This gives the sender a reason to lie. Use with
+  `--exists-prob 0.3`; the prediction is an honest sender for B < 1 and a
+  receiver that stops listening for B > 1 (agents/docs/experiment_plan.md,
+  experiment E3).
+* `--init RUN_DIR` starts every seed from the final parameters of an earlier
+  run (its params.pkl; `--seeds` is set to that run's seed count). Used to
+  switch the bonus on for pairs that already communicate.
+* `--checkpoints N` also saves the parameters at N evenly spaced points of
+  training (checkpoints.pkl; the last one equals the final parameters).
+  Updates that don't fill a whole interval are dropped, so pick N to divide
+  the number of updates. `voi.py --checkpoints` analyses the result.
 * Several seeds are trained in parallel with vmap (`--seeds`).
 
-Logged per update: success rate (correct pad / episodes), episode length, and
-how often the sender communicates when the apple is present vs. absent.
+Logged per update: success rate (correct pad / episodes), episode length,
+how often the sender communicates when the apple is present vs. absent, the
+share of episodes that end on the upper pad in each apple state
+(`upper_apple`, `upper_noapple`) and the share that time out. Without
+timeouts, success = p * upper_apple + (1 - p) * (1 - upper_noapple).
 After training, each seed is evaluated twice: normally, and with the comm bit
 zeroed in both players' observations. The difference is reported as
 `ablation_drop`. It is not the one-pager's Delta, which compares against a
@@ -43,7 +64,7 @@ import numpy as np
 import optax
 from flax.linen.initializers import constant, orthogonal
 
-from commsjax.toy_env import COMM, ToyCommsEnv
+from commsjax.toy_env import COMM, NOOP, ToyCommsEnv
 
 
 class ActorCritic(nn.Module):
@@ -62,8 +83,11 @@ class ActorCritic(nn.Module):
 
 
 def make_train(cfg):
+  if cfg.get("sender_bias", 0.0) and not cfg["fixed_roles"]:
+    raise ValueError("--sender-bias needs --fixed-roles (agent 0 must be the sender)")
   env = ToyCommsEnv(exists_prob=cfg["exists_prob"], max_steps=cfg["max_steps"],
-                    fixed_roles=cfg["fixed_roles"], comm_enabled=not cfg["no_comm"])
+                    fixed_roles=cfg["fixed_roles"], comm_enabled=not cfg["no_comm"],
+                    sender_bias=cfg.get("sender_bias", 0.0))
   E, T, A = cfg["num_envs"], cfg["num_steps"], env.num_agents
   num_updates = int(cfg["total_steps"] // (E * T))
   net = ActorCritic(env.num_actions)
@@ -141,6 +165,11 @@ def make_train(cfg):
                           (rew, val, done), reverse=True)
     return adv, adv + val
 
+  n_ckpt = int(cfg.get("checkpoints", 0))
+  per = num_updates // n_ckpt if n_ckpt else 0      # updates between checkpoints
+  if n_ckpt:
+    num_updates = n_ckpt * per
+
   def train(rng, init_params=None):
     """Train one seed.
 
@@ -164,13 +193,16 @@ def make_train(cfg):
         logits, v = policy(params, obs)
         pi = distrax.Categorical(logits=logits)
         act = pi.sample(seed=k_a)
+        if cfg.get("random_sender", 0.0) > 0:   # scripted sender: talk with probability Q
+          talk = jax.random.bernoulli(jax.random.fold_in(k_a, 1), cfg["random_sender"], (E,))
+          act = act.at[:, 0].set(jnp.where(talk, COMM, NOOP))
         logp = pi.log_prob(act)
         sender = jax.vmap(ToyCommsEnv.in_apple_room)(st)          # (E, A)
         nobs, nst, rew, done, info = jax.vmap(env.step)(jax.random.split(k_s, E), st, act)
         tr = dict(obs=obs, act=act, logp=logp, v=v, rew=rew,
                   done=jnp.broadcast_to(done[:, None], (E, A)).astype(jnp.float32),
                   ep_done=done, success=info["success"], ep_len=info["episode_length"],
-                  apple=info["apple"],
+                  apple=info["apple"], upper=info["upper"], entered=info["pad_entered"],
                   s_comm=jnp.sum((act == COMM) & sender, 1),
                   r_comm=jnp.sum((act == COMM) & ~sender, 1))
         return (nobs, nst, rng), tr
@@ -196,6 +228,8 @@ def make_train(cfg):
       d = tr["ep_done"].astype(jnp.float32)
       n_ep = d.sum()
       apple = tr["apple"].astype(jnp.float32)
+      ep_a, ep_n = d * apple, d * (1 - apple)       # finished episodes by apple state
+      upper = tr["upper"].astype(jnp.float32)
       m = dict(
           update=n_upd + 1,
           env_steps=(n_upd + 1) * T * E,
@@ -205,14 +239,29 @@ def make_train(cfg):
           sender_comm_apple=(tr["s_comm"] * apple).sum() / jnp.maximum(apple.sum(), 1),
           sender_comm_noapple=(tr["s_comm"] * (1 - apple)).sum() / jnp.maximum((1 - apple).sum(), 1),
           receiver_comm=tr["r_comm"].mean(),
+          upper_apple=(upper * ep_a).sum() / jnp.maximum(ep_a.sum(), 1),
+          upper_noapple=(upper * ep_n).sum() / jnp.maximum(ep_n.sum(), 1),
+          timeout=(d * (1 - tr["entered"])).sum() / jnp.maximum(n_ep, 1),
           loss=losses[0], pg_loss=losses[1], v_loss=losses[2], entropy=losses[3],
       )
       if cfg.get("print_every"):
         jax.debug.callback(_print_progress, m, cfg["print_every"])
       return (params, opt, obs, st, rng, n_upd + 1), m
 
-    (params, *_), metrics = jax.lax.scan(update, (params, opt, obs, st, rng, 0), None, num_updates)
-    return params, metrics
+    carry = (params, opt, obs, st, rng, 0)
+    if not n_ckpt:
+      (params, *_), metrics = jax.lax.scan(update, carry, None, num_updates)
+      return params, metrics
+
+    # With checkpoints: n_ckpt blocks of `per` updates; keep the parameters
+    # at the end of each block. Returns a third value, leaves (n_ckpt, ...).
+    def block(carry, _):
+      carry, m = jax.lax.scan(update, carry, None, per)
+      return carry, (m, carry[0])
+
+    (params, *_), (metrics, ckpts) = jax.lax.scan(block, carry, None, n_ckpt)
+    metrics = jax.tree.map(lambda x: x.reshape((n_ckpt * per,) + x.shape[2:]), metrics)
+    return params, metrics, ckpts
 
   def evaluate(params, rng, zero_comm, steps=cfg["eval_steps"]):
     obs, st = jax.vmap(env.reset)(jax.random.split(rng, E))
@@ -248,6 +297,7 @@ DEFAULTS = dict(
     num_minibatches=8, gamma=0.99, gae_lambda=0.95, clip=0.2, ent_coef=0.01,
     vf_coef=0.5, max_grad_norm=0.5, exists_prob=0.5, max_steps=100,
     separate=False, fixed_roles=False, no_comm=False, freeze_sender=False,
+    checkpoints=0, random_sender=0.0, sender_bias=0.0,
     eval_steps=500,
 )
 
@@ -262,7 +312,13 @@ def main():
   p.add_argument("--seeds", type=int, default=4)
   p.add_argument("--seed", type=int, default=0)
   p.add_argument("--out", default=None)
+  p.add_argument("--init", default=None, help="run directory whose params.pkl is the starting point")
   a = p.parse_args()
+  init = None
+  if a.init:
+    with open(os.path.join(a.init, "params.pkl"), "rb") as f:
+      init = pickle.load(f)
+    a.seeds = int(jax.tree.leaves(init)[0].shape[0])
   cfg = {k: getattr(a, k) for k in DEFAULTS}
   cfg["total_steps"] = float(cfg["total_steps"])
   print("devices:", jax.devices(), flush=True)
@@ -275,10 +331,13 @@ def main():
   keys = jax.random.split(jax.random.PRNGKey(a.seed), a.seeds)
 
   t0 = time.perf_counter()
-  train_v = jax.jit(jax.vmap(train)).lower(keys).compile()
+  args = (keys,) if init is None else (keys, init)
+  train_v = jax.jit(jax.vmap(train)).lower(*args).compile()
   print(f"compiled in {time.perf_counter() - t0:.1f}s; {num_updates} updates/seed", flush=True)
   t0 = time.perf_counter()
-  params, metrics = jax.block_until_ready(train_v(keys))
+  out = jax.block_until_ready(train_v(*args))
+  params, metrics = out[0], out[1]
+  ckpts = out[2] if cfg["checkpoints"] else None   # leaves (seeds, checkpoints, ...)
   dt = time.perf_counter() - t0
   total = num_updates * cfg["num_envs"] * cfg["num_steps"] * a.seeds
   print(f"trained in {dt:.1f}s -> {total / dt:,.0f} env steps/s across {a.seeds} seeds "
@@ -314,18 +373,29 @@ def main():
     r = dict(seed=a.seed, index=s, success=float(s_on[s]),
              success_comm_zeroed=float(s_off[s]),
              ablation_drop=float(s_on[s] - s_off[s]), episodes=int(n_on[s]),
-             train_success_last10=float(metrics["success"][s, -10:].mean()))
+             train_success_last10=float(metrics["success"][s, -10:].mean()),
+             upper_apple_last10=float(metrics["upper_apple"][s, -10:].mean()),
+             upper_noapple_last10=float(metrics["upper_noapple"][s, -10:].mean()),
+             timeout_last10=float(metrics["timeout"][s, -10:].mean()))
     results.append(r)
     print(json.dumps(r))
   learned = sum(r["success"] > 0.9 for r in results)
   print(f"seeds with success > 0.9: {learned}/{a.seeds}", flush=True)
 
+  # Env steps completed at each checkpoint (empty without --checkpoints).
+  spu = cfg["num_envs"] * cfg["num_steps"]
+  per = num_updates // cfg["checkpoints"] if cfg["checkpoints"] else 0
+  ckpt_steps = [(i + 1) * per * spu for i in range(cfg["checkpoints"])]
   if a.out:
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "metrics.npz"), "wb") as f:
       np.savez(f, **metrics)
     with open(os.path.join(a.out, "summary.json"), "w") as f:
-      json.dump(dict(config=cfg, seeds=a.seeds, train_s=dt, eval=results), f, indent=1)
+      json.dump(dict(config=cfg, seeds=a.seeds, init=a.init, train_s=dt, eval=results,
+                     checkpoint_steps=ckpt_steps), f, indent=1)
+    if ckpts is not None:
+      with open(os.path.join(a.out, "checkpoints.pkl"), "wb") as f:
+        pickle.dump(jax.device_get(ckpts), f)
     with open(os.path.join(a.out, "params.pkl"), "wb") as f:
       pickle.dump(jax.device_get(params), f)
     print("saved to", a.out)

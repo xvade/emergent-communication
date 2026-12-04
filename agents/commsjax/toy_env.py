@@ -95,19 +95,26 @@ class ToyCommsEnv:
   obs_shape = (VIEW_SIZE, VIEW_SIZE, NUM_CHANNELS)
 
   def __init__(self, exists_prob=0.5, reward=1.0, max_steps=100,
-               random_orientation=True, fixed_roles=False, comm_enabled=True):
+               random_orientation=True, fixed_roles=False, comm_enabled=True,
+               sender_bias=0.0):
     """fixed_roles=True puts agent 0 in the apple room every episode (sender)
     and agent 1 in the pad room (receiver). This is useful with separate
     networks. Default False matches the substrate (random rooms).
     comm_enabled=False removes the channel: the bit stays 0 and COMMUNICATE
     does nothing. Observation and action spaces are unchanged, so the same
-    network trains as a no-communication baseline."""
+    network trains as a no-communication baseline.
+    sender_bias=b adds b to the reward of the player in the apple room (the
+    sender) whenever the other player enters the upper pad, whether or not
+    that pad is correct. The receiver's reward and `success` don't change.
+    With b > 0 the two players' interests diverge: the sender wants the upper
+    pad chosen even when the apple is absent, so it has a reason to lie."""
     self.exists_prob = exists_prob
     self.reward = reward
     self.max_steps = max_steps
     self.random_orientation = random_orientation
     self.fixed_roles = fixed_roles
     self.comm_enabled = comm_enabled
+    self.sender_bias = sender_bias
     self._wall = jnp.asarray(_WALL)
     self._spawns = jnp.array(SPAWNS, dtype=jnp.int32)
     self._apple = jnp.array(APPLE_XY, dtype=jnp.int32)
@@ -167,8 +174,12 @@ class ToyCommsEnv:
         "episode_length": t,
         "apple": state.apple,
         "comm": comm,
+        "upper": jnp.any(on_upper),          # the episode ended on the upper pad
     }
     rewards = jnp.full((2,), r, dtype=jnp.float32)
+    if self.sender_bias:                     # bonus for the player in the apple room
+      bonus = self.sender_bias * jnp.any(on_upper) * self.in_apple_room(state)
+      rewards = rewards + bonus.astype(jnp.float32)
     return self.get_obs(new_state), new_state, rewards, done, info
 
   def step(self, key, state, actions):

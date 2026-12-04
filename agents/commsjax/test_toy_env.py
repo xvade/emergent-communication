@@ -151,5 +151,23 @@ check(rate > 0.99, "memoryless scripted pair solves it", f"success={rate:.4f} ov
 rate, n, ln = run_scripted(False)
 check(abs(rate - 0.5) < 0.03, "bit-ignoring receiver gets ~50%", f"success={rate:.4f} over {n} eps")
 
+# Sender bonus: paid to the player in the apple room only, for the upper pad only.
+env_b = T.ToyCommsEnv(fixed_roles=True, random_orientation=False, sender_bias=2.0)
+_, st_b = jax.vmap(env_b.reset)(jax.random.split(jax.random.PRNGKey(21), 64))
+ap = np.asarray(st_b.apple).astype(np.float32)
+up = jnp.tile(jnp.array([T.NOOP, T.FORWARD]), (64, 1))        # receiver faces north: one step to the upper pad
+_, _, rw, dn, inf = jax.vmap(env_b.step_env)(st_b, up)
+rw = np.asarray(rw)
+check(bool(np.all(dn)) and bool(np.all(inf["upper"])), "bonus test: forward enters the upper pad")
+check(np.allclose(rw[:, 1], ap) and np.allclose(rw[:, 0], ap + 2.0),
+      "upper pad: receiver gets the plain reward, sender gets reward + bias")
+back = jnp.tile(jnp.array([T.NOOP, T.BACKWARD]), (64, 1))
+_, st2, _, _, _ = jax.vmap(env_b.step_env)(st_b, back)
+_, _, rw, dn, inf = jax.vmap(env_b.step_env)(st2, back)
+rw = np.asarray(rw)
+check(bool(np.all(dn)) and not bool(np.any(inf["upper"])) and np.allclose(rw[:, 0], 1 - ap)
+      and np.allclose(rw[:, 1], 1 - ap), "lower pad: no bonus for either player")
+check(0 < ap.sum() < 64, "bonus test covers both apple states")
+
 print("\nALL PASSED" if not failed else f"\nFAILED: {failed}")
 sys.exit(1 if failed else 0)
