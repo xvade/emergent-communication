@@ -1,7 +1,10 @@
 """Cross-play: every trained sender with every trained receiver.
 
-This is experiment E2 in agents/docs/experiment_plan.md. It tests whether a
-receiver that misreads the sender does worse than one with no channel.
+It tests whether a receiver that misreads the sender does worse than one
+with no channel. Pairs trained separately often pick opposite "conventions"
+(which bit value means "apple"), and such a receiver reads the bit the wrong
+way round. (Background and results: agents/docs/experiment_plan.md,
+experiment E2.)
 
   python -m commsjax.crossplay RUN_DIR [RUN_DIR ...] --out DIR     # GPU job
   python -m commsjax.crossplay --analyze DIR                       # numpy only
@@ -113,21 +116,35 @@ def _map_n(f, trees):
           else f(*[t[k] for t in trees]) for k in t0}
 
 
-def run(a):
-  """Play all pairings on the GPU and save crossplay.npz and entries.json."""
+def make_play(exists_prob, episodes, seed, balanced=False, per_episode=False):
+  """Build the scoring function shared by cross-play, voi.py and diagnose.py.
+
+  Returns (play, policy_act, scripted_act):
+    play(sender_act, receiver_params, key) -> the FIELDS for one pairing,
+        over `episodes` starting states fixed by `seed`;
+        with per_episode=True it returns a dict of per-episode arrays instead
+        (success, length, entered, upper, apple, dir0 = starting orientations);
+    policy_act(params) -> a sender_act that samples from a trained network;
+    scripted_act(kind) -> a sender_act for SCRIPTED[kind].
+  The env has fixed roles: agent 0 is the sender, in the apple room.
+
+  balanced=True makes exactly round(episodes * exists_prob) of the starting
+  states have the apple, so the best score without a channel is exactly
+  max(p, 1 - p) on these states. With False the apple is drawn at random per
+  state, and that score is off by sampling noise (about 0.008 at 4,096
+  states), which shifts every Delta and VoI measured on them.
+  """
   import jax
   import jax.numpy as jnp
   import distrax
   from commsjax import toy_env as T
   from commsjax.ppo import ActorCritic
 
-  names, meta, S, R = load_entries(a.dirs)
-  N, E = len(names), a.episodes
-  print(f"{N} entries, {E} episodes per pair, devices: {jax.devices()}", flush=True)
-  env = T.ToyCommsEnv(exists_prob=a.exists_prob, fixed_roles=True)
+  E = episodes
+  env = T.ToyCommsEnv(exists_prob=exists_prob, fixed_roles=True)
   net = ActorCritic(env.num_actions)
   apple_ch, comm_ch = T.CHANNELS.index("apple"), T.CHANNELS.index("comm_bit")
-  reset_keys = jax.random.split(jax.random.PRNGKey(a.seed), E)
+  reset_keys = jax.random.split(jax.random.PRNGKey(seed), E)
 
   def logits(p, obs):
     return net.apply(p, obs)[0].logits
@@ -145,6 +162,10 @@ def run(a):
     counted (`over` marks envs whose first episode has ended).
     """
     obs, st = jax.vmap(env.reset)(reset_keys)
+    if balanced:   # positions and orientations don't depend on the apple
+      st = st._replace(apple=jnp.arange(E) < round(E * exists_prob))
+      obs = jax.vmap(env.get_obs)(st)
+    dir0 = st.dir
     z = jnp.zeros((E,))
     init = (obs, st, key, jnp.zeros((E,), bool), z, z, z, z, z)
 
@@ -167,8 +188,11 @@ def run(a):
       return (nobs, nst, key, over | done, succ, length, upper, msg, talk), None
 
     (_, st, _, over, succ, length, upper, msg, talk), _ = jax.lax.scan(f, init, None, env.max_steps)
-    ap = st.apple.astype(jnp.float32)
+    ap = st.apple.astype(jnp.float32)   # step_env never resets, so this is the starting apple state
     timeout = (length >= env.max_steps) & (succ == 0) & (upper == 0)
+    if per_episode:
+      return dict(success=succ, length=length, timeout=timeout, upper=upper, msg=msg,
+                  talk=talk, apple=st.apple, dir0=dir0)
     cond = lambda x, w: (x * w).sum() / jnp.maximum(w.sum(), 1)   # mean of x where w = 1
     # Talk rate = COMMUNICATE actions / steps, pooled over episodes in that apple state.
     return jnp.stack([succ.mean(), length.mean(), timeout.mean(),
@@ -177,14 +201,27 @@ def run(a):
                       (talk * ap).sum() / jnp.maximum((length * ap).sum(), 1),
                       (talk * (1 - ap)).sum() / jnp.maximum((length * (1 - ap)).sum(), 1)])
 
+  policy_act = lambda sp: (lambda o, k: distrax.Categorical(logits=logits(sp, o)).sample(seed=k))
+  scripted_act = lambda kind: (lambda o, k: scripted_action(kind, o))
+  return play, policy_act, scripted_act
+
+
+def run(a):
+  """Play all pairings on the GPU and save crossplay.npz and entries.json."""
+  import jax
+  import jax.numpy as jnp
+
+  names, meta, S, R = load_entries(a.dirs)
+  N, E = len(names), a.episodes
+  print(f"{N} entries, {E} episodes per pair, devices: {jax.devices()}", flush=True)
+  play, policy_act, scripted_act = make_play(a.exists_prob, E, a.seed)
+
   # A "row" is one sender against all N receivers.
   def learned_row(sp, key):
-    act = lambda o, k: distrax.Categorical(logits=logits(sp, o)).sample(seed=k)
-    return jax.vmap(lambda rp, k: play(act, rp, k))(R, jax.random.split(key, N))
+    return jax.vmap(lambda rp, k: play(policy_act(sp), rp, k))(R, jax.random.split(key, N))
 
   def scripted_row(kind, key):
-    act = lambda o, k: scripted_action(kind, o)
-    return jax.vmap(lambda rp, k: play(act, rp, k))(R, jax.random.split(key, N))
+    return jax.vmap(lambda rp, k: play(scripted_act(kind), rp, k))(R, jax.random.split(key, N))
 
   # Senders run one after another (lax.map) to bound memory; receivers in parallel (vmap).
   keys = jax.random.split(jax.random.PRNGKey(a.seed + 1), N + len(SCRIPTED))

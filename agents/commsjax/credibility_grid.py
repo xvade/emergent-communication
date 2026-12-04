@@ -1,4 +1,9 @@
-"""The credibility rule on trained gridworld pairs (theory check T2).
+"""Does the rule "stop listening when the measured gain is clearly too low"
+work on episodes of real trained pairs?
+
+The rule and its guarantee are result P5 in agents/docs/theory.md, which
+calls this check T2. The measured gain is the receiver's success rate while
+listening minus what it would get by ignoring the sender.
 
   python -m commsjax.credibility_grid --crossplay XPLAY_DIR --out DIR RUN_DIR [RUN_DIR ...]
 

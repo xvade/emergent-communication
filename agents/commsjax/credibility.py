@@ -4,6 +4,17 @@
   python -m commsjax.credibility strategic --out DIR    # T4
   python -m commsjax.credibility flip      --out DIR    # T3
 
+The receiver keeps a running estimate of its gain from listening (Delta: its
+success rate while listening minus what it would get by ignoring the sender)
+and stops listening when the estimate is clearly too low. T1, T3 and T4 are
+the names agents/docs/theory.md gives these checks:
+  T1 coverage   how often the estimate's margin of error misses the true
+                gain, and how fast a harmful sender is dropped (result P5)
+  T4 strategic  how much a sender that knows the rule can lie before it is
+                dropped, and what that pays it (result T6)
+  T3 flip       how fast the rule notices a sender whose signal turns
+                harmful partway through (result P7)
+
 numpy only; no gridworld and no neural networks. Each command prints a table
 and writes <command>.json (and a figure for `strategic`) to DIR.
 
