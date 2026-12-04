@@ -8,7 +8,7 @@ lists its status and the experiment that checks it. Written 2026-11-29.
 | # | Result | Proof | Checked by |
 |---|---|---|---|
 | P1 | Δ = VoI − L, and L is the receiver's best-response gap | Proven | E1 (README) |
-| P2 | In the binary game the receiver's equilibrium Δ is a step in the bias b | Proven | E3 will test it |
+| P2 | In the binary game the receiver's equilibrium Δ is a step in the bias b | Proven | E3 pilot: the time average of Δ matches, but pairs above b = 1 cycle and are not in the equilibrium |
 | P3 | L is bounded by how wrongly the receiver models the sender | Proven; novelty unchecked | — |
 | P4 | Mutual information bounds VoI and Δ but not their sign | Proven; novelty unchecked | E1's failing senders |
 | P5 | An anytime-valid credibility estimate, and a rule with guarantees | Proven | T1, T2 |
@@ -52,7 +52,7 @@ Credibility is the pair (Δ̂ₙ, wₙ).
 **Relation to the gridworld toy.** The binary game keeps the toy's information
 structure (only the sender sees the apple) and drops movement, orientation and
 the time limit. The toy's channel is one bit per step; a receiver with memory
-could pool it over steps. The bonus b is not implemented in the toy yet (E3).
+could pool it over steps. The bonus b is the toy's `sender_bias` option (E3).
 
 ---
 
@@ -75,7 +75,10 @@ to be the optimum over Π₀, not an imperfectly trained baseline. The result
 doesn't use the one-shot structure, so it holds for the full gridworld.
 
 **In the toy.** Δ lies in [−0.5, 0.5] at p = 0.5 and in [−0.7, 0.3] at
-p = 0.3. E2 measured −0.438 for opposite conventions at p = 0.5.
+p = 0.3. E2 measured −0.438 for opposite conventions at p = 0.5. In E3
+(b > 1, p = 0.3) L arises in two ways within one run: the receiver follows a
+signal with VoI = 0 (L = −Δ ≈ 0.2), and the receiver ignores a signal with
+VoI = 0.27 (L ≈ 0.27).
 
 ## P2. Equilibrium benchmark
 
@@ -178,7 +181,7 @@ p = 0.5 any information has value.
 **Check.** One of E1's failing senders talks in 16% of steps with the apple
 and 25% without. For a one-step reading, I(θ; m) ≈ 0.009 bits, the sandwich
 gives 0.0045 ≤ VoI ≤ 0.056, the exact one-step VoI is 0.045, and E1 measured
-0.042.
+0.032 (0.042 before the scores were recomputed on balanced starting states).
 
 **Scope.** Items 1–3 need a binary state and 0–1 payoff. "Listening" here is
 I(m; a), a correlation; Lowe et al. measure causal influence.
