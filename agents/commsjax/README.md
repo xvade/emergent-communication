@@ -38,12 +38,21 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `cycle.py` | With a bonus above 1 a pair cycles between trust and exploitation. Labels each saved point of such a run with its phase and shows where the loss L comes from in each. Reads `voi.py --checkpoints` outputs; numpy and matplotlib only. |
 | `bias.py` | How Δ depends on the sender's bonus b: Δ, upper-pad rates and the lowest Δ during training, per bonus value. numpy and matplotlib only. |
 | `credibility.py`, `credibility_grid.py` | Numerical checks of the theory notes: the running estimate of Δ, the threshold rule and flip detection, in a gridless version of the game and on recorded episodes of trained pairs. |
+| `forage_env.py` | A second game, not a Melting Pot port: two or more agents collect apples on a 40×40 torus and send each other an integer (0–15 by default) every step. One agent can be made slow, and the apple rate can change from episode to episode. Its header comment gives the rules. `forage_ppo.py` trains on it; `ppo.py` and the analysis scripts are for the toy only. |
+| `test_forage_env.py` | Checks for the foraging game: every step of random episodes against a loop-based numpy version of the rules (2, 3 and 4 agents, a slow agent, one-bit messages), plus spawns, wrapping, shared apples, message timing and order, the slow agent's steps, the apple-rate distribution and episode length. |
+| `forage_ppo.py` | IPPO for the foraging game, feed-forward or, with `--lstm`, with an LSTM before the heads. Shared network (default) or `--separate`; `--no-comm` trains without the channel; the grid, view, eating square, episode length, number of agents (`--num-agents`), number of messages (`--vocab`), slow agent (`--slow-every`) and apple-rate spread (`--apple-spread`) are flags. Reports each agent's apples per episode as trained, with the received messages swapped between episodes, with them removed, and with random actions. |
+| `test_forage_ppo.py` | Checks for that trainer: the update's forward pass reproduces the values and log-probabilities stored during the rollout, for both networks, shared and separate, and with 3 and 4 agents; the network tells the messages apart; the evaluation's message swap and removal do what they say. |
+| `forage_aggregate.py` | Summarises `forage_ppo.py` runs and compares runs with and without the channel. Reads the first, one-bit runs too. numpy only. |
 | `ppo.py` | IPPO, fully jitted, seeds in parallel with vmap. Shared network (default) or `--separate` (one network per agent); random rooms (default) or `--fixed-roles`; `--no-comm` trains the no-communication baseline. Reports success, sender message rates by apple state, and success with the comm bit zeroed at evaluation ("ablation drop"). |
 
 Run from the repo root (each launcher is a Slurm job):
 
 ```bash
 sbatch agents/experiments/commsjax/test.sbatch            # env checks, CPU, ~2 min
+sbatch agents/experiments/commsjax/test_forage.sbatch     # foraging env and trainer checks, CPU, ~15 min
+sbatch agents/experiments/commsjax/forage_exp1.sbatch     # foraging, feed-forward, 40x40 game (settings in the file's header)
+sbatch agents/experiments/commsjax/forage_exp2.sbatch     # foraging, LSTM, 20x20 game with 300-step episodes
+bash agents/experiments/commsjax/forage_suite.sh          # both of those on 5 games, with and without the channel: 20 GPU jobs
 sbatch agents/experiments/commsjax/compare_lua.sbatch     # vs. Lua toy, CPU, ~4 min
 sbatch agents/experiments/commsjax/train.sbatch --seeds 8 [--separate] [--fixed-roles] [--no-comm]
 sbatch agents/experiments/commsjax/sweep.sbatch           # 2x2 sweep + baselines, ~5.5 GPU-hours
@@ -698,4 +707,291 @@ sbatch --time=01:15:00 $T --separate --fixed-roles --exists-prob 0.3 --seeds 8 \
 sbatch --time=05:00:00 --mem=48G $V --checkpoints $R/<training job id> --min-steps 1e7 \
        --replicates 1 --extra-receivers $R/<bonus-0 job id>      # about 2.5 h on an L40S
 python -m commsjax.cycle --out $R/cycle $R/voi-<job id>           # light; no GPU
+```
+
+## Foraging game: the channel makes no measurable difference in either experiment (2026-12-05)
+
+A second game, separate from the toy and from experiments E1–E7. Two agents
+collect apples on a torus and send each other one bit per step
+(`forage_env.py` has the rules). Rewards are individual: an agent is paid for
+the apples it eats itself.
+
+**Note added 2026-12-06.** These four runs used the first version of the
+code, in which a message was one bit. The code now sends integers (next
+section), and three things differ from what is described here:
+
+* The launchers pass `--vocab 16` and run on `gpu-rtx6k`. The nearest
+  setting to these runs is `--vocab 2`, which has not been rerun.
+* The network takes the messages in after the convolutions. In the one-bit
+  code they were planes of the view.
+* The evaluation swaps the received messages between episodes. In the
+  one-bit code it set the received bit to 0.
+
+One result below also needs a correction. The intervals in this section
+draw each run's seeds separately. Compared seed by seed, which the next
+section does, experiment 1's return is lower with the channel in 7 of the 8
+seeds: −0.12 (−0.17 to −0.05). So "all three intervals include 0" holds only
+for the intervals as computed here.
+
+The one-bit code was never committed. A copy is in
+`agents/experiments/commsjax/results/forage-bit-code-snapshot/`, which git
+ignores and which the scrubbed filesystem deletes after about 21 days
+without use.
+
+| | Experiment 1 (`forage_exp1.sbatch`) | Experiment 2 (`forage_exp2.sbatch`) |
+|---|---|---|
+| Network | feed-forward | LSTM (128 units) |
+| Grid | 40×40 | 20×20 |
+| View | 7×7 | 5×5 |
+| Eating square | 3×3 | the agent's own cell |
+| Episode length | 50 steps | 300 steps |
+| Apples per episode | 320 on average | 80 on average |
+
+Both use 20% apples, a visible other agent, one shared network and
+`forage_ppo.py`'s defaults. Five settings differ between them, so a
+difference between the two can't be put down to any one of them.
+
+Each experiment was run with the channel and with `--no-comm`, 8 seeds at
+2e7 steps each (jobs 43877670–43877673). The numbers are from the evaluation
+after training, 2048 episodes per seed: mean over seeds [lowest, highest
+seed]. Return is apples per episode per agent. `clear_step` is the step at
+which the last apple is eaten.
+
+| | With the channel | Without it | Difference (95% bootstrap interval over the 8 seeds) |
+|---|---|---|---|
+| Experiment 1, return | 46.78 [46.39, 47.09] | 46.90 [46.62, 47.09] | −0.12 (−0.29 to +0.06) |
+| Experiment 2, return | 40.00 [39.86, 40.10] | 40.01 [39.87, 40.10] | 0.00 (−0.08 to +0.08) |
+| Experiment 2, `clear_step` | 163.1 [157.0, 170.7] | 161.5 [157.1, 164.3] | +1.5 (−1.4 to +4.6) |
+
+Random actions return 11.5 in experiment 1. In experiment 2 they return 17.9
+and never empty the map.
+
+* **Agents trained with the channel do no better than agents trained
+  without it.** All three intervals include 0. Any effect of the channel is
+  below about 0.3 apples (under 1%) in experiment 1 and below about 5 steps
+  (3%) in experiment 2. With 8 seeds a bootstrap interval tends to come out
+  too narrow.
+* **Experiment 1's agents don't react to the bit.** Setting the received
+  bit to 0 at evaluation changes the return by −0.12 to +0.11 per seed.
+  Random play, which is the same in every seed, varies as much from one
+  evaluation to the next (11.43 to 11.60).
+* **In experiment 2 the bit has no consistent effect.** Setting it to 0
+  changes `clear_step` by −3.8 to +4.7 steps per seed, under 3%, slower in
+  5 seeds and faster in 2. There is no measure here of how much
+  `clear_step` varies between two evaluations of one policy, so these
+  changes can't be told from noise.
+* Each agent sends 1 on about half of its steps. Whether the bit carries
+  any information about what the sender sees was not measured.
+* **In experiment 2 the return is fixed by the game.** The agents empty the
+  map at about step 162 of 300, so the two returns add up to the 80 apples
+  and each agent gets 40. `clear_step` is the measure there. Averaged over
+  seeds it fell from 195 at 2e6 steps to 164 at 1.2e7 and 161 at 2e7.
+  About 0.1 apples per episode are still left at step 300, with and without
+  the channel. So at most one episode in ten ends before the map is empty,
+  and those count as 300.
+* **Experiment 1 had nearly stopped improving**: 46.2 at 1e7 steps, 46.6 at
+  1.8e7 and 46.7 at 2e7 (training returns, with the channel).
+* An earlier test of experiment 2 with 400-step episodes and 3e6 steps
+  (job 43876574) emptied the map more slowly with the bit set to 0 in 7 of 8
+  seeds. The full runs don't show that: 5 of 8 seeds, by at most 4.7 steps.
+
+What these runs don't cover:
+
+* One setting of everything else: one shared network for both agents, one
+  set of PPO hyperparameters, rewards multiplied by 0.1 for the learner
+  (not compared with 1.0).
+* The feed-forward network was not run on experiment 2's game, nor the LSTM
+  on experiment 1's, so nothing here says what the LSTM adds.
+* The feed-forward agents can't tell how much of the episode is left.
+
+Speed on one L40S, 8 seeds together: 391,000 env steps/s for experiment 1
+(6.8 minutes of training, 15.9 GiB of GPU memory) and 245,000–252,000 for
+experiment 2 (about 11 minutes, 3.0 GiB).
+
+Reproduce. With today's code the first four commands run the nearest
+setting, not these runs (see the note at the top of this section):
+
+```bash
+S=agents/experiments/commsjax
+sbatch $S/forage_exp1.sbatch --vocab 2; sbatch $S/forage_exp1.sbatch --vocab 2 --no-comm
+sbatch $S/forage_exp2.sbatch --vocab 2; sbatch $S/forage_exp2.sbatch --vocab 2 --no-comm
+R=$S/results     # name the four runs: forage-exp* also matches test runs
+python -m commsjax.forage_aggregate $R/forage-exp1-43877670 $R/forage-exp1-43877672 \
+    $R/forage-exp2-43877671 $R/forage-exp2-43877673          # numpy only
+```
+
+## Foraging with messages 0–15, 3 and 4 agents, a slow agent and a varying apple rate: the agents ignore the messages in all of them (2026-12-06)
+
+The foraging game of the previous section with one change throughout and
+three options. Throughout: each agent now sends an integer from 0 to 15 every
+step instead of a bit (`--vocab 16`). Each option was run on its own, as a
+single change from the two-agent game. The flags can be combined, but no
+combination was run.
+
+| Game | Flag | What changes |
+|---|---|---|
+| 2 agents | none | The previous section's two experiments with messages 0–15. |
+| 3 agents, 4 agents | `--num-agents 3`, `--num-agents 4` | Each agent receives the last message of every other agent, always in the same order, which is also the order of the other agents' marks in its view. An apple inside the eating squares of k agents pays each of them 1/k. |
+| Slow agent | `--slow-every 2` | Agent 0 moves only on every second step. It eats and sends on every step. Each agent is told its own speed and whether it can move this step, not the other's. |
+| Varying apple rate | `--apple-spread 0.15` | Each episode draws its apple rate uniformly between 5% and 35%. The mean is 20% as before. The agents are not told the rate. |
+
+Each game was run as experiment 1 and as experiment 2 (the table in the
+previous section), with the channel and with `--no-comm`: 20 runs of 8 seeds
+at 2e7 steps (jobs 43884218–43884237, submitted by `forage_suite.sh`). The
+numbers are from the evaluation after training, 2048 episodes per seed: mean
+over seeds [lowest, highest seed]. The difference is with the channel minus
+without it. Its interval is a 95% bootstrap over the 8 seeds, taken seed by
+seed, because seed i of both runs is evaluated from the same random numbers.
+
+Experiment 1 (feed-forward, 40×40, 50 steps). Return is apples per episode
+per agent:
+
+| Game | With the channel | Without it | Difference | Seeds higher with the channel |
+|---|---|---|---|---|
+| 2 agents | 46.58 [46.48, 46.85] | 46.76 [46.65, 46.94] | −0.17 (−0.24 to −0.10) | 0 of 8 |
+| 3 agents | 44.90 [44.76, 45.02] | 44.89 [44.72, 44.99] | +0.01 (−0.04 to +0.06) | 5 of 8 |
+| 4 agents | 42.80 [42.65, 42.91] | 42.79 [42.61, 42.87] | +0.01 (−0.05 to +0.07) | 5 of 8 |
+| Slow agent | 35.89 [35.79, 35.95] | 35.86 [35.73, 36.09] | +0.03 (−0.04 to +0.09) | 6 of 8 |
+| Varying apple rate | 45.19 [45.00, 45.73] | 45.19 [44.96, 45.57] | 0.00 (−0.10 to +0.09) | 4 of 8 |
+
+Experiment 2 (LSTM, 20×20, 300 steps). `clear_step` is the step at which the
+last apple is eaten, so lower is better:
+
+| Game | With the channel | Without it | Difference | Seeds slower with the channel |
+|---|---|---|---|---|
+| 2 agents | 163.3 [159.1, 167.9] | 162.3 [156.1, 169.5] | +1.0 (−3.5 to +5.2) | 5 of 8 |
+| 3 agents | 113.3 [108.0, 117.3] | 112.3 [110.1, 114.8] | +0.9 (−1.4 to +3.4) | 4 of 8 |
+| 4 agents | 84.0 [80.8, 86.8] | 84.0 [81.4, 86.2] | 0.0 (−2.0 to +2.2) | 3 of 8 |
+| Slow agent | 205.1 [199.0, 208.6] | 203.8 [196.1, 208.7] | +1.3 (−1.7 to +4.8) | 4 of 8 |
+| Varying apple rate | 173.0 [167.4, 180.9] | 172.2 [165.3, 180.0] | +0.8 (−1.9 to +3.9) | 4 of 8 |
+
+How the agents trained with the channel react when the messages they receive
+are changed at evaluation. "Swapped": each agent gets the messages sent in
+another episode, so what it hears has nothing to do with its own episode.
+"Removed": it gets "no message" on every step, which in training happened
+only on the first step of an episode. Change from the evaluation as trained,
+mean over seeds [lowest, highest seed]:
+
+| Game | Exp. 1 return, swapped | Exp. 1 return, removed | Exp. 2 `clear_step`, swapped | Exp. 2 `clear_step`, removed |
+|---|---|---|---|---|
+| 2 agents | −0.02 [−0.05, +0.02] | −0.01 [−0.04, +0.02] | −0.5 [−3.2, +1.6] | +1.6 [−0.3, +3.5] |
+| 3 agents | −0.03 [−0.06, 0.00] | −0.01 [−0.04, +0.03] | −0.3 [−2.1, +1.7] | +1.4 [+0.3, +3.7] |
+| 4 agents | +0.01 [−0.05, +0.05] | +0.02 [−0.06, +0.07] | 0.0 [−1.8, +1.4] | +1.3 [−1.9, +4.4] |
+| Slow agent | +0.01 [−0.04, +0.04] | 0.00 [−0.03, +0.03] | +0.5 [−1.7, +1.4] | +1.5 [−0.2, +4.2] |
+| Varying apple rate | −0.02 [−0.07, +0.01] | −0.01 [−0.04, +0.03] | +0.5 [−2.0, +2.5] | +3.2 [+1.0, +5.0] |
+
+* **The channel does not help in any of the ten pairs.** Nine of the ten
+  intervals include 0. A gain from the channel, if there is one, is below
+  about 0.1 apples per agent (0.2%) in experiment 1 and below about 3.5
+  steps (1% to 2.5%) in experiment 2. With 8 seeds a bootstrap interval
+  tends to come out too narrow.
+* **In the two-agent game of experiment 1 the agents with the channel
+  collect 0.17 fewer apples (0.4%), in all 8 seeds.** The one-bit runs of
+  the previous section show the same when compared seed by seed: −0.12
+  (−0.17 to −0.05), lower in 7 of 8 seeds. The other four games of
+  experiment 1 don't show it (0.00 to +0.03). The cause was not looked for.
+* **The agents ignore what the messages say.** Swapping the messages changes
+  the return in experiment 1 by at most 0.07 in any seed of any game. In
+  experiment 2 it changes `clear_step` by −3.2 to +2.5 steps per seed, and
+  by −0.5 to +0.5 on average over seeds; the agents get slower in 21 of the
+  40 seeds.
+* **Experiment 2's agents do react to getting no message at all.**
+  `clear_step` goes up by 1.3 to 3.2 steps on average (about 1% to 2%), in
+  35 of the 40 seeds. The swap is the yardstick for evaluation noise that
+  the previous section lacked: on average it moves `clear_step` by at most
+  0.5 steps, and it slows 21 of the 40 seeds. Single seeds overlap (swap
+  −3.2 to +2.5, removal −1.9 to +5.0), so the reaction shows in the average
+  and the count, not in any one seed. The agents react to an input they met
+  only on the first step of an episode. They don't use the messages.
+  Experiment 1's agents show no such reaction (−0.01 to +0.02).
+* **Every agent sends all 16 messages about equally often**: 3.98 to 3.99 of
+  4 bits. No agent of any seed sends a message on less than 3.6% or more
+  than 10.9% of its steps. Whether a message depends on what its sender sees
+  was not measured.
+* The new runs without the channel agree with the one-bit code's: 46.76
+  against 46.90 apples in experiment 1, 162.3 against 161.5 steps in
+  experiment 2. So the change of network (below) moved the results by little
+  or nothing.
+
+What the changes did to the game, with and without the channel alike:
+
+* **More agents.** In experiment 1 each agent collects less (46.6, 44.9,
+  42.8 apples with 2, 3, 4 agents) while together they eat more of the
+  apples (29%, 42%, 53%). In experiment 2 the map is empty after 163, 113,
+  84 steps. That is 327, 340 and 336 steps summed over the agents, so the
+  time falls almost in proportion to the number of agents.
+* **Shared apples stay rare**, so the 1/k rule hardly matters: 0.1, 0.3, 0.5
+  apples per episode in experiment 1 (of about 320) and 0.8, 1.0, 1.4 in
+  experiment 2 (of about 80) with 2, 3, 4 agents.
+* **Slow agent.** In experiment 1 the slow agent collects 24.6 apples and
+  the other 47.2, against 46.6 each when both are fast. In experiment 2 the
+  slow agent gets 25.6 of the 80 apples and the other 54.3, and the map is
+  empty at step 205 instead of 163.
+* **Varying apple rate.** The return in experiment 1 is 45.2 instead of
+  46.6, and the map in experiment 2 is empty at step 173 instead of 163. The
+  seeds differ more than in the other games (experiment 2's return runs from
+  39.5 to 40.6) because each seed's evaluation draws its own apple rates.
+  Both runs of a pair draw the same ones, which is why the difference is
+  taken seed by seed.
+* In experiment 2 the return is still fixed by the game: the agents empty
+  the map, so each gets 80 apples divided by the number of agents on average
+  (40.0, 26.7, 20.0). Under 0.15 apples per episode are left at step 300 in
+  every run.
+* Experiment 1 had nearly stopped improving (2 agents: 46.3 at 1e7 steps,
+  46.5 at 2e7; slow agent: 35.4, 35.9). `clear_step` in experiment 2 was
+  still falling slowly (4 agents: 87 at 1e7 steps, 83 to 86 at 2e7; slow
+  agent: 215, then 205 to 208). These are training figures, the lower of
+  each pair with the channel.
+
+What changed in the code since the one-bit runs:
+
+* An action is a move and a message together: 5 × 16 = 80 actions from one
+  softmax.
+* The network puts the view (apples and the other agents' marks) through the
+  two convolutions. The agent's position, its speed, whether it can move and
+  the received messages (one-hot, all zeros for "no message") join after
+  them. With everything as planes of the view, as in the one-bit code, 4
+  agents did not fit in the 24 GB of an RTX 6000.
+
+What these runs don't cover:
+
+* **No run shows that another agent's information could help in these
+  games.** Nothing here gave an agent the others' views directly, which
+  would give the best a channel could do. Without it these results can't
+  tell "there is nothing worth saying" from "independent PPO did not learn
+  to say it".
+* Messages 0–15 only. One bit (`--vocab 2`) was not rerun with the new
+  network.
+* One change at a time: 3 agents of which one is slow, for example, was not
+  run.
+* One slow speed (half), with the slow agent always agent 0 of a shared
+  network. One range of apple rates, drawn per episode. Training runs at
+  different fixed rates (`--apple-prob`) were not made.
+* The limits of the previous section still hold: one set of PPO
+  hyperparameters, one shared network, rewards multiplied by 0.1.
+
+Speed on one Quadro RTX 6000 (24 GB), 8 seeds together. The times are for
+training; a job takes 1 to 2 minutes more. These don't compare with the L40S
+figures of the previous section, which is a faster card and ran the one-bit
+code.
+
+| | Experiment 1 | Experiment 2 |
+|---|---|---|
+| 2 agents | 116,000–118,000 env steps/s, 23 min, 15.9 GiB | 101,000–113,000 env steps/s, 24–26 min, 2.5 GiB |
+| 3 agents | 73,000–74,000, 36–37 min, 18.2 GiB | 71,000–79,000, 34–38 min, 4.1 GiB |
+| 4 agents | 53,000–55,000, 49–50 min, 13.2–16.5 GiB | 59,000–63,000, 42–46 min, 5.9 GiB |
+
+With 4 agents experiment 1 runs out of memory on this card unless JAX takes
+the GPU's memory in one block at the start. The launchers set that
+(`XLA_PYTHON_CLIENT_PREALLOCATE`, `XLA_PYTHON_CLIENT_MEM_FRACTION`).
+
+Reproduce:
+
+```bash
+S=agents/experiments/commsjax
+bash $S/forage_suite.sh          # 20 GPU jobs, 5 at a time, about 2.5 hours in all
+R=$S/results     # name the 20 runs: forage-exp* also matches test runs
+python -m commsjax.forage_aggregate \
+    $R/forage-exp1-438842{18,19,22,23,26,27,30,31,34,35} \
+    $R/forage-exp2-438842{20,21,24,25,28,29,32,33,36,37}     # numpy only
 ```
