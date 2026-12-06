@@ -1,0 +1,94 @@
+{
+  "step": 10,
+  "episodes": 1024,
+  "rows": [
+    {
+      "seed": 0,
+      "env_steps": 199950336,
+      "changed_fraction": 0.9091796875,
+      "move_tv": 0.0065986476838588715,
+      "move_tv_if_changed": 0.007257803343236446,
+      "apples_natural": 80.671875,
+      "apples_replaced": 80.630859375,
+      "overlap_natural": 17.5546875,
+      "overlap_replaced": 17.5908203125
+    },
+    {
+      "seed": 1,
+      "env_steps": 199950336,
+      "changed_fraction": 0.923828125,
+      "move_tv": 0.010523820295929909,
+      "move_tv_if_changed": 0.011391534470021725,
+      "apples_natural": 78.517578125,
+      "apples_replaced": 78.455078125,
+      "overlap_natural": 20.0556640625,
+      "overlap_replaced": 20.09765625
+    },
+    {
+      "seed": 2,
+      "env_steps": 199950336,
+      "changed_fraction": 0.8076171875,
+      "move_tv": 0.029910137876868248,
+      "move_tv_if_changed": 0.03703504055738449,
+      "apples_natural": 85.7919921875,
+      "apples_replaced": 85.775390625,
+      "overlap_natural": 12.1279296875,
+      "overlap_replaced": 12.1494140625
+    },
+    {
+      "seed": 3,
+      "env_steps": 199950336,
+      "changed_fraction": 0.9228515625,
+      "move_tv": 0.014335446059703827,
+      "move_tv_if_changed": 0.01553385891020298,
+      "apples_natural": 82.791015625,
+      "apples_replaced": 82.7275390625,
+      "overlap_natural": 16.08203125,
+      "overlap_replaced": 16.0966796875
+    },
+    {
+      "seed": 4,
+      "env_steps": 199950336,
+      "changed_fraction": 0.923828125,
+      "move_tv": 0.006650673691183329,
+      "move_tv_if_changed": 0.007199037820100784,
+      "apples_natural": 77.91796875,
+      "apples_replaced": 77.822265625,
+      "overlap_natural": 18.9951171875,
+      "overlap_replaced": 19.103515625
+    },
+    {
+      "seed": 5,
+      "env_steps": 199950336,
+      "changed_fraction": 0.9287109375,
+      "move_tv": 0.015251679345965385,
+      "move_tv_if_changed": 0.016422417014837265,
+      "apples_natural": 80.6865234375,
+      "apples_replaced": 80.611328125,
+      "overlap_natural": 17.416015625,
+      "overlap_replaced": 17.478515625
+    },
+    {
+      "seed": 6,
+      "env_steps": 199950336,
+      "changed_fraction": 0.939453125,
+      "move_tv": 0.018614845350384712,
+      "move_tv_if_changed": 0.01981455273926258,
+      "apples_natural": 80.9130859375,
+      "apples_replaced": 80.7978515625,
+      "overlap_natural": 17.7998046875,
+      "overlap_replaced": 17.857421875
+    },
+    {
+      "seed": 7,
+      "env_steps": 199950336,
+      "changed_fraction": 0.861328125,
+      "move_tv": 0.010897232219576836,
+      "move_tv_if_changed": 0.012651663273572922,
+      "apples_natural": 84.212890625,
+      "apples_replaced": 84.08203125,
+      "overlap_natural": 14.5048828125,
+      "overlap_replaced": 14.6240234375
+    }
+  ]
+}

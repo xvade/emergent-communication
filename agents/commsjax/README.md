@@ -1138,3 +1138,41 @@ R=$S/results
 python -m commsjax.forage_aggregate $R/forage-exp3-43895785 $R/forage-exp3-43895787      # the long pair
 python -m commsjax.forage_aggregate $R/forage-exp3-43895607 $R/forage-exp3-43895608      # the short pair
 ```
+
+## Foraging experiment 3: one message has a small effect on the next move
+
+We reran the hidden-position game with eight seeds starting at seed 1000
+and saved 41 snapshots per seed, including initialization. A smoke test
+checked that saving snapshots leaves the trainer's metrics and final
+parameters unchanged on a short run.
+
+At each snapshot, the agent plays normally up to step 10. We replace one
+message sent to agent 0 with a message from another episode at the same
+step. Its recurrent state and other observations stay fixed. The response
+is half the sum of the absolute changes in next-move probabilities.
+
+| Training steps | Move probability shifted | Apples per round, natural messages |
+| --- | ---: | ---: |
+| 20M | 0.51 points | 72.0 |
+| 100M | 0.87 points | 76.3 |
+| 200M | 1.15 points | 80.9 |
+
+The effect of replacing one message on the final apple count was small.
+This test isolates an individual message at one step. The swaps through
+the whole episode in the preceding section measure a different effect.
+Saved replay data also include how often each message appeared and the
+receiver's subsequent reward, for the cross-game forecast.
+
+Reproduce from the repo root. Set `SJ_ENV` to the JAX environment used for the run.
+
+```sh
+X=agents/experiments/commsjax/forage_listening
+sbatch "$X/train.sbatch"
+PYTHONPATH=agents "$SJ_ENV/bin/python" "$X/probe.py" --run "$RUN_DIR" --out response.json
+```
+
+Training job 574423 on Tillicum took 30:48; the checkpoint replay 574425
+took 00:15. Replay 574746 repeated it with the natural message and reward
+counts saved (00:18). Klone job 43898534 applied the probe to the final
+policies from 43895785 (00:30).
+[Code and replay scores](../experiments/commsjax/forage_listening/)

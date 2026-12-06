@@ -186,6 +186,13 @@ def make_train(cfg):
   lstm, sep, stagger = cfg["lstm"], cfg["separate"], not cfg["no_stagger"]
   H = cfg["hidden"] if lstm else 1          # width of the carry (a dummy without the LSTM)
   num_updates = int(cfg["total_steps"] // (E * T))
+  n_ckpt = cfg.get("checkpoints", 0)
+  if n_ckpt and not 2 <= n_ckpt <= num_updates + 1:
+    raise ValueError("checkpoints must be in [2, updates + 1], including initialization")
+  checkpoint_updates = np.linspace(0, num_updates, n_ckpt, dtype=np.int32)
+  snapshot_slots = np.full(num_updates + 1, -1, dtype=np.int32)
+  snapshot_slots[checkpoint_updates] = np.arange(n_ckpt)
+  snapshot_slots = jnp.asarray(snapshot_slots)
   net = ActorCritic(env.num_actions, env.vocab, lstm=lstm, hidden=cfg["hidden"],
                     use_view=env.see_apples or env.see_other,
                     grid=(env.width, env.height) if cfg["pos_onehot"] else ())
@@ -386,9 +393,27 @@ def make_train(cfg):
         jax.debug.callback(_print_progress, m, cfg["print_every"])
       return (params, opt, loop, rng, n_upd + 1), m
 
-    (params, *_), metrics = jax.lax.scan(
-        update, (params, opt, start(k_start), rng, 0), None, num_updates)
-    return params, metrics
+    initial = (params, opt, start(k_start), rng, 0)
+    if not n_ckpt:
+      (params, *_), metrics = jax.lax.scan(update, initial, None, num_updates)
+      return params, metrics
+
+    snapshots = jax.tree.map(
+        lambda x: jnp.zeros((n_ckpt,) + x.shape, x.dtype).at[0].set(x), params)
+
+    def record(carry, _):
+      training, snapshots = carry
+      training, metrics = update(training, None)
+      slot = snapshot_slots[training[-1]]
+      snapshots = jax.lax.cond(
+          slot >= 0,
+          lambda saved: jax.tree.map(lambda buf, p: buf.at[slot].set(p), saved, training[0]),
+          lambda saved: saved, snapshots)
+      return (training, snapshots), metrics
+
+    ((params, *_), snapshots), metrics = jax.lax.scan(
+        record, (initial, snapshots), None, num_updates)
+    return params, metrics, snapshots
 
   def ablate(obs, mode):
     """Change the messages in packed observations, leaves (E, A, ...).
@@ -470,7 +495,9 @@ def make_train(cfg):
     return gv.max(), gl.max(), tr["reset"][1:].sum(), jnp.abs(batch["carry0"][1]).max()
 
   return SimpleNamespace(train=train, evaluate=evaluate, replay_gap=replay_gap,
-                         pack=pack, ablate=ablate, num_updates=num_updates, env=env)
+                         pack=pack, ablate=ablate, num_updates=num_updates, env=env,
+                         checkpoint_updates=checkpoint_updates, policy=policy,
+                         zero_carry=zero_carry)
 
 
 def _per_agent(x, d=2):
@@ -497,7 +524,7 @@ DEFAULTS = dict(
     num_agents=2, vocab=16, slow_every=1, apple_spread=0.0,
     no_wrap=False, hide_apples=False, pos_onehot=False,
     lstm=False, hidden=128, separate=False, no_stagger=False,
-    eval_episodes=4,
+    eval_episodes=4, checkpoints=0,
 )
 
 
@@ -531,7 +558,8 @@ def main():
   compile_s = time.perf_counter() - t0
   print(f"compiled in {compile_s:.1f}s; {num_updates} updates/seed", flush=True)
   t0 = time.perf_counter()
-  params, metrics = jax.block_until_ready(train_v(keys))
+  output = jax.block_until_ready(train_v(keys))
+  params, metrics = output[:2]
   dt = time.perf_counter() - t0
   total = num_updates * cfg["num_envs"] * cfg["num_steps"] * a.seeds
   print(f"trained in {dt:.1f}s -> {total / dt:,.0f} env steps/s across {a.seeds} seeds "
@@ -592,9 +620,15 @@ def main():
       np.savez(f, **metrics)
     with open(os.path.join(a.out, "summary.json"), "w") as f:
       json.dump(dict(config=cfg, seeds=a.seeds, compile_s=compile_s, train_s=dt,
-                     steps_per_s=total / dt, peak_gpu_gib=peak, eval=results), f, indent=1)
+                     steps_per_s=total / dt, peak_gpu_gib=peak,
+                     checkpoint_steps=(t.checkpoint_updates * cfg["num_envs"] *
+                                       cfg["num_steps"]).tolist(),
+                     eval=results), f, indent=1)
     with open(os.path.join(a.out, "params.pkl"), "wb") as f:
       pickle.dump(jax.device_get(params), f)
+    if cfg["checkpoints"]:
+      with open(os.path.join(a.out, "checkpoints.pkl"), "wb") as f:
+        pickle.dump(jax.device_get(output[2]), f)
     print("saved to", a.out)
 
 
