@@ -11,8 +11,11 @@ networks), on a tiny two-agent game:
 * For the LSTM, the same replay with the episode-start flags moved one step
   no longer matches, so the replay check does depend on them.
 * A few updates of training and the evaluation run and give finite numbers.
-The same on three more games: 3 agents, 4 agents with a slow one, and an
-apple rate that changes from episode to episode.
+The same on four more games: 3 agents, 4 agents with a slow one, an apple
+rate that changes from episode to episode, and a small version of the third
+experiment's game (walls, an apple on every cell, nothing in the view), on
+which the evaluation's counts of visited and shared cells must account for
+every apple.
 Then the network's handling of messages, the two ways the evaluation changes
 the messages, the evaluation's random-action return on the default game
 (about 11.5 per agent, as test_forage_env.py measures), a 3x3 map, which any
@@ -130,6 +133,40 @@ check(np.all(np.abs(rand["msg_hist"] - 1 / 3) < 0.03) and np.all(rand["msg_ent"]
 t, params, metrics, ev = run(dict(BIG, apple_spread=0.15), "apple rate 5% to 35%")
 check(t.env.apple_spread == 0.15, "--apple-spread reaches the env")
 accounted(ev, "apple rate 5% to 35%", 36, 1.0)
+
+# --- the third experiment's game: walls, every cell an apple, nothing visible ---
+BLIND = dict(BIG, height=4, width=5, apple_prob=1.0, view_radius=0, eat_radius=0, max_steps=12,
+             no_wrap=True, hide_apples=True, hide_other=True, pos_onehot=True, lstm=True,
+             eval_episodes=12)
+t, params, metrics, ev = run(BLIND, "walls, nothing visible, LSTM")
+check(not t.env.wrap and not t.env.see_apples and not t.env.see_other,
+      "--no-wrap, --hide-apples and --hide-other reach the env")
+p0 = params["params"]
+check("Conv_0" not in p0 and p0["Dense_0"]["kernel"].shape == (4 + 5 + 4 + 4, 128),
+      "nothing visible: no convolutions; the dense layer takes 4 scalars, 5 + 4 numbers for the position and 4 for the message",
+      str(sorted(p0)) + " " + str(p0["Dense_0"]["kernel"].shape))
+for name, e in (("as trained", ev), ("random actions", numpy(jax.jit(t.evaluate)(params, key, 0, 1.0)))):
+  eaten = e["visited"].sum() - e["overlap"]
+  check(abs(eaten - (20 - e["left"])) < 1e-3 and abs(eaten - e["ret"].sum()) < 1e-3
+        and np.all(e["visited"] <= 12) and 0 <= e["overlap"] <= e["visited"].min(),
+        f"walls, nothing visible, {name}: cells visited by either agent = apples eaten = 20 - apples left",
+        f"visited {np.round(e['visited'], 2)}, both {e['overlap']:.2f}, eaten {e['ret'].sum():.2f}, left {e['left']:.2f}")
+t2 = P.make_train(dict(BLIND, pos_onehot=False, total_steps=128 * 24))
+k = jax.jit(t2.train)(key)[0]["params"]["Dense_0"]["kernel"].shape
+check(k == (4 + 4, 128), "without --pos-onehot the position goes in as the two scalars only", str(k))
+
+# The one-hot position: every cell of the three experiments' grids, with the
+# x / width and y / height the env computes, lands on its own column and row.
+for w, h in ((10, 10), (20, 20), (40, 40), (5, 4), (7, 3)):
+  e = P.ForageCommsEnv(height=h, width=w, view_radius=0)
+  cells = np.array([(x, y) for y in range(h) for x in range(w)], np.int32)
+  st = jax.vmap(lambda c: e.reset(key)[1]._replace(pos=jnp.stack([c, c])))(jnp.asarray(cells))
+  vec = jax.vmap(e.get_obs)(st)[:, 0, 0, 0, 2:]            # pos_x, pos_y, ... of agent 0
+  hot = np.asarray(P.pos_onehot(vec, w, h))
+  check(hot.shape == (w * h, w + h) and np.all(hot.sum(1) == 2)
+        and np.array_equal(hot[:, :w].argmax(1), cells[:, 0])
+        and np.array_equal(hot[:, w:].argmax(1), cells[:, 1]),
+        f"one-hot position on a {w}x{h} grid: every cell maps to its own column and row")
 
 # --- messages in the network ------------------------------------------------
 # Five observations that differ only in the message: none, 0, 1, 2, 3.

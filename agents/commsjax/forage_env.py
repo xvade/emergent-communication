@@ -5,7 +5,9 @@ Lua version to compare it with.
 
 * Grid: `height` x `width` cells (40 x 40) on a torus. Moving off one edge
   brings an agent back on the opposite edge, and views and eating wrap the
-  same way.
+  same way. With `wrap=False` the grid has walls instead: a move into the
+  edge leaves the agent where it is, an eating square is cut off at the
+  edge, and the cells of a view that lie outside the grid are empty.
 * Apples: at reset every cell holds an apple with probability p,
   independently. Apples never come back within an episode. p is `apple_prob`
   (0.2) in every episode by default. With `apple_spread` s > 0, each episode
@@ -32,10 +34,12 @@ Lua version to compare it with.
 * Episode: exactly `max_steps` (50) steps. Nothing ends it early.
 * Observation: (num_agents, V, V, C) float32 with V = 2 * `view_radius` + 1
   (7) and C = 2 * num_agents + 3. The view is centred on the agent, is not
-  rotated (row 0 is north), and wraps round the torus. "Other j" below is
-  the agent j places after this one, agent (i + j) mod num_agents for agent
-  i, with j = 1 .. num_agents - 1. The channels, `env.channels`, in order:
-    apple        1 where the cell holds an apple
+  rotated (row 0 is north), and wraps round the torus unless wrap=False.
+  "Other j" below is the agent j places after this one, agent
+  (i + j) mod num_agents for agent i, with j = 1 .. num_agents - 1. The
+  channels, `env.channels`, in order:
+    apple        1 where the cell holds an apple. All 0 with
+                 `see_apples=False`.
     other_j      1 on other j's cell when that cell is inside the view (the
                  centre cell if it stands on this agent's cell). All 0 with
                  `see_other=False`.
@@ -50,8 +54,8 @@ Lua version to compare it with.
   The first `env.num_plain` channels are everything before msg_1.
   An agent is never given another agent's coordinates. It sees another
   agent only while that agent is inside the view.
-* If the grid is narrower than the view, a cell shows up in the view more
-  than once.
+* If the grid is narrower than the view and wraps, a cell shows up in the
+  view more than once.
 
 Actions: one integer in [0, 5 * vocab) = move * vocab + message.
   move:    0 STAY, 1 NORTH (y - 1), 2 EAST (x + 1), 3 SOUTH (y + 1), 4 WEST (x - 1)
@@ -109,18 +113,22 @@ class State(NamedTuple):
 
 
 class ForageCommsEnv:
-  """Foraging on a torus. All methods are pure and jit/vmap friendly."""
+  """Foraging on a torus, or on a walled grid with wrap=False. All methods
+  are pure and jit/vmap friendly."""
 
   def __init__(self, height=40, width=40, apple_prob=0.2, view_radius=3,
                eat_radius=1, reward=1.0, max_steps=50, comm_enabled=True,
                see_other=True, num_agents=2, vocab=16, slow_every=1,
-               apple_spread=0.0):
+               apple_spread=0.0, wrap=True, see_apples=True):
     """comm_enabled=False removes the channel: every agent receives -1 (no
     message) whatever is sent. Observation and action spaces are unchanged,
     so the same network trains as a no-communication baseline.
     see_other=True (the default) marks the other agents' cells in the view
     when they are in range. False leaves those channels empty; the
-    observation shape is the same either way."""
+    observation shape is the same either way. see_apples=False does the
+    same to the apple channel. With both False an agent is given only its
+    own position, can_move, speed and the messages.
+    wrap=False puts walls round the grid."""
     if num_agents < 2 or vocab < 1 or slow_every < 1:
       raise ValueError("need num_agents >= 2, vocab >= 1 and slow_every >= 1")
     if not 0.0 <= apple_prob - apple_spread <= apple_prob + apple_spread <= 1.0:
@@ -138,6 +146,8 @@ class ForageCommsEnv:
     self.num_agents = num_agents
     self.vocab = vocab
     self.slow_every = slow_every
+    self.wrap = wrap
+    self.see_apples = see_apples
     self.num_actions = NUM_MOVES * vocab
     self.view_size = 2 * view_radius + 1
     self.channels = channel_names(num_agents)
@@ -165,18 +175,22 @@ class ForageCommsEnv:
 
   # ------------------------------------------------------------------- step
   def _covered(self, p):
-    """(H, W) bool: cells within eat_radius of position p on the torus."""
+    """(H, W) bool: cells within eat_radius of position p, round the torus
+    if the grid wraps."""
     dx = jnp.abs(self._xs - p[0])
-    dx = jnp.minimum(dx, self.width - dx)
     dy = jnp.abs(self._ys - p[1])
-    dy = jnp.minimum(dy, self.height - dy)
+    if self.wrap:
+      dx = jnp.minimum(dx, self.width - dx)
+      dy = jnp.minimum(dy, self.height - dy)
     return (dy[:, None] <= self.eat_radius) & (dx[None, :] <= self.eat_radius)
 
   def step_env(self, state, actions):
     actions = actions.astype(jnp.int32)
     move, msg = decode_action(actions, self.vocab)
     can_move = (state.t % self._period) == 0             # (N,)
-    pos = (state.pos + _DELTA[jnp.where(can_move, move, STAY)]) % self._size
+    pos = state.pos + _DELTA[jnp.where(can_move, move, STAY)]
+    # Off the edge: round to the other side, or stopped by the wall.
+    pos = pos % self._size if self.wrap else jnp.clip(pos, 0, self._size - 1)
 
     cover = jax.vmap(self._covered)(pos)                 # (N, H, W)
     n_cover = jnp.sum(cover, axis=0)                     # (H, W) squares over each cell
@@ -196,6 +210,7 @@ class ForageCommsEnv:
         "shared": jnp.sum(state.apples & (n_cover >= 2)),  # apples in two or more squares
         "apples_left": jnp.sum(apples),
         "sent": sent,                        # message each agent sent; -1 if the channel is off
+        "pos": pos,                          # (N, 2) where each agent stands and eats this step
     }
     return self.get_obs(new_state), new_state, rewards, done, info
 
@@ -211,13 +226,21 @@ class ForageCommsEnv:
     n = self.num_agents
     p = state.pos[a]
     shape = (self.view_size, self.view_size)
-    ys = (p[1] + self._view_off) % self.height           # grid row of each view row
-    xs = (p[0] + self._view_off) % self.width
+    ys = p[1] + self._view_off                           # grid row of each view row
+    xs = p[0] + self._view_off
+    if self.wrap:
+      ys, xs = ys % self.height, xs % self.width
+      apple = state.apples[ys[:, None], xs[None, :]]
+    else:                                                # rows and columns off the grid are empty
+      inside = (((ys >= 0) & (ys < self.height))[:, None]
+                & ((xs >= 0) & (xs < self.width))[None, :])
+      apple = inside & state.apples[jnp.clip(ys, 0, self.height - 1)[:, None],
+                                    jnp.clip(xs, 0, self.width - 1)[None, :]]
     full = lambda v: jnp.full(shape, v, jnp.float32)
-    planes = [state.apples[ys[:, None], xs[None, :]].astype(jnp.float32)]
+    planes = [apple.astype(jnp.float32) if self.see_apples else jnp.zeros(shape, jnp.float32)]
     for j in range(1, n):
       o = state.pos[(a + j) % n]
-      if self.see_other:
+      if self.see_other:                # a row or column off the grid matches no agent
         planes.append(((ys == o[1])[:, None] & (xs == o[0])[None, :]).astype(jnp.float32))
       else:
         planes.append(jnp.zeros(shape, jnp.float32))

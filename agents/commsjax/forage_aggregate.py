@@ -10,7 +10,9 @@ two runs that started from the same --seed is evaluated on the same episodes).
 
 Returns are apples per episode per agent. `clear_step` is the step at which
 the last apple is eaten (the episode length if apples were left). `eaten` is
-the share of an episode's apples that were eaten.
+the share of an episode's apples that were eaten. Newer runs also have
+`visited`, the number of different cells an agent stood on in an episode, and
+`overlap`, the number of cells two or more agents stood on.
 
 How the messages are changed depends on the age of the run. Runs made with
 integer messages have them swapped between envs (`comm_swapped` in
@@ -28,7 +30,8 @@ import numpy as np
 # setting existed is taken to have used.
 GAME = dict(height=None, width=None, apple_prob=None, view_radius=None, eat_radius=None,
             max_steps=None, hide_other=None, lstm=None, hidden=None, separate=None,
-            total_steps=None, num_agents=2, vocab=2, slow_every=1, apple_spread=0.0)
+            total_steps=None, num_agents=2, vocab=2, slow_every=1, apple_spread=0.0,
+            no_wrap=False, hide_apples=False, pos_onehot=False)
 
 
 def load(run):
@@ -50,14 +53,23 @@ def load(run):
               clear=col("clear_step"), clear_chg=col(f"clear_step_{changed}"),
               clear_none=col("clear_step_comm_removed"), clear_rand=col("clear_step_random"),
               frac=col("frac"), frac_rand=col("frac_random"),
+              visited=col("visited"), overlap=col("overlap"),
+              overlap_chg=col(f"overlap_{changed}"), overlap_none=col("overlap_comm_removed"),
+              visited_rand=col("visited_random"), overlap_rand=col("overlap_random"),
               shared=col("shared"), msg_ent=col("msg_ent"), bit=col("bit"))
 
 
 def label(cfg):
   net = "LSTM" if cfg["lstm"] else "feed-forward"
   v, e = 2 * cfg["view_radius"] + 1, 2 * cfg["eat_radius"] + 1
-  out = (f"{net}, {cfg['num_agents']} agents, {cfg['width']}x{cfg['height']}, view {v}x{v}, "
+  seen = [w for w, hidden in (("apples", cfg["hide_apples"]), ("other agents", cfg["hide_other"]))
+          if not hidden]
+  view = f"view {v}x{v}" + ("" if len(seen) == 2 else f" of {seen[0]} only") if seen else "sees nothing"
+  out = (f"{net}, {cfg['num_agents']} agents, {cfg['width']}x{cfg['height']}"
+         f"{' with walls' if cfg['no_wrap'] else ''}, {view}, "
          f"eats {e}x{e}, {cfg['max_steps']} steps")
+  if cfg["apple_prob"] == 1 and cfg["apple_spread"] == 0:
+    out += ", an apple on every cell"
   if cfg["slow_every"] > 1:
     out += f", agent 0 moves every {cfg['slow_every']} steps"
   if cfg["apple_spread"] > 0:
@@ -136,17 +148,29 @@ def report(r):
   said = (f"share of steps sending 1: {spread(r['bit'].mean(1), 2)}" if r["old"] else
           f"message entropy per agent: {agents(r['msg_ent'])} of {np.log2(cfg['vocab']):.2f} bits")
   print(f"     shared apples per episode {spread(r['shared'], 2)}   {said}")
+  if r["visited"] is not None:
+    print(f"     different cells an agent stood on, as trained: {agents(r['visited'])}   "
+          f"random actions: {agents(r['visited_rand'])}")
+    print(f"     cells two or more agents stood on: {spread(r['overlap'], 2)}   {how}: "
+          f"{spread(r['overlap_chg'], 2)}   messages removed: {spread(r['overlap_none'], 2)}   "
+          f"random actions: {spread(r['overlap_rand'], 2)}")
 
 
 def compare(a, b):
   """Run a (with the channel) against run b (without)."""
   print(f"   {label(a['cfg'])}, {channel(a['cfg'])}")
-  rows = [("return", a["ret"].mean(1), b["ret"].mean(1), 2), ("clear_step", a["clear"], b["clear"], 1)]
+  rows = [("return", a["ret"].mean(1), b["ret"].mean(1), 2)]
+  # The last-apple step says nothing where no run ever empties the map.
+  if min(a["clear"].min(), b["clear"].min()) < a["cfg"]["max_steps"]:
+    rows.append(("clear_step", a["clear"], b["clear"], 1))
   if a["cfg"]["slow_every"] > 1:
     rows[1:1] = [("return, agent 0 (slow)", a["ret"][:, 0], b["ret"][:, 0], 2),
                  ("return, the others", a["ret"][:, 1:].mean(1), b["ret"][:, 1:].mean(1), 2)]
   if a["frac"] is not None and b["frac"] is not None:
     rows.append(("apples eaten, %", 100 * a["frac"], 100 * b["frac"], 2))
+  if a["visited"] is not None and b["visited"] is not None:
+    rows += [("different cells an agent stood on", a["visited"].mean(1), b["visited"].mean(1), 2),
+             ("cells two or more agents stood on", a["overlap"], b["overlap"], 2)]
   # Seed i of both runs was evaluated on the same episodes if the runs
   # started from the same --seed, so the two can also be compared seed by seed.
   pairs = (len(a["ret"]) == len(b["ret"]) and a["first_seed"] is not None

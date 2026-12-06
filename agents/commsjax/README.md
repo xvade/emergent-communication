@@ -38,10 +38,10 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `cycle.py` | With a bonus above 1 a pair cycles between trust and exploitation. Labels each saved point of such a run with its phase and shows where the loss L comes from in each. Reads `voi.py --checkpoints` outputs; numpy and matplotlib only. |
 | `bias.py` | How Δ depends on the sender's bonus b: Δ, upper-pad rates and the lowest Δ during training, per bonus value. numpy and matplotlib only. |
 | `credibility.py`, `credibility_grid.py` | Numerical checks of the theory notes: the running estimate of Δ, the threshold rule and flip detection, in a gridless version of the game and on recorded episodes of trained pairs. |
-| `forage_env.py` | A second game, not a Melting Pot port: two or more agents collect apples on a 40×40 torus and send each other an integer (0–15 by default) every step. One agent can be made slow, and the apple rate can change from episode to episode. Its header comment gives the rules. `forage_ppo.py` trains on it; `ppo.py` and the analysis scripts are for the toy only. |
-| `test_forage_env.py` | Checks for the foraging game: every step of random episodes against a loop-based numpy version of the rules (2, 3 and 4 agents, a slow agent, one-bit messages), plus spawns, wrapping, shared apples, message timing and order, the slow agent's steps, the apple-rate distribution and episode length. |
-| `forage_ppo.py` | IPPO for the foraging game, feed-forward or, with `--lstm`, with an LSTM before the heads. Shared network (default) or `--separate`; `--no-comm` trains without the channel; the grid, view, eating square, episode length, number of agents (`--num-agents`), number of messages (`--vocab`), slow agent (`--slow-every`) and apple-rate spread (`--apple-spread`) are flags. Reports each agent's apples per episode as trained, with the received messages swapped between episodes, with them removed, and with random actions. |
-| `test_forage_ppo.py` | Checks for that trainer: the update's forward pass reproduces the values and log-probabilities stored during the rollout, for both networks, shared and separate, and with 3 and 4 agents; the network tells the messages apart; the evaluation's message swap and removal do what they say. |
+| `forage_env.py` | A second game, not a Melting Pot port: two or more agents collect apples on a 40×40 torus and send each other an integer (0–15 by default) every step. One agent can be made slow, the apple rate can change from episode to episode, the grid can have walls in place of wrapping edges, and the apples and the other agents can be hidden. Its header comment gives the rules. `forage_ppo.py` trains on it; `ppo.py` and the analysis scripts are for the toy only. |
+| `test_forage_env.py` | Checks for the foraging game: every step of random episodes against a loop-based numpy version of the rules (2, 3 and 4 agents, a slow agent, one-bit messages, walls), plus spawns, wrapping, walls, shared apples, message timing and order, the slow agent's steps, the apple-rate distribution and episode length. It also plays two scripted routes on experiment 3's game from every pair of spawn cells, which gives that experiment's returns a scale. |
+| `forage_ppo.py` | IPPO for the foraging game, feed-forward or, with `--lstm`, with an LSTM before the heads. Shared network (default) or `--separate`; `--no-comm` trains without the channel; the grid, view, eating square, episode length, number of agents (`--num-agents`), number of messages (`--vocab`), slow agent (`--slow-every`), apple-rate spread (`--apple-spread`), walls (`--no-wrap`) and what the agents see (`--hide-apples`, `--hide-other`) are flags. Reports each agent's apples per episode as trained, with the received messages swapped between episodes, with them removed, and with random actions, and how many cells each agent visited and how many both visited. |
+| `test_forage_ppo.py` | Checks for that trainer: the update's forward pass reproduces the values and log-probabilities stored during the rollout, for both networks, shared and separate, with 3 and 4 agents, and on a game with nothing in the view; the network tells the messages apart; the evaluation's message swap and removal do what they say; the counts of visited cells account for every apple. |
 | `forage_aggregate.py` | Summarises `forage_ppo.py` runs and compares runs with and without the channel. Reads the first, one-bit runs too. numpy only. |
 | `ppo.py` | IPPO, fully jitted, seeds in parallel with vmap. Shared network (default) or `--separate` (one network per agent); random rooms (default) or `--fixed-roles`; `--no-comm` trains the no-communication baseline. Reports success, sender message rates by apple state, and success with the comm bit zeroed at evaluation ("ablation drop"). |
 
@@ -52,6 +52,7 @@ sbatch agents/experiments/commsjax/test.sbatch            # env checks, CPU, ~2 
 sbatch agents/experiments/commsjax/test_forage.sbatch     # foraging env and trainer checks, CPU, ~15 min
 sbatch agents/experiments/commsjax/forage_exp1.sbatch     # foraging, feed-forward, 40x40 game (settings in the file's header)
 sbatch agents/experiments/commsjax/forage_exp2.sbatch     # foraging, LSTM, 20x20 game with 300-step episodes
+sbatch agents/experiments/commsjax/forage_exp3.sbatch     # foraging, LSTM, 10x10 with walls, agents that see only their position and the messages
 bash agents/experiments/commsjax/forage_suite.sh          # both of those on 5 games, with and without the channel: 20 GPU jobs
 sbatch agents/experiments/commsjax/compare_lua.sbatch     # vs. Lua toy, CPU, ~4 min
 sbatch agents/experiments/commsjax/train.sbatch --seeds 8 [--separate] [--fixed-roles] [--no-comm]
@@ -994,4 +995,146 @@ R=$S/results     # name the 20 runs: forage-exp* also matches test runs
 python -m commsjax.forage_aggregate \
     $R/forage-exp1-438842{18,19,22,23,26,27,30,31,34,35} \
     $R/forage-exp2-438842{20,21,24,25,28,29,32,33,36,37}     # numpy only
+```
+
+## Foraging experiment 3: agents that see nothing use the channel, and collect 81 of 100 apples against 74 without it (2026-12-06)
+
+A third foraging experiment, built so that only a message can tell an agent
+where the other one is.
+
+| | Experiment 3 (`forage_exp3.sbatch`) |
+|---|---|
+| Grid | 10×10 with walls: a move into the edge leaves the agent where it is |
+| Apples | one on every cell, 100 per episode |
+| Agents | 2, both at full speed, one shared network |
+| Eating | the apple on the agent's own cell |
+| What an agent is given | its own position and the message (0–15) the other sent on the step before |
+| Episode length | 50 steps |
+| Network | LSTM (128 units), no convolutions because there is nothing to see |
+| Training | 8 seeds at 2e8 steps, ten times experiments 1 and 2 |
+
+An agent eats at most one apple per step, so at most 50 of the 100. Both get
+50 only if neither ever steps on a cell the other has emptied, and neither
+can see which cells those are.
+
+Four things here were my choice, not part of the request:
+
+* The position goes into the network twice: as x / 10 and y / 10, and as one
+  number per column and one per row (`--pos-onehot`).
+* An agent is not told whether it ate. It can't notice that it has walked
+  into cells the other has emptied.
+* The existing rule for the first cell stays: nothing is eaten at reset, so
+  the apple under the spawn cell is eaten only by an agent that stays on it
+  for a step or comes back to it.
+* Rewards are individual, as in experiments 1 and 2.
+
+Results with the channel and with `--no-comm` (jobs 43895785 and 43895787),
+from the evaluation after training, 2048 episodes per seed: mean over seeds
+[lowest, highest seed]. The interval is a 95% bootstrap over the 8 seeds,
+taken seed by seed.
+
+| | With the channel | Without it | Difference | Seeds higher with the channel |
+|---|---|---|---|---|
+| Apples per agent | 40.70 [38.94, 42.89] | 36.92 [36.39, 37.17] | +3.78 (+2.94 to +4.64) | 8 of 8 |
+| Apples eaten by both, of 100 | 81.4 [77.9, 85.8] | 73.8 [72.8, 74.3] | +7.6 (+5.9 to +9.3) | 8 of 8 |
+| Different cells an agent stands on, of 50 | 49.12 | 49.38 | −0.26 (−0.50 to −0.05) | 2 of 8 |
+| Cells both agents stand on | 16.8 [12.2, 20.0] | 24.9 [24.4, 25.9] | −8.1 (−9.9 to −6.4) | 0 of 8 |
+
+Where these numbers lie between the worst and the best. The two scripted
+rows come from `test_forage_env.py`, which plays them from all 10,000 pairs
+of spawn cells:
+
+| | Apples eaten by both, of 100 |
+|---|---|
+| Random actions | 33.2 |
+| Trained with the channel, "no message" on every step at evaluation | 66.1 |
+| Trained with the channel, messages swapped between episodes at evaluation | 73.0 |
+| Trained without the channel | 73.8 |
+| Scripted: both follow one fixed route round the grid, knowing nothing of each other | 75.0 |
+| Trained with the channel | 81.4 |
+| Scripted: the same route, each agent's direction chosen from both spawn cells | 88.0 |
+| Bound: 50 steps, one apple per agent and step | 100 |
+
+* **The channel helps: 7.6 more apples per episode, in all 8 seeds.** This
+  is the first foraging experiment in which it does.
+* **The gain is entirely from the agents keeping out of each other's way.**
+  Both kinds of agents walk nearly perfect routes of their own: 49.1 and
+  49.4 different cells in 50 steps. What differs is how many cells both
+  stand on, 16.8 with the channel and 24.9 without. The numbers add up:
+  2 × 49.12 − 16.8 = 81.4 and 2 × 49.38 − 24.9 = 73.8.
+* **The agents rely on what the messages say.** With the messages swapped
+  between episodes, the return falls by 4.2 apples per agent (2.4 to 6.2,
+  every seed) to 36.50, and the cells both stand on rise to 25.0, the level
+  of the agents trained without a channel.
+* **Without messages they do worse than agents that never had a channel**:
+  33.07 apples per agent, with 31.8 cells stood on by both.
+* **Agents without the channel end where the fixed-route script does** (73.8
+  against 75.0) and had nearly stopped improving: 36.67 apples per agent at
+  1e8 steps, 36.97 at 2e8.
+* **Agents with the channel were still improving when training ended**:
+  38.4 at 1e8 steps, 39.0 at 1.4e8, 40.7 at 2e8. So 81.4 is where the runs
+  stopped, not where this setup levels off.
+* **At 2e7 steps, the budget of experiments 1 and 2, the channel made almost
+  no difference.** A first pair of runs of that length (jobs 43895607 and
+  43895608) gave 36.11 apples per agent with the channel and 35.88 without:
+  +0.23 (−0.04 to +0.48). Swapping the messages cost 0.6 and 1.2 apples in
+  two seeds and under 0.25 in the other six. In the long runs the two curves
+  part after that: 37.2 against 36.4 at 4e7 steps.
+* **The seeds differ in how far they got**: 77.9 to 85.8 apples. The seed
+  that reached 85.8 is one of the two that showed the first reliance on
+  messages at 2e7.
+* **All 16 messages stay in use**: 3.93 of 4 bits on average, 3.80 in the
+  seed that got furthest. What a message says about its sender was not
+  measured.
+
+What these runs don't cover:
+
+* **Whether experiments 1 and 2 stopped too early.** Their agents ignored the
+  messages after 2e7 steps. After 2e7 steps the agents here had barely begun
+  to use them. So the two earlier sections show that the channel was not
+  used within 2e7 steps. They don't show that it would stay unused.
+* What the messages mean. Nothing here relates a message to its sender's
+  position, route or step.
+* Where the agents with the channel level off, and whether they reach the
+  88 of the informed script.
+* How much could be gained at all. No run gave an agent the other's
+  position directly. The 88 is one hand-made strategy on one route. The
+  100 is a bound: the test shows that it is reached from some pairs of spawn
+  cells, and whether it can be reached from all of them was not checked.
+* Whether 75 is the most that agents without a channel can get. It is what
+  one fixed route gives, and the trained agents come close to it.
+* One setting of everything else: 16 messages, one shared network,
+  individual rewards, the position as scalars and one-hot together, one set
+  of PPO hyperparameters, 8 seeds.
+
+Runs proposed next, in the order of what each would settle (none has been
+run):
+
+| Run | What it changes | What it would tell |
+|---|---|---|
+| Other agent's position given | Each agent is told where the other is on every step | How much there is to gain from knowing, with no need to learn to talk. Needs a small change: the other's position as an input. A 19×19 view of the other agent would do the same through the convolutions (`--view-radius 9` without `--hide-other`), but `forage_exp3.sbatch` sets `--hide-other` and a flag given to it can't take that back, so this needs its own launcher. |
+| Train longer | `--total-steps 5e8` or more, with the channel | Where the agents with the channel level off, and whether they reach the 88 of the informed script. |
+| Experiment 2 at 2e8 steps | `forage_exp2.sbatch --total-steps 2e8`, with and without the channel | Whether the agents of the earlier experiments would also come to use the channel with ten times the training. Their "no difference" was measured at 2e7 steps, where experiment 3 showed almost none either. |
+| Separate networks | `--separate`, with and without the channel | Whether fixed roles can replace talking. Two different networks can agree that one takes the north and the other the south. One shared network can't. |
+| Team reward | Each agent is paid the mean of both agents' apples | Whether agents talk more, or sooner, when helping the other pays. Today a sender gains only by not being followed. Needs a new flag. |
+| Number of messages | `--vocab 2`, `4`, `100` | How much the channel must carry. 100 messages can name a cell in one step; 2 can say little more than "this half". |
+| Told whether it ate | The agent's own last reward as an input | Whether feedback from the grid replaces messages. An agent that feels an empty cell knows it is in the other's territory. Needs a small change. |
+| Talk only at the start | The channel goes silent after the first k steps (k = 1, 2, 5) | Whether the agents exchange where they start, which two messages of 16 can do, or keep each other posted through the episode. Needs a new flag. |
+| What the messages say | No training: play the trained agents and relate each message to its sender's cell and step | What the agents have agreed on. Needs a short script. |
+| More slack | `--max-steps 75` or `100` | Whether the channel still pays when the agents have more steps than they need. |
+
+Speed, 8 seeds together: 831,000 to 835,000 env steps/s on an L40S (32
+minutes of training for 2e8 steps, 1.2 GiB of GPU memory); 337,000 to
+366,000 on a Quadro RTX 6000 (measured over 2e7 steps).
+
+Reproduce:
+
+```bash
+S=agents/experiments/commsjax
+sbatch $S/forage_exp3.sbatch; sbatch $S/forage_exp3.sbatch --no-comm     # 35 min each on an L40S
+sbatch -p gpu-rtx6k --time=00:30:00 $S/forage_exp3.sbatch --total-steps 2e7              # the short pair
+sbatch -p gpu-rtx6k --time=00:30:00 $S/forage_exp3.sbatch --total-steps 2e7 --no-comm
+R=$S/results
+python -m commsjax.forage_aggregate $R/forage-exp3-43895785 $R/forage-exp3-43895787      # the long pair
+python -m commsjax.forage_aggregate $R/forage-exp3-43895607 $R/forage-exp3-43895608      # the short pair
 ```

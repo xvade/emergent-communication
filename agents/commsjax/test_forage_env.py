@@ -6,8 +6,13 @@ The main check replays random episodes in a second, loop-based numpy version
 of the rules written here, and compares positions, apples, rewards and
 observations at every step. It runs on the default 40x40 grid and on small
 grids, where wrapping and shared apples happen all the time and a mix-up of
-x and y would show, with 2, 3 and 4 agents, with a slow agent, and with the
-one-bit messages of the first version of the game.
+x and y would show, with 2, 3 and 4 agents, with a slow agent, with the
+one-bit messages of the first version of the game, and with walls in place
+of the wrapping edges.
+
+The last section plays scripted routes on the third experiment's game (10x10
+with walls, an apple on every cell, agents that see neither apples nor each
+other) from every pair of spawn cells, to give its returns a scale.
 """
 import sys
 
@@ -88,11 +93,20 @@ def ref_step(env, pos, apples, moves, t):
   split one apple."""
   H, W, r, N = env.height, env.width, env.eat_radius, env.num_agents
   moves = [m if t % period(env, a) == 0 else F.STAY for a, m in enumerate(moves)]
-  pos = [((x + DELTA[m][0]) % W, (y + DELTA[m][1]) % H)
-         for (x, y), m in zip(pos, moves)]
-  cells = [{((x + dx) % W, (y + dy) % H)
-            for dx in range(-r, r + 1) for dy in range(-r, r + 1)}
-           for x, y in pos]
+  inside = lambda x, y: 0 <= x < W and 0 <= y < H
+  new = []
+  for (x, y), m in zip(pos, moves):
+    nx, ny = x + DELTA[m][0], y + DELTA[m][1]
+    if env.wrap:
+      new.append((nx % W, ny % H))
+    else:                                   # a wall: the agent stays where it is
+      new.append((nx, ny) if inside(nx, ny) else (x, y))
+  pos = new
+  cells = []
+  for x, y in pos:
+    square = [(x + dx, y + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1)]
+    cells.append({(cx % W, cy % H) for cx, cy in square} if env.wrap
+                 else {c for c in square if inside(*c)})
   rew = [0.0] * N
   most = 0
   for a in range(N):
@@ -113,8 +127,12 @@ def ref_obs(env, pos, apples, msg, t, a):
   out = np.zeros(env.obs_shape, np.float32)
   for i in range(env.view_size):
     for j in range(env.view_size):
-      cx, cy = (x + j - r) % W, (y + i - r) % H
-      out[i, j, ch(env, "apple")] = apples[cy, cx]
+      cx, cy = x + j - r, y + i - r
+      if env.wrap:
+        cx, cy = cx % W, cy % H
+      elif not (0 <= cx < W and 0 <= cy < H):
+        continue                            # off the grid: nothing there
+      out[i, j, ch(env, "apple")] = env.see_apples and apples[cy, cx]
       for k in range(1, N):
         out[i, j, ch(env, f"other_{k}")] = env.see_other and (cx, cy) == pos[(a + k) % N]
   out[..., ch(env, "pos_x")] = x / W
@@ -141,7 +159,7 @@ def compare_with_reference(env, label, n_envs, n_steps, seed, want_split=2):
   N = env.num_agents
   obs0, st0, (a, st, rew, done, info, obs) = rollout(env, seed, n_envs, n_steps)
   ok_pos = ok_apples = ok_rew = ok_obs = ok_obs0 = True
-  n_shared = n_wrapped = most = 0
+  n_shared = n_wrapped = n_stopped = most = 0
   gap = 0.0
   for e in range(n_envs):
     pos = [tuple(int(v) for v in st0.pos[e, i]) for i in range(N)]
@@ -159,6 +177,8 @@ def compare_with_reference(env, label, n_envs, n_steps, seed, want_split=2):
       msg = [int(s) for s in sent] if env.comm_enabled else [F.NO_MSG] * N
       n_wrapped += sum(abs(p[0] - q[0]) > 1 or abs(p[1] - q[1]) > 1
                        for p, q in zip(pos, old))
+      n_stopped += sum(p == q and m != F.STAY and t % period(env, i) == 0
+                       for i, (p, q, m) in enumerate(zip(pos, old, moves)))
       n_shared += int(info["shared"][t, e])
       ok_pos &= all(tuple(st.pos[t, e, i]) == pos[i] for i in range(N))
       ok_apples &= np.array_equal(st.apples[t, e], apples)
@@ -168,6 +188,7 @@ def compare_with_reference(env, label, n_envs, n_steps, seed, want_split=2):
         ok_obs &= same
         gap = max(gap, g)
   detail = (f"{n_envs} episodes x {n_steps} steps, {n_wrapped} edge crossings, "
+            f"{n_stopped} moves stopped by a wall, "
             f"{n_shared} shared apples, up to {most} agents on one apple")
   check(ok_obs0, f"{label}: first observation matches the reference (all channels but position)")
   check(ok_pos, f"{label}: positions match the reference", detail)
@@ -177,8 +198,9 @@ def compare_with_reference(env, label, n_envs, n_steps, seed, want_split=2):
   check(gap < 1e-6, f"{label}: position channels match the reference",
         f"largest gap {gap:.1e}")
   # (most >= 2 is the same as n_shared > 0: some apple lay in two squares.)
-  check(n_wrapped > 0 and most >= want_split,
-        f"{label}: the comparison covered edge crossings"
+  edges = (n_wrapped > 0 and n_stopped == 0) if env.wrap else (n_stopped > 0 and n_wrapped == 0)
+  check(edges and most >= want_split,
+        f"{label}: the comparison covered {'edge crossings' if env.wrap else 'moves into a wall'}"
         + (f" and apples split {want_split} ways" if want_split > 1 else ""))
   # Reward paid out equals apples removed, every step.
   before = np.concatenate([st0.apples[None], st.apples[:-1]]).sum((2, 3))
@@ -193,8 +215,10 @@ env = F.ForageCommsEnv()
 H, W = env.height, env.width
 APPLE, OTHER, MSG = ch(env, "apple"), ch(env, "other_1"), ch(env, "msg_1")
 check(env.num_agents == 2 and env.vocab == 16 and env.num_actions == 80
-      and env.slow_every == 1 and env.apple_spread == 0 and env.see_other,
-      "defaults: 2 agents, messages 0..15, 80 actions, nobody slow, fixed apple rate, others visible")
+      and env.slow_every == 1 and env.apple_spread == 0 and env.see_other
+      and env.wrap and env.see_apples,
+      "defaults: 2 agents, messages 0..15, 80 actions, nobody slow, fixed apple rate, "
+      "others and apples visible, edges wrap")
 check(env.channels == ("apple", "other_1", "pos_x", "pos_y", "can_move", "speed", "msg_1")
       and env.num_plain == 6 and env.obs_shape == (7, 7, 7),
       "2 agents: the seven observation channels, in order")
@@ -233,6 +257,22 @@ compare_with_reference(four, "6x5, 4 agents", n_envs=96, n_steps=30, seed=7, wan
 compare_with_reference(slow2, "11x8, agent 0 moves every 2nd step", n_envs=24, n_steps=30, seed=8)
 compare_with_reference(slow3, "7x6, 3 agents, agent 0 every 3rd step, no channel",
                        n_envs=96, n_steps=30, seed=9, want_split=3)
+# Walls in place of wrapping: with the default view and eating square, with
+# 3 agents, with apples and other agents hidden, and the third experiment's
+# game itself (10x10, an apple on every cell, nothing in the view).
+walls = F.ForageCommsEnv(height=7, width=9, apple_prob=0.6, max_steps=30, wrap=False)
+walls3 = F.ForageCommsEnv(height=5, width=6, apple_prob=0.8, view_radius=2, max_steps=30,
+                          num_agents=3, vocab=5, wrap=False)
+walls_blind = F.ForageCommsEnv(height=4, width=5, apple_prob=1.0, view_radius=1, eat_radius=0,
+                               max_steps=30, wrap=False, see_apples=False, see_other=False)
+blind = F.ForageCommsEnv(height=10, width=10, apple_prob=1.0, view_radius=0, eat_radius=0,
+                         max_steps=50, wrap=False, see_apples=False, see_other=False)
+compare_with_reference(walls, "9x7 with walls", n_envs=24, n_steps=30, seed=13)
+compare_with_reference(walls3, "6x5 with walls, 3 agents", n_envs=96, n_steps=30, seed=14,
+                       want_split=3)
+compare_with_reference(walls_blind, "5x4 with walls, nothing visible, 1x1 eating",
+                       n_envs=64, n_steps=30, seed=15)
+compare_with_reference(blind, "experiment 3's game", n_envs=24, n_steps=50, seed=16, want_split=1)
 
 # --- reset ---------------------------------------------------------------
 obs, st = jax.tree.map(np.asarray, jax.vmap(env.reset)(
@@ -531,6 +571,133 @@ for kw in (dict(apple_prob=0.2, apple_spread=0.3), dict(apple_prob=0.9, apple_sp
   except ValueError:
     ok = True
   check(ok, f"settings that make no sense are refused: {kw}")
+
+# --- walls and hidden apples ------------------------------------------------
+wl = F.ForageCommsEnv(height=4, width=5, max_steps=30, wrap=False)       # 3x3 eating, 7x7 view
+every = np.ones((4, 5), bool)
+ok = True
+for x in range(5):
+  for y in range(4):
+    for m in range(F.NUM_MOVES):
+      _, st, _, _, _ = wl.step_env(state(wl, [(x, y), (2, 2)], []), act(wl, m, 0, F.STAY, 0))
+      nx, ny = x + DELTA[m][0], y + DELTA[m][1]
+      want = (nx, ny) if 0 <= nx < 5 and 0 <= ny < 4 else (x, y)
+      ok &= tuple(int(v) for v in st.pos[0]) == want
+check(ok, "walls: from every cell, a move into a wall leaves the agent in place and any other move is carried out")
+_, st, rew, _, _ = wl.step_env(state(wl, [(0, 0), (4, 3)], every), still(wl))
+left = np.asarray(st.apples)
+check(np.allclose(rew, [4, 4]) and not left[:2, :2].any() and not left[2:, 3:].any() and left.sum() == 12,
+      "walls: an agent in a corner eats the 4 cells of its square that are on the grid, none across the edge",
+      f"rewards {np.asarray(rew)}, {int(left.sum())} of 20 apples left")
+o = np.asarray(wl.get_obs(state(wl, [(0, 0), (4, 3)], every)))
+want = np.zeros((7, 7), np.float32)
+want[3:, 3:] = 1                                   # rows y = 0..3 and columns x = 0..3 of the grid
+check(np.array_equal(o[0, :, :, APPLE], want),
+      "walls: the view of an agent in a corner shows the grid's cells and nothing off the grid",
+      f"{int(o[0, :, :, APPLE].sum())} cells with an apple, 49 in the view")
+torus = F.ForageCommsEnv(height=4, width=5, max_steps=30)
+o_t = np.asarray(torus.get_obs(state(torus, [(0, 0), (4, 3)], every)))
+check(o[..., OTHER].sum() == 0 and o_t[0, 2, 2, OTHER] == 1 and o_t[..., OTHER].sum() >= 2,
+      "walls: an agent in the opposite corner is out of view; on the torus it is one cell away")
+o = np.asarray(wl.get_obs(state(wl, [(1, 1), (3, 2)], every)))
+check(o[0, 4, 5, OTHER] == 1 and o[0, :, :, OTHER].sum() == 1 and o[1, 2, 1, OTHER] == 1
+      and o[1, :, :, OTHER].sum() == 1,
+      "walls: an agent on the grid shows up at its offset in the other's view, once")
+hid = F.ForageCommsEnv(see_apples=False)
+obs0, st0, (_, st, rew, _, _, obs) = rollout(hid, 17, 64, 50)
+check(obs0[..., APPLE].sum() == 0 and obs[..., APPLE].sum() == 0 and st0.apples.sum() > 0
+      and rew.sum() > 0 and obs[..., OTHER].sum() > 0,
+      "see_apples=False: the apple channel is empty, and apples are still there to be eaten",
+      f"{rew.sum(0).mean():.1f} apples eaten per episode by random agents")
+
+# --- the third experiment's game ---------------------------------------------
+# 10x10 with walls, an apple on every cell, 50 steps. An agent is given its
+# own position and the other's message, eats the apple under it, and sees
+# neither apples nor the other agent.
+check(blind.obs_shape == (1, 1, 7) and blind.num_actions == 80, "experiment 3: a 1x1 view of 7 channels, 80 actions")
+obs0, st0, (a, st, rew, done, info, obs) = rollout(blind, 18, 256, 50)
+check(st0.apples.all() and st0.apples.shape == (256, 10, 10), "experiment 3: every one of the 100 cells starts with an apple")
+check(obs0[..., :2].sum() == 0 and obs[..., :2].sum() == 0,
+      "experiment 3: the apple and other-agent channels are always empty")
+xy = np.concatenate([st0.pos[None], st.pos])       # (51, 256, 2, 2) positions before and after each step
+seen = np.concatenate([obs0[None], obs])[:, :, :, 0, 0, :]
+check(np.abs(seen[..., ch(blind, "pos_x")] - xy[..., 0] / 10).max() < 1e-6
+      and np.abs(seen[..., ch(blind, "pos_y")] - xy[..., 1] / 10).max() < 1e-6
+      and np.all(seen[..., ch(blind, "can_move")] == 1) and np.all(seen[..., ch(blind, "speed")] == 1),
+      "experiment 3: an agent is given its own position; can_move and speed are always 1")
+sent = a % blind.vocab                              # (50, 256, 2)
+check(np.all(seen[0, ..., MSG] == F.NO_MSG) and np.array_equal(seen[1:, :, 0, MSG], sent[:, :, 1])
+      and np.array_equal(seen[1:, :, 1, MSG], sent[:, :, 0]),
+      "experiment 3: the only other input is the message the other agent sent on the step before")
+check(rew.max() <= 1 and np.all(rew.sum(0) <= 50) and np.all(info["pos"] == st.pos),
+      "experiment 3: an agent eats at most one apple per step, so at most 50 per episode",
+      f"random agents: {np.round(rew.sum(0).mean(0), 2)} apples per agent")
+check(np.allclose(rew.sum((0, 2)), 100 - st.apples[-1].sum((1, 2))), "experiment 3: apples eaten + apples left = 100")
+_, st1, rew1, _, _ = blind.step_env(state(blind, [(3, 3), (7, 2)], np.ones((10, 10), bool)), still(blind))
+check(np.allclose(rew1, [1, 1]) and int(st1.apples.sum()) == 98,
+      "experiment 3: the apple on the spawn cell is eaten only by an agent that stands on it after a move (here: by staying)")
+
+
+def circuit(w=10, h=10):
+  """A closed route over every cell of the grid, as a list of (x, y): east
+  and west along the rows through columns 1 .. w - 1, back north along
+  column 0."""
+  cells = []
+  for y in range(h):
+    cells += [(x, y) for x in (range(1, w) if y % 2 == 0 else range(w - 1, 0, -1))]
+  return cells + [(0, y) for y in range(h - 1, -1, -1)]
+
+
+route = circuit()
+index = {c: k for k, c in enumerate(route)}
+move_to = {d: m for m, d in DELTA.items()}
+table = np.zeros((2, 10, 10), np.int32)             # [0]: the move forward along the route, [1]: back
+for k, (x, y) in enumerate(route):
+  for way, (nx, ny) in enumerate((route[(k + 1) % 100], route[k - 1])):
+    table[way, y, x] = move_to[(nx - x, ny - y)]
+check(len(set(route)) == 100 and all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
+                                      for a, b in zip(route, route[1:] + route[:1])),
+      "experiment 3: the scripted route passes every cell once and returns to its start")
+
+
+def play_routes(e, pos0, back):
+  """Every agent follows the route from its cell in pos0 (n, 2, 2), forward,
+  or backward where back (n, 2) is True. Returns each agent's apples (n, 2)."""
+  n = len(pos0)
+  tab = jnp.asarray(table)
+  back = jnp.asarray(back).astype(jnp.int32)
+
+  def f(st, _):
+    move = tab[back, st.pos[..., 1], st.pos[..., 0]]
+    _, st, rew, _, _ = jax.vmap(e.step_env)(st, move * e.vocab)
+    return st, rew
+  st0 = F.State(pos=jnp.asarray(pos0, jnp.int32), apples=jnp.ones((n, 10, 10), bool),
+                msg=jnp.full((n, 2), F.NO_MSG, jnp.int32), t=jnp.zeros((n,), jnp.int32))
+  return np.asarray(jax.jit(lambda s: jax.lax.scan(f, s, None, e.max_steps)[1])(st0).sum(0))
+
+
+# All 100 x 100 pairs of spawn cells, each as likely as any other at reset.
+pairs = np.array([[route[i], route[j]] for i in range(100) for j in range(100)], np.int32)
+ahead = np.array([(j - i) % 100 for i in range(100) for j in range(100)])   # agent 1's lead along the route
+ret = play_routes(blind, pairs, np.zeros((10000, 2), bool))
+total = ret.sum(1)
+check(abs(total.mean() - 75) < 1e-4 and total.min() == 50 and total.max() == 100
+      and np.sum(total == 100) == 100 and abs(ret[:, 0].mean() - 37.5) < 1e-4,
+      "experiment 3, both agents follow the same route the same way round, knowing nothing of each other: "
+      "75 of the 100 apples on average over all spawn pairs",
+      f"{total.mean():.2f} on average, {total.min():.0f} to {total.max():.0f}, all 100 from "
+      f"{np.sum(total == 100)} of 10,000 pairs; {ret[:, 0].mean():.2f} per agent")
+# The same route with the direction chosen from both spawn cells, which no
+# agent can know without a message: towards each other when they start
+# within a quarter of the route, the same way round otherwise.
+back = np.zeros((10000, 2), bool)
+back[(ahead >= 1) & (ahead <= 25), 1] = True        # agent 1 is just ahead: it comes back
+back[(ahead >= 75) | (ahead == 0), 0] = True        # agent 0 is just ahead (or level): it comes back
+ret = play_routes(blind, pairs, back)
+total = ret.sum(1)
+check(abs(total.mean() - 87.99) < 1e-4 and total.min() == 76,
+      "experiment 3, same route with directions chosen from both spawn cells: 88 of the 100 apples on average",
+      f"{total.mean():.2f} on average, {total.min():.0f} to {total.max():.0f}; {ret.mean():.2f} per agent")
 
 # --- scripted policies: what returns to expect ---------------------------
 def mean_return(e, actions, n=4000, seed=11):

@@ -20,6 +20,10 @@ before the dense layer. Each message (an integer, -1 for none) goes in as
 for "none". ppo.py and the first, one-bit runs of this game fed every plane
 through the convolutions instead. With 4 agents and 16 messages that is 56
 planes, too much for a 24 GB GPU at 8 seeds.
+With `--hide-apples` and `--hide-other` together the view is empty, and the
+network leaves the convolutions out. `--pos-onehot` gives the network the
+agent's position a second time, as one number per column and one per row
+(a 1 for the agent's own, 0 for the rest), next to x / width and y / height.
 
 Parameters: one network acts for all agents by default. `--separate` gives
 each agent its own network and optimizer.
@@ -30,8 +34,9 @@ radius 0 = the agent's own cell) and the episode length. `--num-agents` sets
 the number of agents and `--vocab` the number of different messages (16;
 2 is one bit). `--slow-every k` lets agent 0 move only on every k-th step.
 `--apple-spread s` draws each episode's apple probability uniformly from
-`--apple-prob` - s to `--apple-prob` + s. `--no-comm` removes the channel and
-`--hide-other` hides the other agents from the view. The defaults are
+`--apple-prob` - s to `--apple-prob` + s. `--no-comm` removes the channel,
+`--hide-other` hides the other agents from the view and `--hide-apples` the
+apples. `--no-wrap` puts walls round the grid. The defaults are
 forage_env.py's.
 
 How the update differs between the two networks:
@@ -67,6 +72,13 @@ the variance of the returns the value head explains (`ev`).
 On a map the agents empty before the episode ends, the returns always add up
 to the number of apples, so `clear_step` is the measure of how well they
 forage.
+
+The evaluation also reports, per episode, how many different cells each
+agent stood on after a move (`visited`; an agent that never stands still,
+turns back or walks into a wall reaches `--max-steps`) and how many cells
+two or more agents stood on (`overlap`). With `--eat-radius 0` and an apple
+on every cell these account for every apple: with two agents the apples
+eaten are visited[0] + visited[1] - overlap.
 
 After training each seed plays `--eval-episodes` episodes per env four ways:
 * as trained;
@@ -111,26 +123,46 @@ def entropy_bits(p):
 NUM_SCALARS = 4               # pos_x, pos_y, can_move, speed
 
 
+def pos_onehot(vec, width, height):
+  """The position in packed observations, vec (n, >= 2) with x / width and
+  y / height first, as (n, width + height): one-hot column, then one-hot
+  row. The division is undone by rounding: cutting the product off instead
+  can land one cell low."""
+  x = jnp.round(vec[:, 0] * width).astype(jnp.int32)
+  y = jnp.round(vec[:, 1] * height).astype(jnp.int32)
+  return jnp.concatenate([jax.nn.one_hot(x, width), jax.nn.one_hot(y, height)], -1)
+
+
 class ActorCritic(nn.Module):
   """Convolutions over obs["view"] (n, V, V, planes); their output joined
   with obs["vec"] (n, NUM_SCALARS + senders): the scalars as they are, and
   each message (-1: none) as `vocab` one-hot numbers; a dense layer; an
   optional LSTM; the heads. `carry` is the LSTM state (c, h), leaves
   (n, hidden). `reset` (n,) marks rows whose state is zeroed before this
-  step. Without the LSTM, carry and reset pass through unused."""
+  step. Without the LSTM, carry and reset pass through unused.
+  use_view=False leaves the convolutions out (for a game whose view is
+  empty). grid=(width, height) adds the position as one-hot column and row."""
   num_actions: int
   vocab: int
   lstm: bool = False
   hidden: int = 128
+  use_view: bool = True
+  grid: tuple = ()
 
   @nn.compact
   def __call__(self, carry, obs, reset):
     x, vec = obs["view"], obs["vec"]
-    x = nn.relu(nn.Conv(16, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
-    x = nn.relu(nn.Conv(32, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
+    parts = []
+    if self.use_view:
+      x = nn.relu(nn.Conv(16, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
+      x = nn.relu(nn.Conv(32, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
+      parts.append(x.reshape((x.shape[0], -1)))
+    parts.append(vec[:, :NUM_SCALARS])
+    if self.grid:
+      parts.append(pos_onehot(vec, *self.grid))
     msg = jax.nn.one_hot(vec[:, NUM_SCALARS:].astype(jnp.int32), self.vocab)
-    x = jnp.concatenate([x.reshape((x.shape[0], -1)), vec[:, :NUM_SCALARS],
-                         msg.reshape((msg.shape[0], -1))], -1)
+    parts.append(msg.reshape((msg.shape[0], -1)))
+    x = jnp.concatenate(parts, -1)
     x = nn.relu(nn.Dense(128, kernel_init=orthogonal(np.sqrt(2)))(x))
     if self.lstm:
       carry = jax.tree.map(lambda c: jnp.where(reset[:, None], 0.0, c), carry)
@@ -148,12 +180,15 @@ def make_train(cfg):
       max_steps=cfg["max_steps"], comm_enabled=not cfg["no_comm"],
       see_other=not cfg["hide_other"], num_agents=cfg["num_agents"],
       vocab=cfg["vocab"], slow_every=cfg["slow_every"],
-      apple_spread=cfg["apple_spread"])
+      apple_spread=cfg["apple_spread"], wrap=not cfg["no_wrap"],
+      see_apples=not cfg["hide_apples"])
   E, T, A = cfg["num_envs"], cfg["num_steps"], env.num_agents
   lstm, sep, stagger = cfg["lstm"], cfg["separate"], not cfg["no_stagger"]
   H = cfg["hidden"] if lstm else 1          # width of the carry (a dummy without the LSTM)
   num_updates = int(cfg["total_steps"] // (E * T))
-  net = ActorCritic(env.num_actions, env.vocab, lstm=lstm, hidden=cfg["hidden"])
+  net = ActorCritic(env.num_actions, env.vocab, lstm=lstm, hidden=cfg["hidden"],
+                    use_view=env.see_apples or env.see_other,
+                    grid=(env.width, env.height) if cfg["pos_onehot"] else ())
   assert env.num_plain == A + NUM_SCALARS   # apple, others | scalars | messages
   tx = optax.chain(optax.clip_by_global_norm(cfg["max_grad_norm"]),
                    optax.adam(cfg["lr"], eps=1e-5))
@@ -372,21 +407,30 @@ def make_train(cfg):
     random_act=1.0 makes every action uniformly random. Returns per-episode
     means: return per agent (A,), shared apples, apples left, the share of
     the apples that were eaten, the step at which the last apple was eaten
-    (the episode length if any were left); and over all steps, how often
-    each agent sent each message (A, vocab) and the entropy of that in bits."""
+    (the episode length if any were left), the number of different cells
+    each agent stood on after a move (A,) and the number of cells two or
+    more agents stood on; and over all steps, how often each agent sent each
+    message (A, vocab) and the entropy of that in bits."""
     steps = cfg["eval_episodes"] * env.max_steps
+    cells = env.height * env.width
     obs, st = jax.vmap(env.reset)(jax.random.split(rng, E))
 
     def f(c, k):
-      obs, st, carry, fresh = c
+      obs, st, carry, fresh, seen = c
       k_a, k_s = jax.random.split(k)
       carry, logits, _ = policy(params, carry, ablate(pack(obs), comm_mode), fresh)
       act = distrax.Categorical(logits=logits * (1.0 - random_act)).sample(seed=k_a)
       obs, st, rew, done, info = jax.vmap(env.step)(jax.random.split(k_s, E), st, act)
-      return (obs, st, carry, done), (rew, info["shared"], info["sent"], info["apples_left"])
+      # info["pos"] is where the agents stand on this step. On an episode's
+      # last step st already holds the next episode's spawn cells.
+      here = info["pos"][..., 1] * env.width + info["pos"][..., 0]       # (E, A)
+      seen = seen | jax.nn.one_hot(here, cells, dtype=bool)              # (E, A, cells)
+      out = (rew, info["shared"], info["sent"], info["apples_left"],
+             seen.sum(-1), (seen.sum(1) >= 2).sum(-1))
+      return (obs, st, carry, done, seen & ~done[:, None, None]), out
 
-    _, (rew, shared, sent, left) = jax.lax.scan(
-        f, (obs, st, zero_carry(E, A), jnp.ones((E,), bool)),
+    _, (rew, shared, sent, left, visited, overlap) = jax.lax.scan(
+        f, (obs, st, zero_carry(E, A), jnp.ones((E,), bool), jnp.zeros((E, A, cells), bool)),
         jax.random.split(jax.random.fold_in(rng, 1), steps))
     n = E * cfg["eval_episodes"]
     # Envs start together here, so episode i is steps [i * max_steps, (i + 1) * max_steps).
@@ -397,7 +441,9 @@ def make_train(cfg):
     hist = jax.nn.one_hot(sent, env.vocab).mean((0, 1))  # (A, vocab)
     return dict(ret=rew.sum((0, 1)) / n, shared=shared.sum() / n, left=left[:, -1].mean(),
                 frac=(eaten / jnp.maximum(eaten + left[:, -1], 1e-6)).mean(),
-                clear_step=clear.mean(), msg_ent=entropy_bits(hist), msg_hist=hist)
+                clear_step=clear.mean(), msg_ent=entropy_bits(hist), msg_hist=hist,
+                visited=by_ep(visited)[:, -1].mean((0, 1)),              # (A,)
+                overlap=by_ep(overlap)[:, -1].mean())
 
   def replay_gap(rng, shift_reset=False):
     """Does the update see what the rollout saw? With the parameters
@@ -449,6 +495,7 @@ DEFAULTS = dict(
     height=40, width=40, apple_prob=0.2, view_radius=3, eat_radius=1,
     max_steps=50, no_comm=False, hide_other=False,
     num_agents=2, vocab=16, slow_every=1, apple_spread=0.0,
+    no_wrap=False, hide_apples=False, pos_onehot=False,
     lstm=False, hidden=128, separate=False, no_stagger=False,
     eval_episodes=4,
 )
@@ -525,6 +572,7 @@ def main():
              swap_drop=round(float(tr["ret"][s].mean() - runs["comm_swapped"]["ret"][s].mean()), 3),
              shared=round(float(tr["shared"][s]), 3), left=round(float(tr["left"][s]), 2),
              frac=round(float(tr["frac"][s]), 4), clear_step=round(float(tr["clear_step"][s]), 1),
+             visited=rnd(tr["visited"][s], 2), overlap=round(float(tr["overlap"][s]), 2),
              msg_ent=rnd(tr["msg_ent"][s]), msg_hist=[rnd(h) for h in tr["msg_hist"][s]],
              episodes=cfg["num_envs"] * cfg["eval_episodes"],
              train_ret_last10=round(float(np.nanmean(metrics["ret"][s, -10:])), 3))
@@ -532,6 +580,9 @@ def main():
       r[f"ret_{name}"] = rnd(runs[name]["ret"][s])
       r[f"frac_{name}"] = round(float(runs[name]["frac"][s]), 4)
       r[f"clear_step_{name}"] = round(float(runs[name]["clear_step"][s]), 1)
+      r[f"left_{name}"] = round(float(runs[name]["left"][s]), 2)
+      r[f"visited_{name}"] = rnd(runs[name]["visited"][s], 2)
+      r[f"overlap_{name}"] = round(float(runs[name]["overlap"][s]), 2)
     results.append(r)
     print(json.dumps(r))
 
