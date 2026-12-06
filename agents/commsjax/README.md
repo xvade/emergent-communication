@@ -37,6 +37,7 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `diagnose.py` | Breaks a stalled flip receiver's success down by apple state and starting orientation. |
 | `cycle.py` | With a bonus above 1 a pair cycles between trust and exploitation. Labels each saved point of such a run with its phase and shows where the loss L comes from in each. Reads `voi.py --checkpoints` outputs; numpy and matplotlib only. |
 | `lierate.py` | Does a receiver from an honest pair follow a sender that lies in a fixed share of episodes? Scripted, no training. |
+| `match.py` | Can a receiver's stop-listening rule keep a lying sender in check? A sender with a bonus plays long matches against a receiver that no longer learns and stops listening when its measured gain falls below a threshold. Scripted lie rates, a learning sender, and the summary tables. Checks in `test_match.py`. |
 | `lua_screenshot.py` | Saves pictures of the original Lua game (whole map and each player's view) to `figures/lua/`. Runs in the Melting Pot container. |
 | `bias.py` | How Δ depends on the sender's bonus b: Δ, upper-pad rates and the lowest Δ during training, per bonus value. numpy and matplotlib only. |
 | `credibility.py`, `credibility_grid.py` | Numerical checks of the theory notes: the running estimate of Δ, the threshold rule and flip detection, in a gridless version of the game and on recorded episodes of trained pairs. |
@@ -810,4 +811,195 @@ Reproduce:
 R=$(pwd)/agents/experiments/commsjax/results
 sbatch agents/experiments/commsjax/lierate.sbatch --out $R/lierate $R/<bonus-0 job id>   # about 7 min
 python -m commsjax.cycle --out $R/cycle $R/voi-<job id>      # second check: the "details" block
+```
+
+## A receiver's stop-listening rule holds a lying sender to the threshold (plan E3b, 2026-12-06)
+
+**Question.** In the sections above, a sender with a bonus above 1 and a
+learning receiver cycle between trust and exploitation. Here the receiver does
+not learn. It is a network from a pair trained without a bonus (run 43655651,
+p = 0.3; it picks the pad the bit names), plus a fixed rule: keep a running
+measurement of the gain from listening, and stop listening for the rest of the
+match once the measurement plus its error margin falls below a threshold κ.
+Does a sender that learns against this rule lie only as much as the rule
+allows? The theory (`agents/docs/theory.md`, "T6") says yes.
+
+**Setup.** Bonus b = 2, p = 0.3, J₀ = 0.7. A match is about 2,000 episodes
+between one sender and one receiver. The error margin after n listened
+episodes is √(log(π²n²/(3·0.05))/(2n)), which is 0.070 at n = 2,000. A
+receiver that has stopped listening is shown the bit that a copy of the honest
+sender produces without an apple, and then picks the lower pad. The sender
+starts as its pair's honest sender, is trained by PPO for 1e8 steps, and is
+shown four extra numbers that describe the rule's state. `match.py`'s header
+has the details. All numbers below are for 8 pairs.
+
+**Checks of the environment** (job 43896995). An honest sender was never
+dropped. A sender that always lies was dropped after a median of 27–36
+episodes, and the receiver then picked the lower pad in every episode. A
+sender network with the four extra inputs acts exactly as the original.
+
+**1. Scripted senders** (job 43896893; no training; 64 matches per pair,
+threshold and lie rate). The honest sender is made to lie in a fixed share of
+the no-apple episodes. The table gives the share that pays the sender most.
+The values in brackets come from the same calculation in a gridless version
+of the game (theory notes, check T4).
+
+| Threshold | Best fixed lie rate | Sender's reward per episode | Receiver's gain |
+|---|---|---|---|
+| off | 0.6 (the highest rate tried) | 2.021 | −0.120 |
+| 0 | 0.50 (0.50) | 1.937 (1.940) | −0.050 (−0.049) |
+| 0.1 | 0.35 (0.35) | 1.845 (1.843) | +0.055 (+0.055) |
+| 0.2 | 0.225 (0.225) | 1.748 (1.743) | +0.141 (+0.141) |
+| 0.3 | 0.075 | 1.653 | +0.247 |
+
+**2. Learning senders** (jobs 43897235, 43897236, 43898320–43898323; scored
+by job 43899110). Final senders, 256 matches of exactly 2,000 episodes per
+pair, no learning. "Lie rate" is the share of no-apple episodes that ended on
+the upper pad while the receiver listened. Reward and gain are for matches in
+which the sender was not dropped. Ranges are over the pairs whose sender
+lies.
+
+| Threshold | Pairs that lie | Lie rate | Predicted lie rate | Sender's reward (no drop) | Reward ceiling | Receiver's gain (no drop) | Gain floor | Share of matches with a drop, per pair |
+|---|---|---|---|---|---|---|---|---|
+| off | 6 | 1.00 | 1 | 2.30 | — | −0.40 | — | 0 |
+| 0 | 6 | 0.50–0.54 | 0.529 | 1.95–1.97 | 1.970 | −0.050 to −0.069 | −0.070 | 0.01, 0.01, 0.06, 0.07, 0.11, 0.33 |
+| 0.1 | 7 | 0.38–0.41 | 0.386 | 1.86–1.87 | 1.870 | +0.031 to +0.042 | +0.030 | 0.01, 0.02, 0.02, 0.03, 0.06, 0.20, 0.23 |
+| 0.2 | 6 | 0.24–0.25 | 0.243 | 1.765–1.770 | 1.770 | +0.131 to +0.136 | +0.130 | 0.01, 0.02, 0.03, 0.05, 0.06, 0.10 |
+| 0.3 | 6 | 0.10–0.11 | 0.100 | 1.668–1.671 | 1.670 | +0.231 | +0.230 | 0.00, 0.04, 0.04, 0.04, 0.07, 0.27 |
+| 0.1, bonus 0.5 | 0 | 0.00 | 0 | 1.150 | 1.150 | +0.300 | — | 0 |
+
+How the comparison values are computed: in a match of 2,000 episodes the rule
+tolerates a measured gain of κ − 0.070 (the gain floor), and a sender that
+keeps the receiver exactly there earns 1 − p + 2pb − (b − 1)(κ − 0.070) (the
+reward ceiling). Both were fixed in the plan before the runs. The "predicted
+lie rate", (p − κ + 0.070)/(1 − p), is the lie rate of such a sender; I worked
+it out after the runs. For very long matches the 0.070 goes to zero.
+
+Over whole matches, with drops and the episodes after them included, the
+lying senders earn 1.84–1.96, 1.67–1.86, 1.73–1.76 and 1.62–1.67 at
+thresholds 0 to 0.3, and the receiver's gain is −0.068 to −0.051, +0.022 to
++0.040, +0.124 to +0.135 and +0.216 to +0.230.
+
+The plan set five bars before the runs. Counting all 8 pairs (the two senders
+that rarely lie pass the first three trivially and fail the last two):
+
+| Threshold | Dropped in under 10% of matches | Reward at most the ceiling | Gain at least the floor | Lie rate within 0.05 of the best fixed rate | Reward within 0.05 of its reward |
+|---|---|---|---|---|---|
+| 0 | 6 of 8 | 8 of 8 | 8 of 8 | 6 of 8 | 5 of 8 |
+| 0.1 | 6 of 8 | 8 of 8 | 7 of 8 | 6 of 8 | 5 of 8 |
+| 0.2 | 7 of 8 | 8 of 8 | 6 of 8 | 6 of 8 | 6 of 8 |
+| 0.3 | 7 of 8 | 8 of 8 | 5 of 8 | 6 of 8 | 7 of 8 |
+
+So the prediction is supported in direction and size but not by every bar:
+drops in some matches pull a few pairs below the gain floor and the reward
+bar.
+
+* **With the rule off, senders learn to lie in every no-apple episode,** and
+  the receiver's gain is −0.40, its worst possible value. This is the control:
+  it shows that these senders can and do learn to lie.
+* **Against the rule, lying senders keep the receiver at the gain floor.**
+  Their lie rates match the prediction to within 0.03 at every threshold, and
+  their rewards reach the ceiling to within 0.03. During training at
+  threshold 0.1, five senders reached a lie rate of 0.38 within the first two
+  fifths of the run and stayed there, and two more got there later; at the
+  end the measurement sat about 0.01 above the stopping point.
+* **Learned senders beat the best fixed lie rate** (1.87 against 1.845 at
+  threshold 0.1), because they react to the measurement during the match.
+* **The theory's identity holds:** sender's reward + (b − 1) × the receiver's
+  measured gain was 1.893–1.903 per pair in matches without a drop; the
+  theory gives 1 − p + 2pb = 1.900.
+* **With a bonus of 0.5** every sender stayed honest and none was dropped.
+* **Senders that hover at the edge are sometimes dropped.** Most pairs are
+  dropped in under 7% of matches; one or two pairs per threshold in 10–33%.
+  Over whole matches, drops included, those pairs earn less: 1.67 and 1.78 at
+  threshold 0.1, where the others earn 1.83–1.86.
+* **Senders discover lying slowly.** At 2e7 steps (jobs 43896996, 43896997)
+  only 3 of 8 lied fully with the rule off. At 1e8 steps, 2 of 8 still had
+  not (lie rates 0.01 and 0.14). One of them never lied in any run: its pair
+  uses the inverse code (it talks when there is no apple). Pairs that don't
+  lie with the rule off are not evidence about the rule.
+
+Per-pair numbers for every run:
+`python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-*-1e8`.
+
+**Caveats.** One bonus value and one training run per pair and threshold.
+The sender is told the rule's state; a sender with memory would have to
+track it. The sender discounts at 0.99 per step, about 40 episodes, and the
+theory is about long-run averages. The receiver's gain is the threshold minus
+0.07, which at threshold 0 is slightly negative; longer matches should close
+that gap and were not run.
+
+### Reproduce
+
+```bash
+R=agents/experiments/commsjax/results; X=agents/experiments/commsjax/match.sbatch
+H=$R/<honest pairs: train.sbatch --separate --fixed-roles --exists-prob 0.3 --seeds 8 --total-steps 2e7>
+sbatch --account=amath --partition=cpu-g2 --gpus=0 --time=00:30:00 $X --test $H   # checks, 4 min
+sbatch $X --scripted --init $H --out $R/match-scripted                            # 5 min on an L40S
+sbatch $X --init $H --out $R/match-norule-1e8 --no-rule --total-steps 1e8         # 50 min each
+for k in 0 0.1 0.2 0.3; do sbatch $X --init $H --out $R/match-k$k-1e8 --kappa $k --total-steps 1e8; done
+sbatch $X --init $H --out $R/match-k0.1-b0.5-1e8 --kappa 0.1 --sender-bias 0.5 --total-steps 1e8
+python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-*-1e8   # light; no GPU
+```
+
+## Detecting a flip: a window rule against relearning by PPO (theory result P7, 2026-12-06, job 43899283)
+
+**Question.** A receiver trusts a sender, and the sender is then replaced by
+one with the opposite convention, so every bit now misleads. How long until
+the receiver stops listening? The theory (`agents/docs/theory.md`, "P7")
+compares two rules and predicts that one of them has a delay that does not
+depend on when the flip happens.
+
+**Setup.** 32 trained receivers from the baseline pairs (p = 0.5, J₀ = 0.5).
+Each plays real episodes with a sender of its own convention (mean gain
++0.45) and, after a set number of episodes, with a sender of the opposite
+convention (mean gain −0.47). Each receiver's episodes are reshuffled 16
+times, which gives 512 runs per row.
+
+* *All-history rule:* stop when the gain measured over every episode so far,
+  plus its error margin, is below 0.
+* *Window rule:* stop when the success rate of the last 691 episodes is below
+  0.5 − 0.100. The window length and the 0.100 are fixed in advance for a
+  horizon of 50,000 episodes and a smallest harm of 0.2.
+
+| Episodes before the flip | All-history: episodes to stop, median (95%) | Predicted minimum for a typical receiver | Window: episodes to stop, median (slowest) | Window: steps to stop, median |
+|---|---|---|---|---|
+| 100 | 196 (466) | 48 | 591 (691) | 2,124 |
+| 300 | 464 (990) | 203 | 415 (667) | 1,492 |
+| 1,000 | 1,301 (2,232) | 810 | 415 (655) | 1,491 |
+| 3,000 | 3,534 (5,217) | 2,652 | 415 (691) | 1,490 |
+| 10,000 | 11,007 (13,522) | 9,328 | 415 (637) | 1,491 |
+
+* **The window rule stopped within 691 episodes in all 2,560 runs,** the
+  theory's bound, and its delay is the same from 300 episodes of trust
+  upward. With only 100 episodes before the flip it is slower, because the
+  window is not yet full.
+* **The all-history rule takes longer the longer it has trusted.** The
+  predicted minimum depends on how much each receiver gained before the flip
+  (+0.07 to +0.50), so it was checked run by run: every run took at least
+  1.18 times its own minimum. The table shows the minimum for a receiver with
+  the median gain. After 10,000 helpful episodes one receiver had not stopped
+  within the 16,384 harmful episodes played, in any of its 16 runs.
+* **Neither rule stopped in 512 runs of 10,000 episodes without a flip.**
+* **Relearning by PPO is several hundred times slower.** In the flip
+  experiment above (jobs 43632928 and 43632929, "mismatch" receivers), 28
+  receivers kept training against a sender of the opposite convention. They
+  needed a median of 855,000 environment steps to get back to a success rate
+  of 0.5 (461,000 to 1.5 million) and 2.1 million to reach 0.9; one never
+  did. The window rule stops after about 1,500 steps. Those runs log once per
+  update of 66,000 steps and learn from 512 copies of the game at once, so
+  this compares experience used, not time. A rule that stops listening also
+  only returns the receiver to the baseline; relearning can go on to read the
+  new sender.
+
+The episodes fed to the rules come from networks that no longer learn, so
+they are independent draws, which is what the proof assumes. The comparison
+with PPO is what this check adds to the simulation in the theory notes.
+
+### Reproduce
+
+```bash
+R=agents/experiments/commsjax/results
+sbatch agents/experiments/commsjax/credibility_grid.sbatch --flip --crossplay $R/crossplay-<job id> \
+       $R/sweep-<job id>/separate-fixed-comm-s* --ppo-flip $R/flip-<job id> $R/flip-<job id>   # 2 min on an L40S
 ```

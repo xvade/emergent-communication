@@ -8,7 +8,8 @@ bonus). Each pair's sender is turned into a scripted liar: in a chosen share
 of the episodes without an apple it is shown an apple, so it signals exactly
 as it does when the apple is there. Nothing is trained.
 
-Why: the planned threshold experiment (E3b in agents/docs/experiment_plan.md)
+Why: the threshold experiment (E3b in agents/docs/experiment_plan.md, code in
+match.py)
 uses such a frozen honest receiver and assumes that it picks the upper pad
 whenever the sender signals "apple". If that holds, then at lie rate y
   upper pad without apple = y,   success = p + (1 - p) (1 - y)
@@ -17,9 +18,10 @@ where p is the apple probability. This script measures both.
 Every sender plays every receiver of RUN_DIR at each lie rate in `--rates`,
 on `--episodes` starting states with an exact share p of apple episodes.
 Two more settings are always played:
-  deny    the sender is never shown the apple. This is how the experiment
-          plans to make a receiver ignore the sender: it should then pick
-          the lower pad in every episode.
+  deny    the sender is never shown the apple: the receiver should then pick
+          the lower pad in every episode. (The threshold experiment makes a
+          receiver ignore a learning sender in a related way: it shows the
+          receiver what a copy of the honest sender signals without an apple.)
   always  the sender is always shown the apple (lie rate 1).
 
 Reported per pairing and lie rate: success; the share of episodes that end on

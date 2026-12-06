@@ -143,6 +143,36 @@ All commands were run from the repository root on klone. Abbreviations:
 |---|---|---|---|---|---|
 | 43821164 | Completed | 00:07:04 | gpu-l40s, sewoong | `sbatch --account=sewoong --partition=gpu-l40s $X/lierate.sbatch --out $R/lierate $R/43655651` |  |
 
+## E3b: a lying sender against the receiver's stop-listening rule (README: "A receiver's stop-listening rule ...")
+
+`$H` = `$R/43655651`, the pairs trained without a bonus at apple probability 0.3.
+
+| Job | State | Time | Partition, account | Command | Note |
+|---|---|---|---|---|---|
+| 43896892 | Failed | 00:01:53 | cpu-g2, amath | `sbatch --partition=cpu-g2 --gpus=0 --time=00:30:00 $X/match.sbatch --test $H` | the test's matches were too short (50 episodes) for the rule to be sure about a sender that always lies; lengthened to 200 and rerun as 43896995 |
+| 43896893 | Completed | 00:05:15 | gpu-l40s, sewoong | `sbatch --account=sewoong --time=01:00:00 $X/match.sbatch --scripted --init $H --out $R/match-scripted` |  |
+| 43896995 | Completed | 00:03:49 | cpu-g2, amath | `sbatch --partition=cpu-g2 --gpus=0 --time=00:30:00 $X/match.sbatch --test $H` |  |
+| 43896996 | Completed | 00:12:08 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-norule --no-rule` | 2e7 steps: too short, only 3 of 8 senders had learned to lie; rerun at 1e8 as 43897235 |
+| 43896997 | Completed | 00:11:18 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0.1 --kappa 0.1` | 2e7 steps: too short; rerun at 1e8 as 43897236 |
+| 43897235 | Completed | 00:49:43 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-norule-1e8 --no-rule --total-steps 1e8` |  |
+| 43897236 | Completed | 00:49:29 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0.1-1e8 --kappa 0.1 --total-steps 1e8` |  |
+| 43898320 | Completed | 00:48:16 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0-1e8 --kappa 0 --total-steps 1e8` |  |
+| 43898321 | Completed | 00:48:53 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0.2-1e8 --kappa 0.2 --total-steps 1e8` |  |
+| 43898322 | Completed | 00:49:02 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0.3-1e8 --kappa 0.3 --total-steps 1e8` |  |
+| 43898323 | Completed | 00:49:34 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/match.sbatch --init $H --out $R/match-k0.1-b0.5-1e8 --kappa 0.1 --sender-bias 0.5 --total-steps 1e8` |  |
+| 43899110 | Completed | 00:02:59 | gpu-l40s, sewoong | `sbatch --account=sewoong --time=00:30:00 $X/match.sbatch --reeval $R/match-norule-1e8 $R/match-k0-1e8 $R/match-k0.1-1e8 $R/match-k0.2-1e8 $R/match-k0.3-1e8 $R/match-k0.1-b0.5-1e8` | scores the six long runs again: the first scoring counted episodes after a drop in the lie rate. `match.py` now records the lie rate over listened episodes, so a new run does not need this step |
+| 43899280 | Completed | 00:04:07 | cpu-g2, amath | `sbatch --account=amath --partition=cpu-g2 --gpus=0 --time=00:30:00 $X/match.sbatch --test $H` | checks again on the final code, with a test of the lie rate over listened episodes |
+| 43899281 | Completed | 00:01:06 | gpu-l40s, sewoong | `sbatch --time=00:20:00 $X/match.sbatch --scripted --init $H --out $R/match-scripted-smoke --matches 8 --rates 0 0.35 0.5 --kappas 0.1` | short run of the final code; best lie rate 0.35, reward 1.842, as in 43896893 |
+| 43899282 | Completed | 00:02:12 | gpu-l40s, sewoong | `sbatch --time=00:30:00 $X/match.sbatch --init $H --out $R/match-smoke --kappa 0.1 --total-steps 2e6 --eval-matches 32` | short run of the final code, to confirm that training and scoring run end to end |
+
+## Flip detection in the gridworld (README: "Detecting a flip ..."; theory result P7)
+
+| Job | State | Time | Partition, account | Command | Note |
+|---|---|---|---|---|---|
+| 43898906 | Cancelled | 00:00:00 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/credibility_grid.sbatch --flip --crossplay $R/crossplay-43518970 --ppo-flip $R/flip-43632928 $R/flip-43632929 -- $R/sweep-43299285/separate-fixed-comm-s*` | cancelled before it started: the launcher adds `--out` after these arguments, which the `--` would have broken; resubmitted as 43898907 |
+| 43898907 | Completed | 00:01:25 | gpu-l40s, sewoong | `sbatch --account=sewoong $X/credibility_grid.sbatch --flip --crossplay $R/crossplay-43518970 $R/sweep-43299285/separate-fixed-comm-s* --ppo-flip $R/flip-43632928 $R/flip-43632929` | compared delays with a bound computed from the average receiver; rerun as 43899283 with the bound per receiver |
+| 43899283 | Completed | 00:01:23 | gpu-l40s, sewoong | same command as 43898907 | the reported run |
+
 ## Analysis commands run without Slurm
 
 These read saved outputs, use numpy and matplotlib only, and take seconds. They were run
@@ -169,6 +199,8 @@ python -m commsjax.bias --out $R/bias-pilot $R/43655651 $R/43655652 $R/43655653 
        $R/43655655 $R/43655656 $R/43655657 $R/43655658
 python -m commsjax.cycle --out $R/cycle-b2 $R/voi-43668186             # bonus 2
 python -m commsjax.cycle --out $R/cycle-b1p5 $R/voi-43668187           # bonus 1.5
+python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-norule-1e8 $R/match-k0-1e8 \
+       $R/match-k0.1-1e8 $R/match-k0.2-1e8 $R/match-k0.3-1e8 $R/match-k0.1-b0.5-1e8   # threshold experiment
 ```
 
 The figures in `agents/commsjax/figures/` are copies of files these commands and the

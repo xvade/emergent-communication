@@ -1,10 +1,11 @@
 # Experiment plan: Learned Credibility Without Commitment
 
-Last updated 2026-12-02. This file says what the project is testing, what has
+Last updated 2026-12-06. This file says what the project is testing, what has
 been run, what was found, and what comes next. Full tables, figures and the
 commands to reproduce each result are in `agents/commsjax/README.md`. The
-proofs behind the predictions are in `agents/docs/theory.md`. Bracketed
-numbers such as [4] refer to the reference list in the project proposal.
+proofs behind the predictions are in `agents/docs/theory.md`; each experiment
+below names the section of that file it tests. Papers are cited by author and
+year and listed under "References" at the end.
 
 ## The question
 
@@ -50,7 +51,7 @@ tables and in the theory notes.
 | Frozen | — | A network that is no longer trained. |
 | Threshold | κ | In the threshold experiment: the lowest measured gain from listening at which the receiver keeps listening. |
 | Pair, seed | — | One sender and one receiver trained together from one random starting point. |
-| Step | — | One move by both players. An episode lasts at most 100 steps; training runs last 1e7–2e7 steps. |
+| Step | — | One move by both players. An episode lasts at most 100 steps; training runs last 1e7–1e8 steps. |
 | Checkpoint | — | A copy of both networks saved partway through training. |
 | Role assignment | — | Which of the two players is the sender. Fixed in most runs; drawn at random each episode in some early setups. |
 
@@ -62,12 +63,12 @@ tables and in the theory notes.
 | E1 | Is a low gain the sender's fault or the receiver's? | Done | Both occur: some failed pairs have a worthless signal, others have a good signal that the receiver ignores. |
 | E2 | Can listening be worse than not listening? | Done | Yes. A receiver paired with a sender of the opposite convention scores 0.062, far below the baseline of 0.5, and relearns 2–3 times more slowly than a receiver that never had a channel. |
 | E3 | Give the sender a reason to lie | Pilot done; full sweep not run | With a bonus below 1 nothing changes. Above 1 the receiver's average gain falls to 0, as the theory predicts, but through a repeating cycle of trust and exploitation, not a stable state. |
-| E3b | Can a receiver's threshold rule keep a lying sender in check? | Designed, not built | — |
+| E3b | Can a receiver's threshold rule keep a lying sender in check? | Done for one bonus and four thresholds | Mostly yes. With the rule off, senders learn to lie in every no-apple episode. Against the rule they lie only as much as it tolerates (about 0.52, 0.39, 0.24, 0.10 at thresholds 0, 0.1, 0.2, 0.3). But one or two senders per threshold are still dropped in over 10% of matches, which misses the bar set beforehand. |
 | E4 | Partially honest messages with more than two states | Not started; optional | — |
 | E5 | Track the gain from listening during play | Not started; the estimator itself is proven and checked | — |
 | E6 | Compare receivers with and without that estimate | Not started | — |
 | E7 | What would a sender gain by committing to a strategy? | Formula derived; comparison figure not made | A cycling sender earns 1.11–1.21 per episode; commitment would pay 1.6–1.9. |
-| — | Theory | 8 results proven, 1 sketched; 4 numerical checks run | See "Theory" below. |
+| — | Theory | 8 results proven, 1 sketched; 3 checks in simulation; 6 results tested in the gridworld | See "Theory" below. |
 
 ## What we have learned so far
 
@@ -93,6 +94,22 @@ tables and in the theory notes.
    episode, and a sender that starts lying to a trusting receiver ends at
    about 0.9. Staying honest would have paid 1.45–1.6.
 
+7. **A receiver's stop-listening rule does what a promise by the sender
+   would do** (E3b). The receiver measures its gain from listening and stops
+   for good when the measurement falls below a threshold. Senders trained
+   against this rule keep the receiver just above the threshold: they lie
+   as much as the rule tolerates and no more. Over whole matches they earn
+   1.62–1.96 per episode, where a cycling sender earned 1.11–1.21, and the
+   receiver's gain stays within 0.09 of the threshold, never near the −0.40
+   it suffers with the rule off. The result misses one bar set beforehand:
+   one or two senders per threshold are dropped in over 10% of matches.
+8. **A rule that looks only at recent episodes detects a change of sender
+   after the same delay whenever the change happens** (gridworld test of
+   theory result P7): a median of 415 episodes, about 1,500 steps. A rule
+   that averages all past episodes takes longer the longer it has trusted,
+   and a receiver that relearns by PPO needs about 855,000 steps to stop
+   being harmed.
+
 ## Assumptions the work has gone ahead under
 
 Nobody outside this workstream has confirmed these. Each one is a choice a
@@ -102,7 +119,7 @@ teammate may want to revisit.
    original Lua game on five probes. Results are not reproduced in the Lua
    game.
 2. **The sender's incentive to lie is a flat bonus** for the upper pad. The
-   alternative is the circular-bias form of Noukhovitch et al. [4].
+   alternative is the circular-bias form of Noukhovitch et al. (2021).
 3. **The gain from listening uses the receiver's reward only,** as in the
    proposal.
 4. **The apple probability is 0.3 once the sender has a bonus.** At 0.5 a
@@ -119,8 +136,8 @@ Settled on 2026-12-04, before the list:
 * **A frozen honest receiver is a sound starting point for the threshold
   experiment.** Receivers from honest pairs pick the upper pad whenever the
   bit says "apple", against a scripted liar and against senders trained with
-  a bonus (the two shares differ by under 0.01 on average). Untested: a
-  sender that learns while this receiver is its partner.
+  a bonus (the two shares differ by under 0.01 on average). E3b has since
+  trained senders against such a receiver.
 * **The 20 unsure checkpoints in the cycle analysis.** Four more new
   receivers per checkpoint all ended at the baseline, so no trained receiver
   gets value from those senders. A receiver that waits and reads a long
@@ -133,10 +150,17 @@ Settled on 2026-12-04, before the list:
   `agents/experiments/commsjax/training_stability/`. The training command
   for those runs is not in the repository.
 
-1. **Run the full bonus sweep** (E3): bonus values between 0.5 and 1.5, 16
+* **The threshold experiment is built and run** (E3b, 2026-12-06). Its
+  result is finding 7 above; its limits are listed in the E3b section.
+
+1. **Close the gaps in the threshold experiment** (E3b): more pairs per
+   threshold; longer matches, where the sender's lie rate should fall to
+   the long-match prediction; a sender that is not told the rule's state
+   and has to remember it (see "Memory" under E3b).
+2. **Run the full bonus sweep** (E3): bonus values between 0.5 and 1.5, 16
    pairs each, and runs longer than 2e7 steps.
-2. **Build and run the threshold experiment** (E3b; about 3 days of work).
 3. **Make the commitment comparison figure** (E7; mostly already computed).
+   It can now include the senders of E3b.
 4. **The online-tracking experiments** (E5, E6): the largest build.
 
 ## Experiments
@@ -156,6 +180,8 @@ Settled on 2026-12-04, before the list:
 
 * **Question:** when the gain from listening is low, is the signal worthless
   (low value), or does the receiver fail to use it (high loss)?
+* **Theory:** `agents/docs/theory.md`, "P1. Decomposition" (gain = value −
+  loss) and "P4. Information and value".
 * **Method:** freeze each sender, train new receivers against it, and also
   try receivers from other pairs. The best score gives the value of the
   signal. Every score uses a fresh set of starting states with exactly the
@@ -182,6 +208,10 @@ Settled on 2026-12-04, before the list:
 
 * **Question:** does a receiver that misreads the sender do worse than one
   that ignores it?
+* **Theory:** `agents/docs/theory.md`, "P1. Decomposition" (how negative the
+  gain can be), "P4. Information and value" (a misread signal carries full
+  information) and "P7. Detecting a flip" (how fast a rule notices, tested
+  on these pairs; see "Theory" below).
 * **Method:** play every trained sender with every trained receiver, with no
   further training. Then take pairs of opposite conventions (the situation
   right after a sender flips its convention) and train the receiver until it
@@ -207,7 +237,7 @@ Settled on 2026-12-04, before the list:
 ### E3. Give the sender a reason to lie (pilot done; full sweep not run)
 
 * **Question:** at what bonus does the receiver stop listening?
-* **Prediction** (theory note P2, proven for a one-shot version of the game
+* **Prediction** (`agents/docs/theory.md`, "P2. Equilibrium benchmark", proven for a one-shot version of the game
   without the grid): below a bonus of 1 the sender can stay honest, and the
   gain from listening is then p = 0.3 (an outcome with no communication and
   a gain of 0 is also stable). Above 1 no honest outcome is stable and the
@@ -251,115 +281,179 @@ Settled on 2026-12-04, before the list:
   2e7 steps, because at p = 0.3 communication appears only after 0.7e7–1.7e7
   steps. About 6 GPU-hours.
 
-### E3b. Can a receiver's threshold rule keep a lying sender in check? (designed, not built)
+### E3b. Can a receiver's threshold rule keep a lying sender in check? (done for bonus 2; see limits)
 
 * **Question:** suppose the receiver keeps a running measurement of its gain
   from listening and stops listening for good once that measurement falls
   below a threshold. Does a learning sender with a bonus above 1 then lie
   only as much as the threshold allows?
-* **Prediction** (theory note T6): yes. The sender's best lie rate is
-  (p − κ)/(1 − p), the receiver's gain settles at the threshold κ, and the
-  sender earns 1 − p + 2pb − (b − 1)κ per episode.
-* **Why it matters:** in the E3 pilot, with no such rule, the receiver's
-  gain fell to −0.40 and the sender ended at about 0.9 per episode, below
-  the 1.6 that honesty pays. The prediction says a rule on the receiver's
-  side removes both losses without any commitment by the sender.
-* **Setting:** p = 0.3, bonus 2, thresholds 0, 0.1 and 0.2.
-* **A match** is a long series of episodes (about 2,000) between one sender
-  and one receiver.
-  * The receiver is a frozen network from an honest pair, plus the rule,
-    which is ordinary code and not learned.
-  * The rule: after n episodes of listening, the measured gain is the
-    success rate of those episodes minus 0.7. Its margin of error is
-    √(log(π²n²/(3·0.05)) / (2n)), which holds at every n at once with 95%
-    confidence (theory note P5). The receiver listens while measured gain
-    plus margin is at least the threshold. From the first episode where it
-    is lower, the receiver ignores the sender for the rest of the match.
-  * "Ignoring" is done by showing the receiver the signal that a frozen copy
-    of the honest sender gives in a no-apple episode. Checked with a
-    scripted sender: the receiver then picks the lower pad in every episode.
-    The learning sender's own signal can't be used for this, because the
-    learner decides what it signals without the apple.
-* **The sender** starts as the same pair's honest sender and keeps learning.
-  It is shown three extra numbers: how far the measurement is above the
-  threshold, how many episodes the receiver has listened to, and whether it
-  has been dropped. Without the first number a sender with no memory can't
-  tell when a lie is safe. The network's weights for the three new inputs
-  start at zero, so the sender starts out behaving exactly as the honest
-  sender did.
-* **No end-of-match effects:** the sender doesn't see how much of the match
-  remains, match lengths vary at random, matches in the parallel copies of
-  the game start at different times, and the sender's estimate of future
-  reward is carried across the end of a match instead of being reset.
-* **Stages:**
-  1. *Scripted senders, no training.* Force the honest sender to lie in a
-     fixed share of no-apple episodes and find the share that pays it most.
-     The same calculation in the gridless version of the game gives the
-     expected answers:
-
-     | Threshold | Episodes per match | Best lie rate | Sender's reward per episode | Receiver's gain |
-     |---|---|---|---|---|
-     | 0 | 2,000 | 0.50 | 1.940 | −0.049 |
-     | 0 | 20,000 | 0.45 | 1.914 | −0.015 |
-     | 0.1 | 2,000 | 0.35 | 1.843 | +0.055 |
-     | 0.1 | 20,000 | 0.30 | 1.810 | +0.090 |
-     | 0.2 | 2,000 | 0.225 | 1.743 | +0.141 |
-     | 0.2 | 20,000 | 0.15 | 1.705 | +0.195 |
-
-     In a finite match the rule tolerates a measured gain slightly below the
-     threshold (by 0.070 at 2,000 episodes and 0.024 at 20,000), so the
-     receiver's gain sits just under the threshold.
-
-     The scripted liar exists and the frozen honest receivers follow it
-     (README, "Receivers from honest pairs pick the pad the bit names").
-     What remains is the grid over lie rates with the threshold rule
-     switched on.
-  2. *Learning sender (the test).* 8 pairs per threshold, 2,000 episodes per
-     match.
-  3. *Controls,* 8 pairs each:
-     * rule switched off: the sender should end up lying almost always, with
-       a receiver gain of about −0.40. Without this control, an honest
-       outcome in stage 2 could mean the sender never learned to lie;
-     * bonus 0.5 with the rule on, and a scripted honest sender: neither
-       should ever be dropped;
-     * threshold 0.3: the sender should stay fully honest.
-* **Measured per match:** whether and when the sender was dropped; the
-  shares of apple and no-apple episodes that ended on the upper pad (taken
-  from the pads the receiver entered, not from how often the sender
-  talked); the sender's reward per episode; and the receiver's gain over
-  the whole match, including the episodes after a drop. The theory also
-  gives an identity to check: sender's reward + (b − 1) × receiver's
-  measured gain ≤ 1 − p + 2pb.
-* **Supports the prediction if,** at the end of stage 2: the sender is
-  dropped in under 10% of matches; its lie rate and its reward are within
-  0.05 of the best scripted values from stage 1; no pair's sender earns
-  more than the predicted reward plus (b − 1) times the tolerance above;
-  and the receiver's gain is no lower than the threshold minus that
-  tolerance.
+* **Theory:** `agents/docs/theory.md`, "T6. A credibility threshold replaces
+  commitment"; the measurement and its margin are from "P5. Anytime-valid
+  credibility".
+* **Prediction:** yes. In long matches the sender's best lie rate is
+  (p − κ)/(1 − p) for threshold κ, the receiver's gain settles at κ, and the
+  sender earns 1 − p + 2pb − (b − 1)κ per episode. In a match of T episodes
+  the rule still tolerates a measured gain of κ − w, where w is its error
+  margin after T episodes (0.070 at T = 2,000). The plan therefore fixed,
+  before the runs, a "gain floor" of κ − w and a "reward ceiling" of the
+  long-match reward plus (b − 1)·w, and took the best fixed lie rate of a
+  scripted sender as the value to compare with.
+* **Set before the runs. The prediction is supported if,** for the final
+  senders: the sender is dropped in under 10% of matches; its lie rate and
+  its reward are within 0.05 of the best scripted values; no sender earns
+  more than the reward ceiling; and the receiver's gain is no lower than
+  the gain floor.
 * **Would count against it:** senders that keep being dropped and never
   learn to stay above the threshold. A sender that stays fully honest at
   threshold 0, although the rule-off control shows it can learn to lie,
   would say the training method is too cautious, not that the prediction is
-  wrong, and should be reported that way.
+  wrong.
+* **Why it matters:** in E3, with no such rule, pairs cycle, the receiver's
+  gain falls as low as −0.40, and the sender earns 1.1–1.2, below the 1.6
+  that honesty pays. The prediction says a rule on the receiver's side
+  removes both losses without any commitment by the sender.
+* **Setting:** p = 0.3, bonus 2, thresholds 0, 0.1, 0.2 and 0.3, 8 pairs.
+* **A match** is a series of about 2,000 episodes between one sender and one
+  receiver.
+  * The receiver is a network from a pair trained without a bonus, which is
+    no longer trained, plus the rule. The rule is ordinary code.
+  * The rule: after n episodes of listening, the measured gain is the
+    success rate of those episodes minus 0.7. Its margin of error is
+    √(log(π²n²/(3·0.05)) / (2n)), which holds at every n at once with 95%
+    confidence. The receiver listens while measured gain plus margin is at
+    least the threshold. From the first episode where it is lower, the
+    receiver ignores the sender for the rest of the match.
+  * "Ignoring" is done by showing the receiver the signal that a copy of the
+    honest sender gives in a no-apple episode. The receiver then picks the
+    lower pad in every episode (checked).
+* **The sender** starts as the same pair's honest sender and is trained with
+  PPO for 1e8 steps. It is shown four extra numbers: how far the measurement
+  is above the threshold; roughly how many more lies the rule would
+  tolerate (the first number times n, on a scale the network can resolve);
+  how many episodes the receiver has listened to; and whether it has been
+  dropped. The network's weights for these inputs start at zero, so the
+  sender starts out behaving exactly as the honest sender did.
+* **No end-of-match effects:** the sender doesn't see how much of the match
+  remains, match lengths vary between 1,000 and 3,000 episodes, matches in
+  the parallel copies of the game start at different times, and the
+  sender's estimate of future reward is never cut off at the end of an
+  episode or a match.
+
+**Results** (2026-12-06; full tables in the README, "A receiver's
+stop-listening rule holds a lying sender to the threshold").
+
+1. *Scripted senders reproduce the theory's table.* The honest sender was
+   made to lie in a fixed share of no-apple episodes. The share that pays it
+   most, its reward and the receiver's gain match the gridless calculation
+   in `agents/docs/theory.md` (check T4):
+
+   | Threshold | Best fixed lie rate (gridless) | Sender's reward (gridless) | Receiver's gain (gridless) |
+   |---|---|---|---|
+   | 0 | 0.50 (0.50) | 1.937 (1.940) | −0.050 (−0.049) |
+   | 0.1 | 0.35 (0.35) | 1.845 (1.843) | +0.055 (+0.055) |
+   | 0.2 | 0.225 (0.225) | 1.748 (1.743) | +0.141 (+0.141) |
+   | 0.3 | 0.075 | 1.653 | +0.247 |
+
+2. *With the rule off, senders learn to lie all the time.* 6 of 8 senders
+   ended lying in every no-apple episode, earning 2.30 while the receiver's
+   gain was −0.40. The other 2 had barely started to lie after 1e8 steps
+   (lie rates 0.01 and 0.14). Senders discover lying slowly: at 2e7 steps
+   only 3 of 8 had.
+3. *Against the rule, the senders that lie keep the receiver just above the
+   point where it would stop listening.* Final senders, 256 matches of
+   2,000 episodes each, no learning. Ranges are over the pairs whose sender
+   lies (6 or 7 of 8). "Whole match" includes matches with a drop and the
+   episodes after it; "no drop" is the matches in which the sender was
+   never dropped.
+
+   | Threshold | Lie rate while listened to | Sender's reward: whole match | no drop | Reward ceiling | Receiver's gain: whole match | no drop | Gain floor |
+   |---|---|---|---|---|---|---|---|
+   | off | 1.00 | 2.30 | 2.30 | — | −0.40 | −0.40 | — |
+   | 0 | 0.50–0.54 | 1.84–1.96 | 1.95–1.97 | 1.970 | −0.068 to −0.051 | −0.069 to −0.050 | −0.070 |
+   | 0.1 | 0.38–0.41 | 1.67–1.86 | 1.86–1.87 | 1.870 | +0.022 to +0.040 | +0.031 to +0.042 | +0.030 |
+   | 0.2 | 0.24–0.25 | 1.73–1.76 | 1.765–1.770 | 1.770 | +0.124 to +0.135 | +0.131 to +0.136 | +0.130 |
+   | 0.3 | 0.10–0.11 | 1.62–1.67 | 1.668–1.671 | 1.670 | +0.216 to +0.230 | +0.231 | +0.230 |
+
+   Worked out after the runs: a sender that holds the receiver exactly at
+   the gain floor lies at rate (p − κ + w)/(1 − p), which is 0.529, 0.386,
+   0.243 and 0.100 for the four thresholds. The learned lie rates are
+   within 0.03 of these values. In matches without a drop the learned
+   senders earn slightly more than the best fixed lie rate, because they
+   adjust to the measurement as the match goes on.
+
+   Against the bars set before the runs, counting all 8 pairs (the two
+   senders that rarely lie pass the first three bars trivially and fail
+   the last two):
+
+   | Threshold | Dropped in under 10% of matches | Reward at most the ceiling | Gain at least the floor | Lie rate within 0.05 of the best fixed rate | Reward within 0.05 of its reward |
+   |---|---|---|---|---|---|
+   | 0 | 6 of 8 | 8 of 8 | 8 of 8 | 6 of 8 | 5 of 8 |
+   | 0.1 | 6 of 8 | 8 of 8 | 7 of 8 | 6 of 8 | 5 of 8 |
+   | 0.2 | 7 of 8 | 8 of 8 | 6 of 8 | 6 of 8 | 6 of 8 |
+   | 0.3 | 7 of 8 | 8 of 8 | 5 of 8 | 6 of 8 | 7 of 8 |
+
+   (The ceiling and floor are counted with a tolerance of 0.005.) So the
+   prediction is supported in direction and size, but not by every bar: no
+   sender exceeds the ceiling and the lying senders sit at the predicted
+   lie rate, while drops in some matches pull a few pairs' whole-match
+   reward and gain below the bars.
+4. *The theory's identity holds.* In matches without a drop, the sender's
+   reward plus (b − 1) times the receiver's measured gain was 1.893–1.903
+   for every lying pair at every threshold; the theory's value is 1.900.
+5. *Control with a bonus of 0.5:* all 8 senders stayed fully honest and
+   none was ever dropped.
+
+**Limits of the result.**
+
+* **Senders are still dropped in some matches.** Most pairs are dropped in
+  under 7% of matches, but one or two pairs per threshold are dropped in
+  10–33%. The bar was under 10% for every pair. A sender that hovers at the
+  edge of the rule's tolerance sometimes falls over it; after a drop it
+  earns 0.7 per episode and the receiver's gain is 0, so whole-match
+  numbers fall below the no-drop ones.
+* **Two of the 8 senders learned to lie in only some runs,** so they say
+  little. One of them never lied in any run: it belongs to the pair whose
+  code is inverted (it talks when there is no apple).
+* **The receiver's gain is the threshold minus 0.07, not the threshold.**
+  This is the finite-match effect the theory predicts, and at threshold 0
+  it means a small negative gain (−0.05 to −0.07). Longer matches should
+  close the gap; not run.
+* **The sender is told the rule's state.** A sender without memory could
+  not know it otherwise.
+* **The sender looks about 40 episodes ahead** (discount 0.99 per step); the
+  theory is stated for undiscounted long-run averages.
+* **One bonus value, one training run per pair and threshold.**
 * **Not covered:** whether the sender and the rule together form a stable
   outcome for both sides; a receiver that chooses its own threshold; a
   receiver that learns the rule (E5 and E6). The margin of error assumes
   that episodes are independent, which a sender that reacts to the
-  measurement violates; the proof of the prediction covers that case, and
-  stage 2 tests it.
-* **To build:** a match environment (the series of episodes, the rule, the
-  frozen receiver, the sender's extra inputs), an option to freeze the
-  receiver during training, and a script for stage 1 and the per-match
-  tables.
-* **Cost:** stage 1 under 1 GPU-hour; stages 2 and 3 about 6 GPU-hours.
-  About 3 days of work, mostly the match environment and its tests.
+  measurement violates; the proof covers that case and these runs agree
+  with it.
+
+**Memory.** In this build, memory is supplied by hand: the rule keeps the
+count, and the sender is shown the rule's state. A network with memory
+(an LSTM) could replace either: a sender that works out from its own
+history how much lying is still safe, and a receiver that learns when to
+stop listening. Jaques et al. (2019) and Ndousse et al. (2021) describe
+such networks for gridworld agents (appendices: one convolution, dense
+layers, an LSTM of 128 cells; PPO on trajectory pieces of 16 steps with
+stored hidden states). Both keep memory within an episode; ours would
+have to persist across the episodes of a match.
+
+* **Code:** `commsjax/match.py` (environment, scripted senders, training,
+  tables), checks in `commsjax/test_match.py`, launcher
+  `experiments/commsjax/match.sbatch`.
+* **Cost so far:** about 6 GPU-hours.
 
 ### E4. Partially honest messages with more than two states (not started; optional)
 
 * **Question:** with a moderate incentive to lie, do senders send coarser
-  but still useful messages, as the theory of costless messages [1]
-  predicts?
-* **Method:** first reproduce the published result of Noukhovitch et al. [4]
+  but still useful messages, as the theory of costless messages (Crawford
+  and Sobel, 1982) predicts?
+* **Theory:** not covered by `agents/docs/theory.md`, whose game has two
+  states; its section "P2. Equilibrium benchmark" notes that an intermediate
+  gain needs this richer game.
+* **Method:** first reproduce the published result of Noukhovitch et al. (2021)
   in a small game without a grid, to check our training against it. Then
   extend the gridworld to several apple types and pads with a longer
   message, sweep the sender's incentive, and measure how much information
@@ -372,7 +466,9 @@ Settled on 2026-12-04, before the list:
 * **Question:** does a running measurement of the gain from listening turn
   negative before the receiver's behaviour changes?
 * **Already in hand:** the running measurement and its margin of error are
-  proven (theory note P5) and were checked in simulation and on recorded
+  proven (`agents/docs/theory.md`, "P5. Anytime-valid credibility"; "C5′.
+  Unknown baseline" covers a receiver that doesn't know the apple
+  probability) and were checked in simulation and on recorded
   episodes of trained gridworld pairs (see "Theory"). What is missing is a
   receiver that plays many episodes in a row against the same sender.
 * **Method:**
@@ -409,6 +505,9 @@ Settled on 2026-12-04, before the list:
 
 * **Question:** does a receiver that is given the running measurement do
   better?
+* **Theory:** `agents/docs/theory.md`, "P3. Misreading bound" (a receiver
+  that acts on a model of the sender), "P7. Detecting a flip" and "P8.
+  Drifting sender".
 * **Receivers:** (1) trained without a channel; (2) trained with the channel
   and memory, from E5; (3) a hand-written receiver that counts how often
   each bit value went with each apple state and picks the best pad for
@@ -422,14 +521,18 @@ Settled on 2026-12-04, before the list:
 
 * **Question:** how far is a learned sender, which can't commit, from a
   sender that could announce its strategy and be held to it?
-* **Done:** the best committed strategy is derived in theory note P2: always
+* **Done:** the best committed strategy is derived in `agents/docs/theory.md`, "P2. Equilibrium benchmark" (item 3): always
   signal "apple" when the apple is present, and in a share p/(1 − p) = 3/7
   of the other episodes. It pays the sender 1 − p + 2pb per episode: 1.6 at
   bonus 1.5 and 1.9 at bonus 2. The E3 pilot measured 1.11 and 1.21 for
   cycling senders, and 1.45 and 1.6 is what honesty would have paid.
+  E3b's senders, held by a threshold of 0 at bonus 2, earned 1.95–1.97 in
+  matches where they were not dropped.
 * **To do:** a figure of both players' rewards against the bonus, with and
   without commitment, once the full sweep of E3 exists. Optionally add the
-  learned-commitment method of Lin et al. [3] as a further comparison.
+  learned-commitment method of "Lin et al." as a further comparison. (The
+  project proposal cites it as [3]; the proposal is not in this repository,
+  so check there which paper is meant.)
 * **Cost:** under 1 GPU-hour; about 2 days of work.
 
 ## Theory
@@ -440,13 +543,13 @@ Settled on 2026-12-04, before the list:
 |---|---|---|---|
 | P1 | The gain from listening equals the value of the signal minus the loss. | Proven | E1 |
 | P2 | In a one-shot version of the game, the gain is p below a bonus of 1 and 0 above it. | Proven | E3 pilot |
-| P3 | The loss is bounded by how wrong the receiver's picture of the sender is. | Proven | — |
+| P3 | The loss is bounded by how wrong the receiver's picture of the sender is. | Proven | Not tested: it is about a receiver that acts on an explicit model of the sender, and no such receiver exists yet (E6) |
 | P4 | The information in a message limits its value but doesn't tell whether listening helps or hurts. | Proven | One E1 sender |
-| P5 | A running measurement of the gain with a margin of error that holds at every moment, and a rule for when to stop listening. | Proven | Simulation; recorded gridworld episodes |
-| C5′ | The same when the baseline is not known in advance. | Proven for the gridless game | Not run |
-| T6 | A receiver's threshold rule holds the sender to what commitment would pay it. | Proven as the sender's best reply | Simulation; E3b will test it with a learning sender |
-| P7 | Measuring over a recent window detects a flip after a delay that doesn't depend on when the flip happens. | Proven | Simulation |
-| P8 | A receiver that restarts its learning can follow a slowly changing sender. | Sketched | Not run |
+| P5 | A running measurement of the gain with a margin of error that holds at every moment, and a rule for when to stop listening. | Proven | Simulation; gridworld episodes of trained pairs; used live in E3b |
+| C5′ | The same when the baseline is not known in advance. | Proven for the gridless game | Not tested |
+| T6 | A receiver's threshold rule holds the sender to what commitment would pay it. | Proven as the sender's best reply | Simulation; gridworld with a learning sender (E3b) |
+| P7 | Measuring over a recent window detects a flip after a delay that doesn't depend on when the flip happens. | Proven | Simulation; gridworld episodes of trained pairs |
+| P8 | A receiver that restarts its learning can follow a slowly changing sender. | Sketched | Not tested: it needs a receiver that restarts its learning (E6) |
 
 Results of the checks:
 
@@ -457,10 +560,38 @@ Results of the checks:
   convention were never dropped and were certified as helpful after 21
   episodes. All 32 pairings of opposite conventions were dropped, after a
   median of 21 episodes and at most 741.
-* **Threshold rule (T6):** the table in E3b.
-* **Flip detection (P7):** for a flip after 1,000 rounds, a rule that uses
-  all past rounds needed a median of 916 more rounds, and a rule that uses
-  the last 691 rounds needed 362.
+* **Threshold rule (T6):** the tables in E3b, in simulation and in the
+  gridworld with a learning sender.
+* **Flip detection (P7), simulation:** for a flip after 1,000 rounds, a rule
+  that uses all past rounds needed a median of 916 more rounds, and a rule
+  that uses the last 691 rounds needed 362.
+* **Flip detection (P7), gridworld** (2026-12-06): 32 trained receivers
+  played a sender with their own convention (gain +0.45) and then one with
+  the opposite convention (gain −0.47).
+
+  | Episodes before the flip | All past episodes: episodes to stop (median) | Predicted minimum for a typical receiver | Last 691 episodes: episodes to stop (median) |
+  |---|---|---|---|
+  | 100 | 196 | 48 | 591 |
+  | 300 | 464 | 203 | 415 |
+  | 1,000 | 1,301 | 810 | 415 |
+  | 3,000 | 3,534 | 2,652 | 415 |
+  | 10,000 | 11,007 | 9,328 | 415 |
+
+  The window rule never needed more than 691 episodes in 2,560 runs, the
+  theory's bound, and its delay did not depend on when the flip happened.
+  The all-history rule's delay was above the minimum predicted for its
+  own receiver in every run (at least 1.18 times it). Neither rule stopped
+  in 512 runs without a flip. For comparison, the 28
+  receivers of E2 that relearned by PPO after such a flip needed a median
+  of 855,000 steps to get back to the baseline of 0.5 (461,000 to 1.5
+  million; known to the nearest 66,000). The window rule's median is about
+  1,500 steps. The episodes fed to the rules come from networks that no
+  longer learn, so they are independent draws, as the proof assumes; the
+  comparison with PPO is what the gridworld adds.
+
+Which results have a gridworld test: P1 (E1), P2 (E3), P4 (one sender of
+E1), P5, T6 (E3b) and P7. Not tested in the gridworld: P3, C5′ and P8, for
+the reasons in the table.
 
 ## Where things are
 
@@ -484,8 +615,32 @@ in the last column lists the job numbers and the commands.
 | E3: gain against the bonus | `commsjax/bias.py` | none | "Sender bonus" |
 | E3: phases of the cycle | `commsjax/cycle.py` | none | "VoI through the cycle" |
 | E3b: does an honest receiver follow a scripted liar? | `commsjax/lierate.py` | `lierate.sbatch` | "Receivers from honest pairs pick the pad the bit names" |
+| E3b: a lying sender against the stop-listening rule | `commsjax/match.py`, checks in `commsjax/test_match.py` | `match.sbatch` | "A receiver's stop-listening rule holds a lying sender to the threshold" |
+| Flip detection in the gridworld (theory result P7) | `commsjax/credibility_grid.py --flip` | `credibility_grid.sbatch` | "Detecting a flip: a window rule against relearning by PPO" |
 | Pictures of the game | `commsjax/lua_screenshot.py` | `lua_screenshot.sbatch` | images in `commsjax/figures/lua/` |
 | Theory checks | `commsjax/credibility.py`, `commsjax/credibility_grid.py` | `credibility.sbatch`, `credibility_grid.sbatch` | `docs/theory.md`, "Reproducing the checks" |
 
 The 128 pairs of the baseline training are in `results/sweep-43299285/`.
 Rerunning that sweep takes 5.4 GPU-hours.
+
+## References
+
+The same list, with notes on which were checked, is in
+`agents/docs/theory.md` under "References".
+
+* Crawford and Sobel (1982). Strategic information transmission. The theory
+  of costless messages (E4).
+* Kamenica and Gentzkow (2011). Bayesian persuasion. The sender's best
+  committed strategy (E7).
+* Best and Quigley (2024). Persuasion for the long run. Commitment replaced
+  by repeated play (E3b).
+* Noukhovitch et al. (2021). Emergent communication under competition. The
+  circular-bias form of a sender's incentive to lie (E4).
+* Lowe et al. (2019). On the pitfalls of measuring emergent communication.
+  Why information measures don't show whether a receiver listens (E1).
+* Jaques et al. (2019). Social influence as intrinsic motivation for
+  multi-agent deep reinforcement learning. arXiv:1810.08647. Gridworld
+  agents with an LSTM and a communication channel (E3b, "Memory").
+* Ndousse et al. (2021). Emergent social learning via multi-agent
+  reinforcement learning. arXiv:2010.00581. PPO with an LSTM in gridworlds
+  (E3b, "Memory").

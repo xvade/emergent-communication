@@ -1,7 +1,8 @@
 # Theory notes: Learned Credibility Without Commitment
 
 Statements and proof outlines for the paper's theory section. Each result
-lists its status and the experiment that checks it. Written 2026-11-29.
+lists its status and the experiment that checks it. Written 2026-11-29;
+gridworld tests of T6 and P7 added 2026-12-06.
 
 ## Summary
 
@@ -9,13 +10,13 @@ lists its status and the experiment that checks it. Written 2026-11-29.
 |---|---|---|---|
 | P1 | Δ = VoI − L, and L is the receiver's best-response gap | Proven | E1 (README) |
 | P2 | In the binary game the receiver's equilibrium Δ is a step in the bias b | Proven | E3 pilot: the time average of Δ matches, but pairs above b = 1 cycle and are not in the equilibrium |
-| P3 | L is bounded by how wrongly the receiver models the sender | Proven; novelty unchecked | — |
+| P3 | L is bounded by how wrongly the receiver models the sender | Proven; novelty unchecked | Not tested: needs a receiver that acts on a model of the sender (E6) |
 | P4 | Mutual information bounds VoI and Δ but not their sign | Proven; novelty unchecked | E1's failing senders |
-| P5 | An anytime-valid credibility estimate, and a rule with guarantees | Proven | T1, T2 |
-| C5′ | P5 with an unknown baseline | Proven for the binary game | Not run |
-| T6 | A credibility threshold holds the sender to its commitment payoff | Proven as a best reply | T4 |
-| P7 | A sliding window detects a flip with a delay independent of its timing | Proven | T3 |
-| P8 | A restarting no-regret receiver tracks a slowly drifting sender | Sketched; citations to verify | Not run |
+| P5 | An anytime-valid credibility estimate, and a rule with guarantees | Proven | T1, T2; used live in E3b |
+| C5′ | P5 with an unknown baseline | Proven for the binary game | Not tested |
+| T6 | A credibility threshold holds the sender to its commitment payoff | Proven as a best reply | T4; gridworld with a learning sender (E3b) |
+| P7 | A sliding window detects a flip with a delay independent of its timing | Proven | T3; gridworld episodes of trained pairs |
+| P8 | A restarting no-regret receiver tracks a slowly drifting sender | Sketched; citations to verify | Not tested: needs a restarting receiver (E6) |
 
 Open: whether the pair in T6 is an equilibrium, T6 under discounting, and
 C5′ for games where the state is not revealed.
@@ -321,6 +322,42 @@ Best fixed y on a grid:
 
 Figure: `strategic.png` in the job's output directory.
 
+**Check in the gridworld: E3b** (2026-12-06; `agents/commsjax/match.py`;
+p = 0.3, b = 2, matches of T = 2,000 episodes, so w_T = 0.070). The receiver
+is a trained network that no longer learns, plus the rule. The sender is
+trained by PPO from an honest sender and is shown the rule's state
+(Δ̂ₙ + wₙ − κ, n, and whether it has been dropped).
+
+* Scripted senders with a fixed y reproduce the table above: best y 0.50,
+  0.35 and 0.225 and payoffs 1.937, 1.845 and 1.748 for κ = 0, 0.1 and 0.2.
+* With the rule off, 6 of 8 learning senders reached y = 1 (Δ = −0.40). The
+  other 2 had barely begun to lie.
+* Against the rule, the senders that lie settle at Δ = κ − w_T, the lowest
+  gain the rule tolerates at the end of a match, so y = (p − κ + w_T)/(1 − p).
+  This finite-horizon value was worked out after the runs, from the T4
+  remark above; before the runs the plan compared against the best fixed y.
+
+| κ | Learned y | (p − κ + w_T)/(1 − p) | Sender's payoff | V(κ) + (b − 1)·w_T | Receiver's Δ | κ − w_T |
+|---|---|---|---|---|---|---|
+| 0 | 0.50–0.54 | 0.529 | 1.95–1.97 | 1.970 | −0.050 to −0.069 | −0.070 |
+| 0.1 | 0.38–0.41 | 0.386 | 1.86–1.87 | 1.870 | +0.031 to +0.042 | +0.030 |
+| 0.2 | 0.24–0.25 | 0.243 | 1.765–1.770 | 1.770 | +0.131 to +0.136 | +0.130 |
+| 0.3 | 0.10–0.11 | 0.100 | 1.668–1.671 | 1.670 | +0.231 | +0.230 |
+
+  Payoffs and Δ are for matches without a drop; ranges are over the 6 or 7
+  pairs whose sender lies. Over whole matches, drops included, the payoffs
+  are 1.84–1.96, 1.67–1.86, 1.73–1.76 and 1.62–1.67, and Δ is −0.07 to
+  −0.05, +0.02 to +0.04, +0.12 to +0.14 and +0.22 to +0.23: a dropped
+  sender earns 1 − p from then on and the receiver's gain is 0.
+* Statement 3 holds: sender's average + (b − 1)·Δ̂ₙ was 1.893–1.903 per
+  pair in matches without a drop, against 1 − p + 2pb = 1.900.
+* With b = 0.5, all 8 senders stayed honest and none was dropped.
+* Limits. Senders are dropped in some matches (under 7% for most pairs,
+  10–33% for one or two pairs per κ). The sender discounts at 0.99 per step,
+  about 40 episodes, while the statement is for long-run averages. The
+  sender is handed the rule's state instead of remembering it. One run per
+  pair and κ.
+
 ## P7. Detecting a flip
 
 **Statement.** Fix a horizon T and a smallest harm Δ_min. Let
@@ -354,8 +391,41 @@ many rounds have passed.
 
 The all-history delay grows in proportion to τ. The window's delay stays near
 362, but the window is slower for τ ≤ 100. Neither rule raised a false alarm
-without a flip. Limits: T and Δ_min must be fixed in advance; matrix game
-only; no PPO receiver for comparison.
+without a flip. Limits: T and Δ_min must be fixed in advance. T3 itself is a
+matrix game with no PPO receiver; the gridworld check below adds both.
+
+**Check in the gridworld** (job 43899283, 2026-12-06;
+`agents/commsjax/credibility_grid.py --flip`; p = 0.5). 32 trained receivers
+each played real episodes with a sender of their own convention
+(Δ = +0.45) and, after τ episodes, with a sender of the opposite convention
+(Δ = −0.47). W = 691 and δ = 0.05 as in T3. Each receiver's episodes were
+reshuffled 16 times, 512 runs per τ.
+
+| τ | All-history: median delay | Lower bound, median receiver | Window: median delay | Window: slowest run |
+|---|---|---|---|---|
+| 100 | 196 | 48 | 591 | 691 |
+| 300 | 464 | 203 | 415 | 667 |
+| 1,000 | 1,301 | 810 | 415 | 655 |
+| 3,000 | 3,534 | 2,652 | 415 | 691 |
+| 10,000 | 11,007 | 9,328 | 415 | 637 |
+
+* Statement 2 held in all 2,560 runs: the window rule stopped within W
+  episodes of the flip. Its delay does not depend on τ once τ ≥ W − 415.
+* Statement 3 held: the all-history rule's delay grows with τ. The bound
+  depends on each receiver's own Δ₁ (+0.07 to +0.50), so it was checked run
+  by run: no run stopped earlier than its bound, and the smallest ratio of
+  delay to bound was 1.18 (at τ = 10,000). At τ = 10,000 one receiver had
+  not stopped after 16,384 harmful episodes in any of its 16 runs.
+* Statement 1: neither rule stopped in 512 runs of 10,000 episodes without
+  a flip.
+* PPO for comparison: in E2's flip runs, 28 receivers that kept training
+  against an opposite-convention sender needed a median of 855,000
+  environment steps to return to J₀ (461,000 to 1,510,000; logged every
+  66,000 steps) and 2.1 million to reach 0.9. The window rule's median delay
+  is 415 episodes, about 1,500 steps.
+* The episodes come from networks that no longer learn, so they are
+  independent, as the proof assumes. The check shows that gridworld
+  outcomes behave like the binary game's and adds the PPO comparison.
 
 ## P8. Drifting sender (sketch)
 
@@ -390,10 +460,19 @@ sbatch agents/experiments/commsjax/credibility.sbatch flip         # T3
 R=agents/experiments/commsjax/results
 sbatch agents/experiments/commsjax/credibility_grid.sbatch \
   --crossplay $R/crossplay-<id> $R/sweep-<id>/separate-fixed-comm-*  # T2
+sbatch agents/experiments/commsjax/credibility_grid.sbatch --flip \
+  --crossplay $R/crossplay-<id> $R/sweep-<id>/separate-fixed-comm-* \
+  --ppo-flip $R/flip-<id> $R/flip-<id>                               # P7 in the gridworld
+X=agents/experiments/commsjax/match.sbatch                           # T6 in the gridworld (E3b)
+sbatch $X --scripted --init $R/<honest pairs, p = 0.3> --out $R/match-scripted
+sbatch $X --init $R/<honest pairs> --out $R/match-norule-1e8 --no-rule --total-steps 1e8
+sbatch $X --init $R/<honest pairs> --out $R/match-k<κ>-1e8 --kappa <κ> --total-steps 1e8
+python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-*-1e8
 ```
 
-Code: `agents/commsjax/credibility.py` (matrix game) and
-`agents/commsjax/credibility_grid.py` (gridworld).
+Code: `agents/commsjax/credibility.py` (matrix game),
+`agents/commsjax/credibility_grid.py` (gridworld episodes of trained pairs)
+and `agents/commsjax/match.py` (gridworld matches with a learning sender).
 
 ## References
 
@@ -416,6 +495,12 @@ Confirmed by search (abstract level; read the theorems before quoting them):
 * Hellman and Raviv (1970). Probability of error, equivocation, and the
   Chernoff bound. Feder and Merhav (1994). Relations between entropy and
   error probability.
+* Jaques et al. (2019). Social influence as intrinsic motivation for
+  multi-agent deep reinforcement learning (arXiv:1810.08647). Ndousse et al.
+  (2021). Emergent social learning via multi-agent reinforcement learning
+  (arXiv:2010.00581). Gridworld agents with an LSTM; their appendices give
+  the network and training details. Relevant to replacing the hand-fed rule
+  state of E3b by memory. Appendices read 2026-12-06.
 * Huttegger (2007). Evolution and the explanation of meaning. Pawlowitsch
   (2008). Why evolution does not always lead to an optimal signaling system.
 * Howard, Ramdas, McAuliffe and Sekhon (2021). Time-uniform, nonparametric,
