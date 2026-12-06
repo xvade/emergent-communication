@@ -44,6 +44,16 @@ state starts fresh in every mode. Saved: flip.npz (success and sender talk
 rates per update for each mode, one row per pair and replicate),
 flip_summary.json and params.pkl (final parameters per mode, leaves
 (rows, 2, ...): agent 0 sender, agent 1 receiver; row = pair * R + replicate).
+
+  python -m commsjax.flip --analyze FLIP_DIR [FLIP_DIR ...]      # numpy only
+
+`--analyze` compares the modes of one or more outputs that used the same
+pairs and replicates (for example one job for the misreading and new
+receivers and one for the two control kinds). It prints, per mode, how many
+runs reached 0.99 and the median steps to 0.9 and 0.99; for each pair of
+modes, the ratio of steps run by run against the same frozen sender; the
+medians split by the sender's convention; and every run that ended below
+0.999 with its sender.
 """
 import argparse
 import json
@@ -87,6 +97,50 @@ def pick_pairs(names, xdir, n, seed):
   return pairs
 
 
+def analyze(dirs):
+  """Compare relearning speed between the modes of one or more flip outputs."""
+  modes, pairs, rows = {}, None, None
+  for d in dirs:
+    with open(os.path.join(d, "flip_summary.json")) as f:
+      s = json.load(f)
+    if pairs is None:
+      pairs, rows = s["pairs"], s.get("row_pair", list(range(len(s["pairs"]))))
+    assert [p["sender"] for p in s["pairs"]] == [p["sender"] for p in pairs], "outputs use different pairs"
+    modes.update(s["modes"])
+  n = len(rows)
+  conv = np.array([pairs[q]["sender_conv"] for q in rows])
+  steps = {m: {th: np.array([np.nan if v is None else v for v in r[f"steps_to_{th}"]], float)
+               for th in ("0p9", "0p99")} for m, r in modes.items()}
+  med = lambda v: np.nanmedian(v) if np.isfinite(v).any() else float("nan")
+  print(f"{len(pairs)} pairs, {n} runs per mode")
+  print("mode               reached 0.99   median steps to 0.9   to 0.99   | to 0.9 with talk-when-apple "
+        "senders / with the inverse")
+  for m in modes:
+    s9, s99 = steps[m]["0p9"], steps[m]["0p99"]
+    print(f"{m:18s} {np.isfinite(s99).sum():3d}/{n}        {med(s9):.3g}              {med(s99):.3g}"
+          f"   | {med(s9[conv == 'apple']):.3g} / {med(s9[conv == 'noapple']):.3g}")
+  print("\nratio of steps, run by run against the same frozen sender (a run that never reached the "
+        "threshold counts as slower; the ratio uses runs where both reached it)")
+  names = list(modes)
+  for i, a_ in enumerate(names):
+    for b_ in names[i + 1:]:
+      for th in ("0p9", "0p99"):
+        x, y = steps[a_][th], steps[b_][th]
+        both = np.isfinite(x) & np.isfinite(y)
+        r = x[both] / y[both]
+        x, y = np.where(np.isnan(x), np.inf, x), np.where(np.isnan(y), np.inf, y)   # never reached = slowest
+        slower, faster = int((x > y).sum()), int((x < y).sum())
+        print(f"  {a_} / {b_}, to {th.replace('p', '.')}: median {np.median(r):.2f} "
+              f"(range {r.min():.2f}-{r.max():.2f}); first is slower in {slower}, faster in {faster} of {n}")
+  print("\nruns that ended below 0.999 (mean success of the last 10 updates):")
+  for m, r in modes.items():
+    last = np.array(r["last10_success"])
+    low = np.flatnonzero(last < 0.999)
+    print(f"  {m}: {len(low)} of {n}" + "".join(
+        f"\n    row {q}: {pairs[rows[q]]['sender']} ({conv[q]}) -> {pairs[rows[q]]['receiver']}  {last[q]:.3f}"
+        for q in low))
+
+
 BATCH = 8   # training runs per compiled call; 8 fit on a 48 GB L40S, 16 don't
 ALL_MODES = ("mismatch-frozen", "fresh-frozen", "mismatch-both", "nocomm-frozen", "randtalk-frozen")
 
@@ -102,9 +156,10 @@ def load_receivers(dirs):
 
 def main():
   p = argparse.ArgumentParser()
-  p.add_argument("dirs", nargs="+")
-  p.add_argument("--crossplay", required=True)
-  p.add_argument("--out", required=True)
+  p.add_argument("dirs", nargs="*")
+  p.add_argument("--crossplay")
+  p.add_argument("--out")
+  p.add_argument("--analyze", nargs="+", help="flip outputs to compare (no training)")
   p.add_argument("--nocomm", nargs="*", default=[], help="--no-comm runs (enables nocomm-frozen)")
   p.add_argument("--randtalk", nargs="*", default=[], help="--random-sender runs (enables randtalk-frozen)")
   p.add_argument("--modes", nargs="*", default=None, help=f"subset of {ALL_MODES}")
@@ -113,6 +168,10 @@ def main():
   p.add_argument("--total-steps", type=float, default=1e7)
   p.add_argument("--seed", type=int, default=0)
   a = p.parse_args()
+  if a.analyze:
+    return analyze(a.analyze)
+  if not (a.dirs and a.crossplay and a.out):
+    p.error("RUN_DIRs, --crossplay and --out are required unless --analyze is given")
 
   import jax
   import jax.numpy as jnp

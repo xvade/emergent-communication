@@ -124,6 +124,11 @@ def make_play(exists_prob, episodes, seed, balanced=False, per_episode=False):
         over `episodes` starting states fixed by `seed`;
         with per_episode=True it returns a dict of per-episode arrays instead
         (success, length, entered, upper, apple, dir0 = starting orientations);
+        with shown=ARRAY (one bool per episode) the sender is shown an apple
+        exactly in the episodes where ARRAY is true, whatever the real apple
+        state. That scripts a sender that lies: it acts as it would if the
+        apple were (or were not) there. The receiver and the rewards use the
+        real state;
     policy_act(params) -> a sender_act that samples from a trained network;
     scripted_act(kind) -> a sender_act for SCRIPTED[kind].
   The env has fixed roles: agent 0 is the sender, in the apple room.
@@ -154,7 +159,7 @@ def make_play(exists_prob, episodes, seed, balanced=False, per_episode=False):
     talk = jnp.stack([sees, ~sees, jnp.zeros_like(sees), jnp.ones_like(sees)])[kind]
     return jnp.where(talk, T.COMM, T.NOOP)
 
-  def play(sender_act, rp, key):
+  def play(sender_act, rp, key, shown=None):
     """Play E episodes of one sender with one receiver; return the FIELDS.
 
     sender_act: function (sender obs, key) -> actions. rp: receiver params.
@@ -172,7 +177,10 @@ def make_play(exists_prob, episodes, seed, balanced=False, per_episode=False):
     def f(c, _):
       obs, st, key, over, succ, length, upper, msg, talk = c
       key, ks, kr = jax.random.split(key, 3)
-      a_s = sender_act(obs[:, 0], ks)
+      s_obs = obs[:, 0]
+      if shown is not None:                   # what the sender sees: its view of a state with apple = shown
+        s_obs = jax.vmap(env.get_obs)(st._replace(apple=shown))[:, 0]
+      a_s = sender_act(s_obs, ks)
       a_r = distrax.Categorical(logits=logits(rp, obs[:, 1])).sample(seed=kr)
       nobs, nst, _, done, info = jax.vmap(env.step_env)(st, jnp.stack([a_s, a_r], 1))
       talk = talk + ((a_s == T.COMM) & ~over)

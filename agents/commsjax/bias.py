@@ -30,6 +30,11 @@ Per seed, from the last `--last` updates of training (sampled actions):
   S      sender's mean reward per episode, J + B (P x + (1 - P) y)
 and over the whole run: the lowest Delta (mean over `--smooth` updates) and
 when it happened. A seed "relies" if its final Delta is above P / 2.
+A second table covers the second half of each run, which is steadier than
+the final values when Delta keeps swinging: mean Delta, the share of updates
+with smoothed Delta below -0.05 and above +0.05, the sender's mean reward,
+and when the smoothed Delta first fell below -0.3 and first came back above
+-0.05 after its lowest point.
 
 Saved in DIR: bias.json (per seed and per group) and bias.png (Delta over
 training, one panel per group). numpy and matplotlib only.
@@ -53,6 +58,11 @@ def load(d, last, smooth):
   k = min(smooth, succ.shape[1])
   sm = np.stack([np.convolve(r, np.ones(k) / k, mode="valid") for r in succ]) - J0
   tail = lambda key: m[key][:, -last:].mean(1)
+  h = succ.shape[1] // 2                                # first update of the second half
+
+  def first(cond, start):                               # env steps at the first True from `start` on
+    i = np.flatnonzero(cond[start:])
+    return int((i[0] + start + k) * spu) if len(i) else None
   J, x, y, to = tail("success"), tail("upper_apple"), tail("upper_noapple"), tail("timeout")
   seeds = []
   for s in range(succ.shape[0]):
@@ -63,6 +73,12 @@ def load(d, last, smooth):
         sender_reward=float(J[s] + b * (p * x[s] + (1 - p) * y[s])),
         talk_apple=float(tail("sender_comm_apple")[s]),
         talk_noapple=float(tail("sender_comm_noapple")[s]),
+        half_delta=float(succ[s, h:].mean() - J0),
+        half_below=float((sm[s, h:] < -0.05).mean()), half_above=float((sm[s, h:] > 0.05).mean()),
+        half_sender_reward=float(succ[s, h:].mean() + b * (p * m["upper_apple"][s, h:].mean()
+                                                           + (1 - p) * m["upper_noapple"][s, h:].mean())),
+        steps_to_below_m0p3=first(sm[s] < -0.3, 0),
+        steps_back_above_m0p05=first(sm[s] > -0.05, int(sm[s].argmin())),
         delta_start=float(sm[s, 0]), delta_min=float(sm[s].min()),
         delta_min_steps=int((sm[s].argmin() + k) * spu),
         relies=bool(J[s] - J0 > p / 2)))
@@ -105,6 +121,17 @@ def main():
           f"{row['delta_relying']:6.3f} / {row['delta_others']:6.3f}        "
           f"{row['x']:.3f}  {row['y']:.3f}  {row['timeout']:.3f}    {row['sender_reward']:.3f}"
           f"          {row['delta_min_median']:6.3f}, {row['delta_min_lowest']:6.3f}")
+  print("\nsecond half of training: mean Delta | share of updates below -0.05 / above +0.05: mean (range over "
+        "seeds) | sender reward | seeds that fell below -0.3 (steps, range) | came back above -0.05 (steps, range)")
+  for key in sorted(groups):
+    S = groups[key]["seeds"]
+    g = lambda f: np.array([s[f] for s in S])
+    rng = lambda f: (lambda v: f"{len(v)}/{len(S)}" + (f" ({min(v):.2g}-{max(v):.2g})" if v else ""))(
+        [s[f] for s in S if s[f] is not None])
+    print(f"{key[0]:8s} {key[1]:4.2f}   {g('half_delta').mean():+.3f} | {g('half_below').mean():.2f} "
+          f"({g('half_below').min():.2f}-{g('half_below').max():.2f}) / {g('half_above').mean():.2f} "
+          f"({g('half_above').min():.2f}-{g('half_above').max():.2f}) | "
+          f"{g('half_sender_reward').mean():.3f} | {rng('steps_to_below_m0p3')} | {rng('steps_back_above_m0p05')}")
   print("\nper seed (arm, b, run:index): Delta  x  y  timeout  lowest Delta @ steps")
   for key in sorted(groups):
     for s in groups[key]["seeds"]:

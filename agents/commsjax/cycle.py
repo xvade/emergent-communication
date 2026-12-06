@@ -33,7 +33,15 @@ trained candidates found nothing, but the bit could have paid.
 
 Printed and saved in DIR/cycle.json: counts and means per phase, the phase
 sequence of every pair, and how often each phase follows another at the next
-checkpoint. DIR/cycle.png shows Delta and VoI over training for every pair of
+checkpoint (also with the in-between phase E left out). A "details" block
+follows for each run:
+  * phase B: how often the sender shows its "apple" bit without an apple, and
+    in how many checkpoints the lower pad is the better choice after either
+    bit value;
+  * which candidate receiver was the best one where VoI is above `--low`;
+  * the candidates named extra* (receivers from honest pairs, added with
+    `voi.py --extra-receivers`): whether they pick the pad the bit names, and
+    what they gain from informative senders of their own convention. DIR/cycle.png shows Delta and VoI over training for every pair of
 the first VOI_DIR. numpy and matplotlib only.
 """
 import argparse
@@ -55,7 +63,14 @@ def load(d):
   # Gain of the best rule "bit value -> pad" for each candidate's timing.
   # Written for an apple probability below 1/2 (J0 = 1 - p).
   gain = (np.maximum(p * ma, (1 - p) * mn) + np.maximum(p * (1 - ma), (1 - p) * (1 - mn)) - J0)
-  return dict(name=os.path.basename(os.path.normpath(d)), seed=get("seed_index"),
+  names = list(S[0]["J"])
+  return dict(names=names, J=np.array([[r["J"][n] for n in names] for r in S]), J0=J0, p=p,
+              best=get("best"), msg_apple=ma, msg_noapple=mn,
+              upper_apple_all=z["score_upper_apple"], upper_noapple_all=z["score_upper_noapple"],
+              timeout_all=z["score_timeout"],
+              talk_apple=z["score_talk_apple"][:, 0], talk_noapple=z["score_talk_noapple"][:, 0],
+              name=os.path.basename(os.path.normpath(d)), seed=get("seed_index"),
+              sender=get("sender"),
               steps=get("env_steps"), delta=get("Delta"), voi=get("VoI"), L=get("L"),
               bit_value=gain.max(1), upper_apple=z["score_upper_apple"][:, 0],
               upper_noapple=z["score_upper_noapple"][:, 0])
@@ -69,6 +84,61 @@ def phases(r, delta, low, high):
   ph[mid & (r["voi"] < low)] = "C"
   ph[mid & (r["voi"] > high)] = "D"
   return ph
+
+
+def details(r, low):
+  """Print the details block for one run and return it as a dict."""
+  ph, p, J0, names = r["phase"], r["p"], r["J0"], r["names"]
+  out = {}
+  # Phase B, from the bit the own receiver saw when it entered a pad. The
+  # "apple" bit value is the one shown more often with the apple.
+  B = ph == "B"
+  ma, mn = r["msg_apple"][:, 0], r["msg_noapple"][:, 0]
+  inv = ma < mn
+  lie = np.where(inv, 1 - mn, mn)
+  lower_both = (p * ma <= (1 - p) * mn) & (p * (1 - ma) <= (1 - p) * (1 - mn))
+  if B.any():
+    out["phase_B"] = dict(n=int(B.sum()), lie_rate_median=float(np.median(lie[B])),
+                          lower_pad_best_after_either_bit=int(lower_both[B].sum()),
+                          own_upper_noapple=float(r["upper_noapple"][B].mean()))
+    print(f"details, phase B ({B.sum()} checkpoints): the sender shows its \"apple\" bit in a median "
+          f"{np.median(lie[B]):.2f} of no-apple episodes; the lower pad is the better choice after "
+          f"either bit value in {lower_both[B].sum()}; the own receiver ends on the upper pad in "
+          f"{r['upper_noapple'][B].mean():.2f} of no-apple episodes")
+  kind = lambda b: "honest (extra*)" if b.startswith("extra") else b
+  cnt = Counter(kind(b) for b in r["best"][r["voi"] > low])
+  out["best_candidate_where_voi_above_low"] = dict(cnt)
+  print(f"details, best candidate where VoI > {low}: " + ", ".join(f"{k} {v}" for k, v in cnt.most_common()))
+  ex = [i for i, n in enumerate(names) if n.startswith("extra")]
+  if ex:
+    ua, un = r["upper_apple_all"][:, ex], r["upper_noapple_all"][:, ex]
+    xa, xn = r["msg_apple"][:, ex], r["msg_noapple"][:, ex]
+    # A receiver reads "bit 1 = apple" if its upper-pad share rises with the bit share.
+    reads1 = np.array([np.corrcoef(np.r_[ua[:, k], un[:, k]], np.r_[xa[:, k], xn[:, k]])[0, 1] > 0
+                       for k in range(len(ex))])
+    ga = np.abs(ua - np.where(reads1, xa, 1 - xa)); gn = np.abs(un - np.where(reads1, xn, 1 - xn))
+    out["honest_receivers"] = dict(n=len(ex), read_bit1_as_apple=int(reads1.sum()),
+                                   gap_apple=float(ga.mean()), gap_noapple=float(gn.mean()),
+                                   timeout=float(r["timeout_all"][:, ex].mean()))
+    print(f"details, {len(ex)} honest receivers ({reads1.sum()} read bit 1 as \"apple\"): share of "
+          f"episodes on the upper pad minus share with the \"apple\" bit, mean absolute gap "
+          f"{ga.mean():.3f} with apple and {gn.mean():.3f} without; timeouts {r['timeout_all'][:, ex].mean():.3f}")
+    talks1 = r["talk_apple"] > r["talk_noapple"]          # sender uses bit 1 for "apple"
+    Jx, new = r["J"][:, ex], [i for i, n in enumerate(names) if n.startswith("new")]
+    for k in "AD":
+      for conv in (True, False):
+        m = (ph == k) & (talks1 == conv)
+        cols = np.flatnonzero(reads1 == conv)
+        if m.any() and len(cols):
+          g = (Jx[m][:, cols].max(1) - J0).mean()
+          gnew = (r["J"][m][:, new].max(1) - J0).mean() if new else float("nan")
+          bit = (np.where(conv, xn, 1 - xn)[m][:, cols]).mean()
+          out[f"honest_gain_phase_{k}_{'bit1' if conv else 'bit0'}"] = dict(
+              n=int(m.sum()), best_honest=float(g), best_new=float(gnew), apple_bit_noapple=float(bit))
+          print(f"details, phase {k}, senders that use bit {int(conv)} for \"apple\" ({m.sum()}): best "
+                f"honest receiver of that convention gains {g:+.3f}, best new receiver {gnew:+.3f}; "
+                f"these honest receivers saw the \"apple\" bit in {bit:.2f} of no-apple episodes")
+  return out
 
 
 NAMES = dict(A="relied on", B="exploited", C="ignored, no value", D="ignored, valuable",
@@ -117,7 +187,18 @@ def main():
       trans.update(x + y for x, y in zip(q[:-1], q[1:]) if x != y)
     print("phase changes between neighbouring checkpoints:",
           ", ".join(f"{k[0]}->{k[1]} {v}" for k, v in trans.most_common()))
+    noE = Counter()
+    for q in seqs.values():
+      q = q.replace("E", "")
+      q = "".join(c for i, c in enumerate(q) if i == 0 or c != q[i - 1])
+      noE.update(x + y for x, y in zip(q[:-1], q[1:]))
+    in_order = sum(noE[k] for k in ("AB", "BC", "CD", "DA"))
+    print(f"with phase E left out: {in_order} of {sum(noE.values())} changes follow A->B->C->D->A;",
+          ", ".join(f"{k[0]}->{k[1]} {v}" for k, v in noE.most_common()))
+    det = details(r, a.low)
     out.append(dict(run=r["name"], phases=rows, c_unsure=int(unsure.sum()),
+                    c_unsure_senders=r["sender"][unsure].tolist(),
+                    changes_without_E=dict(noE), changes_in_order=int(in_order), details=det,
                     b_with_bit_value=int(b_val.sum()), sequences=seqs, changes=dict(trans)))
 
   os.makedirs(a.out, exist_ok=True)

@@ -114,18 +114,30 @@ teammate may want to revisit.
 
 ## Next steps, in order
 
-1. **Test whether a frozen honest receiver is good enough for the threshold
-   experiment** (stage 1 of E3b; under 1 GPU-hour once the scripted sender
-   exists). The cycle results give a reason to doubt it: receivers from
-   honest pairs gained only 0.06–0.20 from informative senders where a newly
-   trained receiver gained 0.20–0.27. The outcome decides how E3b is built.
-2. **Settle 20 unsure checkpoints in the cycle analysis** by training more
-   new receivers on them (under 1 GPU-hour).
-3. **Run the full bonus sweep** (E3): bonus values between 0.5 and 1.5, 16
+Settled on 2026-12-04, before the list:
+
+* **A frozen honest receiver is a sound starting point for the threshold
+  experiment.** Receivers from honest pairs pick the upper pad whenever the
+  bit says "apple", against a scripted liar and against senders trained with
+  a bonus (the two shares differ by under 0.01 on average). Untested: a
+  sender that learns while this receiver is its partner.
+* **The 20 unsure checkpoints in the cycle analysis.** Four more new
+  receivers per checkpoint all ended at the baseline, so no trained receiver
+  gets value from those senders. A receiver that waits and reads a long
+  silence might; that is untested.
+* **The cycle does not die out with longer training** (a teammate's runs,
+  2026-12-05). 8 pairs at each of bonus 1.5 and 2 trained for 1e8 steps,
+  ten times our runs. In the last 2e7 steps every pair's success rate was
+  at times above and at times below the baseline of 0.70; 13 of 16 swung by
+  more than 0.3. Three pairs stayed within 0.54–0.76. Data and script:
+  `agents/experiments/commsjax/training_stability/`. The training command
+  for those runs is not in the repository.
+
+1. **Run the full bonus sweep** (E3): bonus values between 0.5 and 1.5, 16
    pairs each, and runs longer than 2e7 steps.
-4. **Build and run the threshold experiment** (E3b; about 3 days of work).
-5. **Make the commitment comparison figure** (E7; mostly already computed).
-6. **The online-tracking experiments** (E5, E6): the largest build.
+2. **Build and run the threshold experiment** (E3b; about 3 days of work).
+3. **Make the commitment comparison figure** (E7; mostly already computed).
+4. **The online-tracking experiments** (E5, E6): the largest build.
 
 ## Experiments
 
@@ -230,8 +242,9 @@ teammate may want to revisit.
   * Why 7 of 16 pairs settled after starting from an honest pair and 0 of
     16 did from untrained networks.
   * At 20 checkpoints in the "ignores a worthless signal" phase (mostly two
-    pairs), a second measure says the signal may have had some value that
-    the single new receiver missed.
+    pairs), a second measure says the signal may have some value. Five
+    trained receivers per checkpoint found none. A receiver that waits for a
+    long silence might; that is untested.
 * **Still to run:** bonus values between 0.5 and 1.5 (the plan lists 0,
   0.25, 0.5, 0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0 with 16 pairs each; values
   near 1 will be noisy because lying gains only b − 1), and runs longer than
@@ -262,9 +275,11 @@ teammate may want to revisit.
     confidence (theory note P5). The receiver listens while measured gain
     plus margin is at least the threshold. From the first episode where it
     is lower, the receiver ignores the sender for the rest of the match.
-  * "Ignoring" is done by showing the receiver the bit value that means "no
-    apple". This needs a check that the receiver then always picks the
-    lower pad.
+  * "Ignoring" is done by showing the receiver the signal that a frozen copy
+    of the honest sender gives in a no-apple episode. Checked with a
+    scripted sender: the receiver then picks the lower pad in every episode.
+    The learning sender's own signal can't be used for this, because the
+    learner decides what it signals without the apple.
 * **The sender** starts as the same pair's honest sender and keeps learning.
   It is shown three extra numbers: how far the measurement is above the
   threshold, how many episodes the receiver has listened to, and whether it
@@ -295,8 +310,10 @@ teammate may want to revisit.
      threshold (by 0.070 at 2,000 episodes and 0.024 at 20,000), so the
      receiver's gain sits just under the threshold.
 
-     This stage also answers next step 1: whether a frozen honest receiver
-     follows a partly lying sender the way the calculation assumes.
+     The scripted liar exists and the frozen honest receivers follow it
+     (README, "Receivers from honest pairs pick the pad the bit names").
+     What remains is the grid over lie rates with the threshold rule
+     switched on.
   2. *Learning sender (the test).* 8 pairs per threshold, 2,000 episodes per
      match.
   3. *Controls,* 8 pairs each:
@@ -447,6 +464,9 @@ Results of the checks:
 
 ## Where things are
 
+Every command that was run, with its job number, is in
+`experiments/commsjax/COMMANDS.md`.
+
 Paths are relative to `agents/`. Launchers are Slurm scripts in
 `experiments/commsjax/`. Outputs go to `experiments/commsjax/results/`, which
 git ignores: they exist only on klone under
@@ -463,6 +483,8 @@ in the last column lists the job numbers and the commands.
 | E1: value of the signal and loss | `commsjax/voi.py`, `commsjax/timing.py` | `voi.sbatch` | "VoI and L for the sweep's senders", "VoI and L during training" |
 | E3: gain against the bonus | `commsjax/bias.py` | none | "Sender bonus" |
 | E3: phases of the cycle | `commsjax/cycle.py` | none | "VoI through the cycle" |
+| E3b: does an honest receiver follow a scripted liar? | `commsjax/lierate.py` | `lierate.sbatch` | "Receivers from honest pairs pick the pad the bit names" |
+| Pictures of the game | `commsjax/lua_screenshot.py` | `lua_screenshot.sbatch` | images in `commsjax/figures/lua/` |
 | Theory checks | `commsjax/credibility.py`, `commsjax/credibility_grid.py` | `credibility.sbatch`, `credibility_grid.sbatch` | `docs/theory.md`, "Reproducing the checks" |
 
 The 128 pairs of the baseline training are in `results/sweep-43299285/`.

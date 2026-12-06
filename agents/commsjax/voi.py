@@ -45,6 +45,10 @@ A receiver can always ignore the bit and earn J0, so VoI is never below 0
 and the best receiver is listed as "ignore".
 `--replicates 0` trains nothing and scores only the existing receivers.
 `--min-steps X` (second form) analyses only checkpoints at X env steps or later.
+`--senders NAME ...` (second form) analyses only the checkpoints with these
+names, as printed in an earlier run's table (for example 43666723:7@1.61e+07).
+Use it with a new `--seed` to train more receivers for checkpoints where one
+new receiver may not have been enough.
 All candidates are scored by the same function (`crossplay.make_play`) on two
 sets of `--episodes` starting states. The best candidate is chosen on the
 first set; Delta, VoI and L are computed on the second. Choosing the best of
@@ -139,10 +143,12 @@ def plot_curves(records, J0, path):
       x = [r["env_steps"] for r in rs]
       curves.append([r[key] for r in rs])
       ax.plot(x, curves[-1], color="tab:blue", alpha=0.35, lw=1)
-    ax.plot(x, np.mean(curves, 0), color="black", lw=2, label=f"mean of {len(seeds)} pairs")
+    if len({len(c) for c in curves}) == 1:   # a mean needs the same checkpoints for every pair
+      ax.plot(x, np.mean(curves, 0), color="black", lw=2, label=f"mean of {len(seeds)} pairs")
     ax.axhline(0, color="gray", lw=0.5)
     ax.set_title(title); ax.set_xlabel("training steps of the pair"); ax.set_ylim(-0.1, 1 - J0 + 0.05)
-    ax.legend(loc="center right", fontsize=8)
+    if ax.get_legend_handles_labels()[0]:
+      ax.legend(loc="center right", fontsize=8)
   fig.tight_layout()
   fig.savefig(path, dpi=150)
 
@@ -185,6 +191,7 @@ def main():
   p.add_argument("--total-steps", type=float, default=5e6)
   p.add_argument("--episodes", type=int, default=4096)
   p.add_argument("--min-steps", type=float, default=0, help="second form: skip earlier checkpoints")
+  p.add_argument("--senders", nargs="*", default=[], help="second form: analyse only these checkpoints")
   p.add_argument("--extra-receivers", help="run whose final receivers are extra candidates")
   p.add_argument("--limit", type=int, default=0, help="analyse only the first N senders (for tests)")
   p.add_argument("--seed", type=int, default=0)
@@ -201,8 +208,11 @@ def main():
     third = "final"
     names, info, send, own, crs, prob = load_checkpoints(a.checkpoints)
     third_names = ["same seed, end of training"] * len(names)
-    if a.min_steps:
-      keep = np.array([i for i, x in enumerate(info) if x["env_steps"] >= a.min_steps])
+    if a.min_steps or a.senders:
+      missing = set(a.senders) - set(names)
+      assert not missing, f"--senders not found in the run: {sorted(missing)}"
+      keep = np.array([i for i, x in enumerate(info) if x["env_steps"] >= a.min_steps
+                       and (not a.senders or names[i] in a.senders)])
       names, info = [names[i] for i in keep], [info[i] for i in keep]
       third_names = third_names[:len(keep)]
       send, own, crs = (take(t, keep) for t in (send, own, crs))

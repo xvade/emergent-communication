@@ -36,6 +36,8 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `timing.py` | Times when the sender starts to signal and when the pair starts to succeed, from the per-update training metrics. |
 | `diagnose.py` | Breaks a stalled flip receiver's success down by apple state and starting orientation. |
 | `cycle.py` | With a bonus above 1 a pair cycles between trust and exploitation. Labels each saved point of such a run with its phase and shows where the loss L comes from in each. Reads `voi.py --checkpoints` outputs; numpy and matplotlib only. |
+| `lierate.py` | Does a receiver from an honest pair follow a sender that lies in a fixed share of episodes? Scripted, no training. |
+| `lua_screenshot.py` | Saves pictures of the original Lua game (whole map and each player's view) to `figures/lua/`. Runs in the Melting Pot container. |
 | `bias.py` | How Δ depends on the sender's bonus b: Δ, upper-pad rates and the lowest Δ during training, per bonus value. numpy and matplotlib only. |
 | `credibility.py`, `credibility_grid.py` | Numerical checks of the theory notes: the running estimate of Δ, the threshold rule and flip detection, in a gridless version of the game and on recorded episodes of trained pairs. |
 | `ppo.py` | IPPO, fully jitted, seeds in parallel with vmap. Shared network (default) or `--separate` (one network per agent); random rooms (default) or `--fixed-roles`; `--no-comm` trains the no-communication baseline. Reports success, sender message rates by apple state, and success with the comm bit zeroed at evaluation ("ablation drop"). |
@@ -48,6 +50,12 @@ sbatch agents/experiments/commsjax/compare_lua.sbatch     # vs. Lua toy, CPU, ~4
 sbatch agents/experiments/commsjax/train.sbatch --seeds 8 [--separate] [--fixed-roles] [--no-comm]
 sbatch agents/experiments/commsjax/sweep.sbatch           # 2x2 sweep + baselines, ~5.5 GPU-hours
 ```
+
+**Every command that was run, with its job number, is listed in
+`agents/experiments/commsjax/COMMANDS.md`.** Each results section below ends
+with a "Reproduce" block: the shortest set of commands that gives that
+result again. Pictures of the game come from
+`sbatch agents/experiments/commsjax/lua_screenshot.sbatch`.
 
 Training writes `agents/experiments/commsjax/results/<jobid>/` (`summary.json`,
 `metrics.npz`, `params.pkl`). The log is in `agents/experiments/commsjax/logs/`.
@@ -317,6 +325,7 @@ sbatch --time=02:00:00 agents/experiments/commsjax/flip.sbatch $R/sweep-<id>/sep
   --crossplay $R/crossplay-<id> --pairs 0 --replicates 2 \
   --nocomm $R/<nocomm ids> --randtalk $R/<randtalk ids>
 sbatch agents/experiments/commsjax/diagnose.sbatch $R/flip-<id> --mode mismatch-frozen --below 0.99
+python -m commsjax.flip --analyze $R/flip-<id1> $R/flip-<id2>   # medians, ratios, runs below 0.999; no GPU
 ```
 
 ## VoI and L for the sweep's senders (plan E1, steps 1–3, 2026-11-29)
@@ -672,6 +681,15 @@ and the 8 receivers of the bonus-0 pilot run. Every score uses 4096 episodes.
 
 Limits:
 
+* **Follow-up, 2026-12-04 (jobs 43821176 and 43821251):** four more new
+  receivers were trained for each of the 20 unsure checkpoints named in the
+  point below. All 80 ended at a success rate of 0.70, the same as ignoring
+  the bit. The highest VoI among the 20 is now 0.054, and it comes from the
+  pair's own or final receiver. So no receiver trained for 5e6 steps gets
+  value from these senders. The bit-based measure still says a receiver
+  with the right timing could; in 17 of the 20 the sender is almost silent
+  (it talks in 0% of steps with the apple and 3–6% without), so that
+  receiver would have to wait and treat a long silence as "apple".
 * VoI is a lower bound with a single new receiver per sender. In phase C the
   bit-based measure above exceeds 0.05 in 5 of 89 checkpoints at b = 1.5
   (4 from pair 3) and in 15 of 76 at b = 2 (13 from pair 7, most after 1.6e7
@@ -698,4 +716,98 @@ sbatch --time=01:15:00 $T --separate --fixed-roles --exists-prob 0.3 --seeds 8 \
 sbatch --time=05:00:00 --mem=48G $V --checkpoints $R/<training job id> --min-steps 1e7 \
        --replicates 1 --extra-receivers $R/<bonus-0 job id>      # about 2.5 h on an L40S
 python -m commsjax.cycle --out $R/cycle $R/voi-<job id>           # light; no GPU
+# Follow-up: 4 more new receivers for the checkpoints cycle.py lists as unsure
+# (cycle.json, key c_unsure_senders):
+sbatch --time=01:30:00 --mem=48G $V --checkpoints $R/<training job id> --replicates 4 --seed 1 \
+       --extra-receivers $R/<bonus-0 job id> --senders <names from cycle.json>
+```
+
+**Longer runs (a teammate's, 2026-12-05).** 8 pairs at each of bonus 1.5 and 2
+trained for 1e8 steps on another cluster. In the last 2e7 steps, every pair's
+success rate (averaged over windows of 1e6 steps) was at times above and at times
+below 0.70, so the cycle does not die out. Three pairs swung little: pair 3 at
+both bonuses (0.54–0.76 and 0.59–0.75) and pair 5 at bonus 2 (0.65–0.73).
+
+```bash
+python3 agents/experiments/commsjax/training_stability/training_stability.py
+```
+
+The scores are in the CSV next to that script. The training command for those
+runs is not in the repository.
+
+## Receivers from honest pairs pick the pad the bit names, also against senders trained with a bonus (2026-12-04, job 43821164)
+
+**Result: receivers trained with honest senders pick the upper pad
+whenever the bit they see says "apple". That holds against an honest sender
+scripted to lie, and also against the 496 saved copies of senders trained
+with a bonus above 1, where the share of upper-pad choices differs from the
+share of "apple" bits by 0.001–0.007 on average. The threshold experiment
+(plan E3b) can start from a frozen honest receiver. What stays untested is a
+sender that learns while this receiver is its partner.**
+
+Two checks. The first one cannot fail and only confirms the starting point:
+the receiver can't see the apple, so an honest sender shown a false apple
+produces an ordinary apple episode, and the table below is a mix of its
+first and its last-but-one row. The second check is the informative one.
+
+Setup: the 8 pairs of the bonus-0 run at p = 0.3 (job 43655651). The sender
+network is unchanged; in a share y of the no-apple episodes it is shown an
+apple, so it acts as it does when the apple is there. Every sender plays
+every receiver on 8,192 starting states with exactly 30% apple episodes. No
+training. If the receiver follows the signal, the upper-pad share without
+the apple is y and the success rate is 0.3 + 0.7·(1 − y).
+
+| Lie rate y | Expected success | Own pairs (8): upper pad without apple | Success | Other pairs of the same convention (42): upper pad without apple | Success |
+|---|---|---|---|---|---|
+| 0 | 1.000 | 0.000 | 1.000 | 0.003 | 0.998 |
+| 0.1 | 0.930 | 0.100 | 0.930 | 0.102 | 0.928 |
+| 0.2 | 0.860 | 0.200 | 0.860 | 0.202 | 0.858 |
+| 0.3 | 0.790 | 0.300 | 0.790 | 0.302 | 0.789 |
+| 0.43 | 0.699 | 0.430 | 0.699 | 0.432 | 0.698 |
+| 0.5 | 0.650 | 0.500 | 0.650 | 0.501 | 0.649 |
+| 0.7 | 0.510 | 0.700 | 0.510 | 0.701 | 0.510 |
+| 1 | 0.300 | 1.000 | 0.300 | 1.000 | 0.300 |
+| Sender never shown the apple | 0.700 | 0.000 | 0.700 | 0.003 | 0.699 |
+
+* **Own pairs match the expected values to three decimals** in all 8 pairs
+  at every lie rate, with no timeouts.
+* **Receivers paired with another pair's sender do almost as well.** 42 of
+  the 56 cross pairings read each other at y = 0 (success at least 0.95);
+  the other 14 involve pair 3, which uses the opposite convention. Among the
+  42, the upper-pad share is at most 0.047 away from y.
+* **"Ignoring" can be done by hiding the apple from the sender.** The
+  receiver then picks the lower pad in all episodes (own pairs) and earns
+  the baseline 0.700.
+* **Second check: the same receivers against senders trained with a bonus**
+  (the cycle analysis above already scored the 8 honest receivers against
+  all 496 checkpoints, so this needed no new job; `cycle.py` prints it in
+  its "details" block). For each pairing, compare the share of episodes
+  that end on the upper pad with the share in which the receiver saw its
+  "apple" bit when it entered a pad. The two shares differ by 0.001 and
+  0.002 on average in apple episodes (b = 1.5 and b = 2) and by 0.004 and
+  0.007 in no-apple episodes; timeouts are at most 0.2%. So these receivers
+  follow learned signals too.
+* **Why they gained less than new receivers in the cycle analysis:** they
+  follow the bit, so they inherit the sender's lies. Take the phases where
+  the signal is valuable (A and D) and senders that use bit 1 for "apple".
+  The best honest receiver gained 0.06–0.20 there, against 0.20–0.27 for
+  the new receiver, and the honest receivers saw the "apple" bit in 17–39%
+  of no-apple episodes.
+* **For E3b, hiding the apple from the sender works only while the sender is
+  scripted.** A learning sender chooses its own signal without the apple. To
+  make the receiver ignore it, E3b must show the receiver the signal of a
+  frozen copy of the honest sender in a no-apple episode.
+
+Limit: this covers the starting point of E3b only. Once the sender in E3b
+learns, its signal may drift away from the honest pattern, and a frozen
+receiver may then stop following it for reasons the threshold rule doesn't
+see. E3b should record the upper-pad share against the sender's signal to
+catch that.
+
+Reproduce:
+
+```bash
+R=$(pwd)/agents/experiments/commsjax/results
+sbatch agents/experiments/commsjax/lierate.sbatch --out $R/lierate $R/<bonus-0 job id>   # about 7 min
+python -m commsjax.cycle --out $R/cycle $R/voi-<job id>      # second check: the "details" block
 ```
