@@ -1003,3 +1003,32 @@ R=agents/experiments/commsjax/results
 sbatch agents/experiments/commsjax/credibility_grid.sbatch --flip --crossplay $R/crossplay-<job id> \
        $R/sweep-<job id>/separate-fixed-comm-s* --ppo-flip $R/flip-<job id> $R/flip-<job id>   # 2 min on an L40S
 ```
+
+## When apple receivers start and stop responding to the bit
+
+At each saved checkpoint we replayed 2,048 matched rounds. We set the bit
+visible to the receiver on step 2 to 0 or 1 and measured the change in how
+often it went upper. We compute the absolute change separately for each apple
+state and average with the state probabilities. A natural-message replay
+provides the win rate and the wins after each bit.
+
+* With shared interests, 11 of 16 runs reached a sustained 20-point
+  response by the end of their saved training window. Two final pairs in
+  job 43627880 both scored 100% in the natural replay, with responses of
+  91 and 3 percentage points to the early bit.
+* With conflicting interests, 159 checkpoints started with a response at
+  or below 5 points and had enough history to forecast two checkpoints
+  ahead. Recent wins and current response predicted later response with
+  11.05 points of held-out error. Adding bit frequencies and rewards
+  reduced that to 10.63 points, improving four of eight held-out splits.
+  Adding bit frequencies alone gave 10.37 points.
+
+The prediction uses outcomes replayed from saved policies. These are samples
+from the checkpoints' behavior, rather than the actual training history.
+The probe tests one bit at one step. It measures a change in choices, and
+value of information and actual payoff describe separate aspects of play.
+
+The [data and scripts](../experiments/commsjax/listening/) include a
+cross-game forecast fit separately in each environment. The largest
+improvement over assuming no change was in the conflicting-interest apple
+game. Per-message rewards added little in the other two settings.

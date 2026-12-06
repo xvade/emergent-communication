@@ -207,3 +207,33 @@ The figures in `agents/commsjax/figures/` are copies of files these commands and
 `voi` jobs wrote: `bias-pilot/bias.png`, `cycle-b2/cycle.png`, `cycle-b1p5/cycle.png`
 and `voi-checkpoints-rescored/voi_curves.png`. The images in `figures/lua/` come from
 job 43822253.
+
+## Replay when the apple receiver starts or stops responding
+
+The mixed-interest replays ran on Tillicum under the `stf` account.
+The aligned replays ran on Klone. The source job IDs below identify the
+saved policies. The replay CSVs are under `listening/`.
+
+| Replay job | State | Elapsed | Source training job | Bonus | Checkpoints |
+| --- | --- | --- | --- | ---: | --- |
+| 574350_1 | Completed | 00:00:32 | 43666724 | 1.5 | 30–60 |
+| 574350_2 | Completed | 00:00:32 | 43666723 | 2 | 30–60 |
+| 43898532_1 | Completed | 00:01:27 | 43627880 | 0 | 0–18 |
+| 43898532_2 | Completed | 00:01:16 | 43627882 | 0 | 0–18 |
+
+The first mixed-interest submission did not start because its batch script
+was missing a shebang. The resubmitted jobs used the commands below from
+the staged checkout, with `SOURCE` set to the appropriate checkpoint file.
+
+```bash
+X=agents/experiments/commsjax/listening
+export PYTHONPATH=agents
+python "$X/replay_training_response.py" --checkpoints "$SOURCE" --bias 1.5 --out bias-1.5.csv
+python "$X/replay_training_response.py" --checkpoints "$SOURCE" --bias 2 --out bias-2.csv
+python "$X/replay_training_response.py" --checkpoints "$SOURCE" --bias 0 --apple-prob .5 --first 0 --last 18 --out "aligned-$SOURCE_JOB.csv"
+python "$X/forecast_training_response.py" "$X/response-forecast"/bias-*.csv --out forecasts.csv
+python "$X/forecast_across_games.py" --foraging "$FORAGING_REPLAY_JSON" --out across-games.csv
+```
+
+For the last command, use `response-with-history.json` from the
+`forage_listening` experiment on the foraging results branch.
