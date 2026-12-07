@@ -10,6 +10,8 @@ import optax
 
 from .circle import N, benchmarks, best_responses, payoffs, values
 
+NUM_MINIBATCHES = 8
+
 
 def train(mode, seed, updates, batch_size, report_every):
     rewards = jnp.asarray([[payoffs(s, a, mode) for a in range(N)] for s in range(N)])
@@ -36,7 +38,7 @@ def train(mode, seed, updates, batch_size, report_every):
         batch = (obs, action, logp, returns - baseline, returns, baseline)
 
         def epoch(carry, key):
-            batches = jax.random.permutation(key, batch_size).reshape(8, -1)
+            batches = jax.random.permutation(key, batch_size).reshape(NUM_MINIBATCHES, -1)
 
             def minibatch(carry, indexes):
                 params, opt_state = carry
@@ -103,8 +105,9 @@ def main():
     args = parser.parse_args()
     if min(args.updates, args.report_every, args.seeds) < 1:
         parser.error("updates, report-every and seeds must be positive")
-    if args.batch_size < 8 or args.batch_size % 8:
-        parser.error("batch-size must be a positive multiple of eight")
+    if args.batch_size < 2 * NUM_MINIBATCHES or args.batch_size % NUM_MINIBATCHES:
+        parser.error(f"batch-size must be a multiple of {NUM_MINIBATCHES} and at least "
+                     f"{2 * NUM_MINIBATCHES} for minibatch advantage normalization")
     result = dict(payoff_mode=args.payoff_mode, benchmarks=benchmarks(),
                   batch_size=args.batch_size, updates=args.updates,
                   runs=[train(args.payoff_mode, seed, args.updates, args.batch_size,
