@@ -169,5 +169,40 @@ check(bool(np.all(dn)) and not bool(np.any(inf["upper"])) and np.allclose(rw[:, 
       and np.allclose(rw[:, 1], 1 - ap), "lower pad: no bonus for either player")
 check(0 < ap.sum() < 64, "bonus test covers both apple states")
 
+# Explicit payoff modes use room roles even when the player order is swapped.
+for mode in ("common", "mixed", "zero-sum"):
+  e = T.ToyCommsEnv(random_orientation=False, payoff_mode=mode)
+  _, base = e.reset(jax.random.PRNGKey(22))
+  for swap in (False, True):
+    for apple in (False, True):
+      for upper in (False, True):
+        pos = jnp.array([T.APPLE_ROOM_SPAWN, T.PAD_ROOM_SPAWN])
+        if not upper:
+          pos = pos.at[1, 1].set(3)
+        if swap:
+          pos = pos[::-1]
+        state = base._replace(pos=pos, dir=jnp.zeros(2, jnp.int32),
+                              apple=jnp.array(apple))
+        actions = jnp.array([T.NOOP, T.FORWARD if upper else T.BACKWARD])
+        if swap:
+          actions = actions[::-1]
+        _, _, rw, done, info = e.step_env(state, actions)
+        q = float(apple == upper)
+        sender = -q if mode == "zero-sum" else q + (2 if mode == "mixed" and upper else 0)
+        expected = [q, sender] if swap else [sender, q]
+        check(bool(done) and bool(info["success"]) == bool(q) and np.allclose(rw, expected),
+              f"{mode} swap={swap} apple={apple} upper={upper}")
+  _, _, rw, done, _ = e.step_env(base, jnp.array([T.NOOP, T.NOOP]))
+  check(not bool(done) and np.allclose(rw, 0), f"{mode}: no payoff before pad entry")
+
+for kwargs in ({"payoff_mode": "unknown"},
+               {"payoff_mode": "common", "sender_bias": 2.0}):
+  try:
+    T.ToyCommsEnv(**kwargs)
+  except ValueError:
+    check(True, f"reject invalid payoff configuration {kwargs}")
+  else:
+    check(False, f"reject invalid payoff configuration {kwargs}")
+
 print("\nALL PASSED" if not failed else f"\nFAILED: {failed}")
 sys.exit(1 if failed else 0)

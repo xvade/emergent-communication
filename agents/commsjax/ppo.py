@@ -27,6 +27,9 @@
   `--exists-prob 0.3`; the prediction is an honest sender for B < 1 and a
   receiver that stops listening for B > 1 (agents/docs/experiment_plan.md,
   experiment E3).
+* `--payoff-mode common|mixed|zero-sum` selects equal rewards, a sender
+  upper-pad bonus of 2, or sender reward equal to minus receiver reward.
+  Omit it to retain the legacy `--sender-bias` behavior.
 * `--init RUN_DIR` starts every seed from the final parameters of an earlier
   run (its params.pkl; `--seeds` is set to that run's seed count). Used to
   switch the bonus on for pairs that already communicate.
@@ -87,7 +90,8 @@ def make_train(cfg):
     raise ValueError("--sender-bias needs --fixed-roles (agent 0 must be the sender)")
   env = ToyCommsEnv(exists_prob=cfg["exists_prob"], max_steps=cfg["max_steps"],
                     fixed_roles=cfg["fixed_roles"], comm_enabled=not cfg["no_comm"],
-                    sender_bias=cfg.get("sender_bias", 0.0))
+                    sender_bias=cfg.get("sender_bias", 0.0),
+                    payoff_mode=cfg.get("payoff_mode"))
   E, T, A = cfg["num_envs"], cfg["num_steps"], env.num_agents
   num_updates = int(cfg["total_steps"] // (E * T))
   net = ActorCritic(env.num_actions)
@@ -297,7 +301,7 @@ DEFAULTS = dict(
     num_minibatches=8, gamma=0.99, gae_lambda=0.95, clip=0.2, ent_coef=0.01,
     vf_coef=0.5, max_grad_norm=0.5, exists_prob=0.5, max_steps=100,
     separate=False, fixed_roles=False, no_comm=False, freeze_sender=False,
-    checkpoints=0, random_sender=0.0, sender_bias=0.0,
+    checkpoints=0, random_sender=0.0, sender_bias=0.0, payoff_mode=None,
     eval_steps=500,
 )
 
@@ -305,7 +309,9 @@ DEFAULTS = dict(
 def main():
   p = argparse.ArgumentParser()
   for k, v in DEFAULTS.items():
-    if isinstance(v, bool):
+    if k == "payoff_mode":
+      p.add_argument("--payoff-mode", choices=("common", "mixed", "zero-sum"), default=None)
+    elif isinstance(v, bool):
       p.add_argument(f"--{k.replace('_', '-')}", action="store_true", default=v)
     else:
       p.add_argument(f"--{k.replace('_', '-')}", type=type(v), default=v)

@@ -96,7 +96,7 @@ class ToyCommsEnv:
 
   def __init__(self, exists_prob=0.5, reward=1.0, max_steps=100,
                random_orientation=True, fixed_roles=False, comm_enabled=True,
-               sender_bias=0.0):
+               sender_bias=0.0, payoff_mode=None):
     """fixed_roles=True puts agent 0 in the apple room every episode (sender)
     and agent 1 in the pad room (receiver). This is useful with separate
     networks. Default False matches the substrate (random rooms).
@@ -106,6 +106,9 @@ class ToyCommsEnv:
     sender_bias=b adds b to the reward of the player in the apple room (the
     sender) whenever the other player enters the upper pad, whether or not
     that pad is correct. The receiver's reward and `success` don't change.
+    payoff_mode selects common, mixed (sender upper-pad bonus 2), or zero-sum
+    (sender gets minus the receiver's reward). Omit it for legacy sender_bias
+    behavior. An explicit mode cannot be combined with a nonzero bias.
     With b > 0 the two players' interests diverge: the sender wants the upper
     pad chosen even when the apple is absent, so it has a reason to lie."""
     self.exists_prob = exists_prob
@@ -114,7 +117,12 @@ class ToyCommsEnv:
     self.random_orientation = random_orientation
     self.fixed_roles = fixed_roles
     self.comm_enabled = comm_enabled
-    self.sender_bias = sender_bias
+    if payoff_mode not in (None, "common", "mixed", "zero-sum"):
+      raise ValueError(f"unknown payoff mode: {payoff_mode}")
+    if payoff_mode is not None and sender_bias:
+      raise ValueError("sender_bias cannot be combined with an explicit payoff mode")
+    self.payoff_mode = payoff_mode
+    self.sender_bias = 2.0 if payoff_mode == "mixed" else sender_bias
     self._wall = jnp.asarray(_WALL)
     self._spawns = jnp.array(SPAWNS, dtype=jnp.int32)
     self._apple = jnp.array(APPLE_XY, dtype=jnp.int32)
@@ -177,6 +185,8 @@ class ToyCommsEnv:
         "upper": jnp.any(on_upper),          # the episode ended on the upper pad
     }
     rewards = jnp.full((2,), r, dtype=jnp.float32)
+    if self.payoff_mode == "zero-sum":
+      rewards = jnp.where(self.in_apple_room(state), -r, r).astype(jnp.float32)
     if self.sender_bias:                     # bonus for the player in the apple room
       bonus = self.sender_bias * jnp.any(on_upper) * self.in_apple_room(state)
       rewards = rewards + bonus.astype(jnp.float32)

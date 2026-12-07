@@ -187,6 +187,7 @@ def main():
   p.add_argument("--combine", action="store_true", help="dirs are second-form outputs to pool")
   p.add_argument("--out", required=True)
   p.add_argument("--receivers", help="an earlier output of the same command: reuse its new receivers")
+  p.add_argument("--no-plot", action="store_true", help="write scores without generating a plot")
   p.add_argument("--replicates", type=int, default=2)
   p.add_argument("--total-steps", type=float, default=5e6)
   p.add_argument("--episodes", type=int, default=4096)
@@ -356,7 +357,8 @@ def main():
   with open(os.path.join(a.out, "receivers.pkl"), "wb") as f:
     pickle.dump(dict(senders=names, params=new_recv), f)
   if a.checkpoints:
-    plot_curves(records, J0, os.path.join(a.out, "voi_curves.png"))
+    if not a.no_plot:
+      plot_curves(records, J0, os.path.join(a.out, "voi_curves.png"))
     curve_table(records)
 
 
