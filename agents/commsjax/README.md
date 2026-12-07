@@ -43,6 +43,13 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `forage_ppo.py` | IPPO for the foraging game, feed-forward or, with `--lstm`, with an LSTM before the heads. Shared network (default) or `--separate`; `--no-comm` trains without the channel; the grid, view, eating square, episode length, number of agents (`--num-agents`), number of messages (`--vocab`), slow agent (`--slow-every`), apple-rate spread (`--apple-spread`), walls (`--no-wrap`) and what the agents see (`--hide-apples`, `--hide-other`) are flags. Reports each agent's apples per episode as trained, with the received messages swapped between episodes, with them removed, and with random actions, and how many cells each agent visited and how many both visited. |
 | `test_forage_ppo.py` | Checks for that trainer: the update's forward pass reproduces the values and log-probabilities stored during the rollout, for both networks, shared and separate, with 3 and 4 agents, and on a game with nothing in the view; the network tells the messages apart; the evaluation's message swap and removal do what they say; the counts of visited cells account for every apple. |
 | `forage_aggregate.py` | Summarises `forage_ppo.py` runs and compares runs with and without the channel. Reads the first, one-bit runs too. numpy only. |
+
+For two-agent foraging, `--payoff-mode mixed` (the default) pays each agent its
+individual apple share `(x, y)`. `--payoff-mode common` pays `(x+y, x+y)` and
+`--payoff-mode zero-sum` pays `(x-y, y-x)` at each step. These latter modes
+require two agents. Training and evaluation returns are payoffs; evaluation
+results also include `raw_ret`, the individual apple shares before conversion.
+Collection fractions continue to count apples, independent of payoff mode.
 | `ppo.py` | IPPO, fully jitted, seeds in parallel with vmap. Shared network (default) or `--separate` (one network per agent); random rooms (default) or `--fixed-roles`; `--no-comm` trains the no-communication baseline. Reports success, sender message rates by apple state, and success with the comm bit zeroed at evaluation ("ablation drop"). |
 
 Run from the repo root (each launcher is a Slurm job):

@@ -181,11 +181,24 @@ def make_train(cfg):
       see_other=not cfg["hide_other"], num_agents=cfg["num_agents"],
       vocab=cfg["vocab"], slow_every=cfg["slow_every"],
       apple_spread=cfg["apple_spread"], wrap=not cfg["no_wrap"],
-      see_apples=not cfg["hide_apples"])
+      see_apples=not cfg["hide_apples"], payoff_mode=cfg.get("payoff_mode", "mixed"))
   E, T, A = cfg["num_envs"], cfg["num_steps"], env.num_agents
   lstm, sep, stagger = cfg["lstm"], cfg["separate"], not cfg["no_stagger"]
+  response_player = cfg.get("response_player")
+  mask_incoming = cfg.get("mask_incoming", False)
+  if response_player is not None and (not sep or A != 2 or response_player not in (0, 1)):
+    raise ValueError("response training requires separate networks and a two-player game")
+  if mask_incoming and response_player is None:
+    raise ValueError("masking incoming messages requires a response player")
   H = cfg["hidden"] if lstm else 1          # width of the carry (a dummy without the LSTM)
   num_updates = int(cfg["total_steps"] // (E * T))
+  n_ckpt = cfg.get("checkpoints", 0)
+  if n_ckpt and not 2 <= n_ckpt <= num_updates + 1:
+    raise ValueError("checkpoints must be in [2, updates + 1], including initialization")
+  checkpoint_updates = np.linspace(0, num_updates, n_ckpt, dtype=np.int32)
+  snapshot_slots = np.full(num_updates + 1, -1, dtype=np.int32)
+  snapshot_slots[checkpoint_updates] = np.arange(n_ckpt)
+  snapshot_slots = jnp.asarray(snapshot_slots)
   net = ActorCritic(env.num_actions, env.vocab, lstm=lstm, hidden=cfg["hidden"],
                     use_view=env.see_apples or env.see_other,
                     grid=(env.width, env.height) if cfg["pos_onehot"] else ())
@@ -202,6 +215,12 @@ def make_train(cfg):
     """Env observations (..., V, V, C) -> what the network takes: the planes
     that differ from cell to cell, and one value of each of the others."""
     return dict(view=obs[..., :A], vec=obs[..., 0, 0, A:])
+
+  def pack_game(obs):
+    packed = pack(obs)
+    if mask_incoming:
+      packed["vec"] = packed["vec"].at[:, response_player, NUM_SCALARS:].set(NO_MSG)
+    return packed
 
   def init(rng):
     args = (zero_carry(1), pack(jnp.zeros((1,) + env.obs_shape)), jnp.zeros((1,), bool))
@@ -274,10 +293,11 @@ def make_train(cfg):
     obs, st = jax.vmap(env.reset)(jax.random.split(k_env, E))
     if stagger:
       st = st._replace(t=jax.random.randint(k_t, (E,), 0, env.max_steps))
-    ep = dict(ret=jnp.zeros((E, A), jnp.float32), shared=jnp.zeros((E,), jnp.float32),
+    ep = dict(ret=jnp.zeros((E, A), jnp.float32), raw_ret=jnp.zeros((E, A), jnp.float32),
+              shared=jnp.zeros((E,), jnp.float32),
               busy=jnp.zeros((E,), jnp.float32),      # steps that left apples on the map
               whole=jnp.full((E,), not stagger))      # False: first episode is cut short
-    return dict(obs=pack(obs), st=st, carry=zero_carry(E, A), fresh=jnp.ones((E,), bool), ep=ep)
+    return dict(obs=pack_game(obs), st=st, carry=zero_carry(E, A), fresh=jnp.ones((E,), bool), ep=ep)
 
   def collect(params, loop, rng):
     """T steps in every env. Returns the loop state after them, the
@@ -289,7 +309,8 @@ def make_train(cfg):
       act = pi.sample(seed=k_a)
       obs, st, rew, done, info = jax.vmap(env.step)(jax.random.split(k_s, E), c["st"], act)
       ret = c["ep"]["ret"] + rew
-      eaten = ret.sum(-1) / env.reward                # apples eaten so far this episode
+      raw_ret = c["ep"]["raw_ret"] + info["raw_rewards"]
+      eaten = raw_ret.sum(-1) / env.reward            # apples eaten so far this episode
       shared = c["ep"]["shared"] + info["shared"]
       busy = c["ep"]["busy"] + (info["apples_left"] > 0)
       tr = dict(obs=c["obs"], reset=c["fresh"], act=act, logp=pi.log_prob(act), v=v,
@@ -297,9 +318,10 @@ def make_train(cfg):
                 ep_shared=shared, ep_clear=jnp.minimum(busy + 1, env.max_steps),
                 ep_frac=eaten / jnp.maximum(eaten + info["apples_left"], 1e-6),
                 left=info["apples_left"], sent=info["sent"])
-      ep = dict(ret=jnp.where(done[:, None], 0.0, ret), shared=jnp.where(done, 0.0, shared),
+      ep = dict(ret=jnp.where(done[:, None], 0.0, ret),
+                raw_ret=jnp.where(done[:, None], 0.0, raw_ret), shared=jnp.where(done, 0.0, shared),
                 busy=jnp.where(done, 0.0, busy), whole=c["ep"]["whole"] | done)
-      return dict(obs=pack(obs), st=st, carry=carry, fresh=done, ep=ep), tr
+      return dict(obs=pack_game(obs), st=st, carry=carry, fresh=done, ep=ep), tr
 
     carry0 = loop["carry"]
     loop, tr = jax.lax.scan(step, loop, jax.random.split(rng, T))
@@ -348,16 +370,27 @@ def make_train(cfg):
         epoch, (params, opt), jax.random.split(rng, cfg["update_epochs"]))
     return params, opt, losses.mean(0)
 
-  def train(rng):
+  def train(rng, opponent=None):
     """Train one seed. Returns the final parameters and per-update metrics."""
     rng, k_init, k_start = jax.random.split(rng, 3)
     params, opt = init(k_init)
+    if response_player is not None:
+      if opponent is None:
+        raise ValueError("response training requires frozen opponent parameters")
+      frozen = 1 - response_player
+      params = jax.tree.map(lambda both, other: both.at[frozen].set(other), params, opponent)
+      opt = jax.tree.map(lambda x: x[response_player], opt)
 
     def update(c, _):
       params, opt, loop, rng, n_upd = c
       rng, k_r, k_u = jax.random.split(rng, 3)
       loop, tr, batch = collect(params, loop, k_r)
-      if sep:
+      if response_player is not None:
+        pick = lambda tree: jax.tree.map(lambda x: x[response_player], tree)
+        response, opt, losses = ppo_update(pick(params), opt, pick(batch), k_u)
+        params = jax.tree.map(
+            lambda both, new: both.at[response_player].set(new), params, response)
+      elif sep:
         params, opt, losses = jax.vmap(ppo_update, in_axes=(0, 0, 0, None))(params, opt, batch, k_u)
         losses = losses.mean(0)
       else:
@@ -386,9 +419,27 @@ def make_train(cfg):
         jax.debug.callback(_print_progress, m, cfg["print_every"])
       return (params, opt, loop, rng, n_upd + 1), m
 
-    (params, *_), metrics = jax.lax.scan(
-        update, (params, opt, start(k_start), rng, 0), None, num_updates)
-    return params, metrics
+    initial = (params, opt, start(k_start), rng, 0)
+    if not n_ckpt:
+      (params, *_), metrics = jax.lax.scan(update, initial, None, num_updates)
+      return params, metrics
+
+    snapshots = jax.tree.map(
+        lambda x: jnp.zeros((n_ckpt,) + x.shape, x.dtype).at[0].set(x), params)
+
+    def record(carry, _):
+      training, snapshots = carry
+      training, metrics = update(training, None)
+      slot = snapshot_slots[training[-1]]
+      snapshots = jax.lax.cond(
+          slot >= 0,
+          lambda saved: jax.tree.map(lambda buf, p: buf.at[slot].set(p), saved, training[0]),
+          lambda saved: saved, snapshots)
+      return (training, snapshots), metrics
+
+    ((params, *_), snapshots), metrics = jax.lax.scan(
+        record, (initial, snapshots), None, num_updates)
+    return params, metrics, snapshots
 
   def ablate(obs, mode):
     """Change the messages in packed observations, leaves (E, A, ...).
@@ -418,28 +469,29 @@ def make_train(cfg):
     def f(c, k):
       obs, st, carry, fresh, seen = c
       k_a, k_s = jax.random.split(k)
-      carry, logits, _ = policy(params, carry, ablate(pack(obs), comm_mode), fresh)
+      carry, logits, _ = policy(params, carry, ablate(pack_game(obs), comm_mode), fresh)
       act = distrax.Categorical(logits=logits * (1.0 - random_act)).sample(seed=k_a)
       obs, st, rew, done, info = jax.vmap(env.step)(jax.random.split(k_s, E), st, act)
       # info["pos"] is where the agents stand on this step. On an episode's
       # last step st already holds the next episode's spawn cells.
       here = info["pos"][..., 1] * env.width + info["pos"][..., 0]       # (E, A)
       seen = seen | jax.nn.one_hot(here, cells, dtype=bool)              # (E, A, cells)
-      out = (rew, info["shared"], info["sent"], info["apples_left"],
+      out = (rew, info["raw_rewards"], info["shared"], info["sent"], info["apples_left"],
              seen.sum(-1), (seen.sum(1) >= 2).sum(-1))
       return (obs, st, carry, done, seen & ~done[:, None, None]), out
 
-    _, (rew, shared, sent, left, visited, overlap) = jax.lax.scan(
+    _, (rew, raw_rew, shared, sent, left, visited, overlap) = jax.lax.scan(
         f, (obs, st, zero_carry(E, A), jnp.ones((E,), bool), jnp.zeros((E, A, cells), bool)),
         jax.random.split(jax.random.fold_in(rng, 1), steps))
     n = E * cfg["eval_episodes"]
     # Envs start together here, so episode i is steps [i * max_steps, (i + 1) * max_steps).
     by_ep = lambda x: x.reshape((cfg["eval_episodes"], env.max_steps) + x.shape[1:])
     left = by_ep(left)                                   # (episodes, steps, E)
-    eaten = by_ep(rew).sum((1, 3)) / env.reward          # (episodes, E)
+    eaten = by_ep(raw_rew).sum((1, 3)) / env.reward      # (episodes, E)
     clear = jnp.minimum((left > 0).sum(1) + 1, env.max_steps)
     hist = jax.nn.one_hot(sent, env.vocab).mean((0, 1))  # (A, vocab)
-    return dict(ret=rew.sum((0, 1)) / n, shared=shared.sum() / n, left=left[:, -1].mean(),
+    return dict(ret=rew.sum((0, 1)) / n, raw_ret=raw_rew.sum((0, 1)) / n,
+                shared=shared.sum() / n, left=left[:, -1].mean(),
                 frac=(eaten / jnp.maximum(eaten + left[:, -1], 1e-6)).mean(),
                 clear_step=clear.mean(), msg_ent=entropy_bits(hist), msg_hist=hist,
                 visited=by_ep(visited)[:, -1].mean((0, 1)),              # (A,)
@@ -470,7 +522,9 @@ def make_train(cfg):
     return gv.max(), gl.max(), tr["reset"][1:].sum(), jnp.abs(batch["carry0"][1]).max()
 
   return SimpleNamespace(train=train, evaluate=evaluate, replay_gap=replay_gap,
-                         pack=pack, ablate=ablate, num_updates=num_updates, env=env)
+                         pack=pack, ablate=ablate, num_updates=num_updates, env=env,
+                         checkpoint_updates=checkpoint_updates, policy=policy,
+                         zero_carry=zero_carry)
 
 
 def _per_agent(x, d=2):
@@ -495,16 +549,18 @@ DEFAULTS = dict(
     height=40, width=40, apple_prob=0.2, view_radius=3, eat_radius=1,
     max_steps=50, no_comm=False, hide_other=False,
     num_agents=2, vocab=16, slow_every=1, apple_spread=0.0,
-    no_wrap=False, hide_apples=False, pos_onehot=False,
+    no_wrap=False, hide_apples=False, pos_onehot=False, payoff_mode="mixed",
     lstm=False, hidden=128, separate=False, no_stagger=False,
-    eval_episodes=4,
+    eval_episodes=4, checkpoints=0,
 )
 
 
 def main():
   p = argparse.ArgumentParser()
   for k, v in DEFAULTS.items():
-    if isinstance(v, bool):
+    if k == "payoff_mode":
+      p.add_argument("--payoff-mode", choices=("mixed", "common", "zero-sum"), default=v)
+    elif isinstance(v, bool):
       p.add_argument(f"--{k.replace('_', '-')}", action="store_true", default=v)
     else:
       p.add_argument(f"--{k.replace('_', '-')}", type=type(v), default=v)
@@ -531,7 +587,8 @@ def main():
   compile_s = time.perf_counter() - t0
   print(f"compiled in {compile_s:.1f}s; {num_updates} updates/seed", flush=True)
   t0 = time.perf_counter()
-  params, metrics = jax.block_until_ready(train_v(keys))
+  output = jax.block_until_ready(train_v(keys))
+  params, metrics = output[:2]
   dt = time.perf_counter() - t0
   total = num_updates * cfg["num_envs"] * cfg["num_steps"] * a.seeds
   print(f"trained in {dt:.1f}s -> {total / dt:,.0f} env steps/s across {a.seeds} seeds "
@@ -565,11 +622,12 @@ def main():
   print(f"evaluated in {time.perf_counter() - t0:.1f}s", flush=True)
   results = []
   rnd = lambda x, d=3: [round(float(v), d) for v in x]
-  print("== evaluation (sampled actions; returns are apples per episode, per agent) ==")
+  print("== evaluation (sampled actions; returns are payoffs per episode, per agent) ==")
   for s in range(a.seeds):
     tr = runs["trained"]
-    r = dict(seed=a.seed, index=s, ret=rnd(tr["ret"][s]),
+    r = dict(seed=a.seed, index=s, ret=rnd(tr["ret"][s]), raw_ret=rnd(tr["raw_ret"][s]),
              swap_drop=round(float(tr["ret"][s].mean() - runs["comm_swapped"]["ret"][s].mean()), 3),
+             swap_drop_per_agent=rnd(tr["ret"][s] - runs["comm_swapped"]["ret"][s]),
              shared=round(float(tr["shared"][s]), 3), left=round(float(tr["left"][s]), 2),
              frac=round(float(tr["frac"][s]), 4), clear_step=round(float(tr["clear_step"][s]), 1),
              visited=rnd(tr["visited"][s], 2), overlap=round(float(tr["overlap"][s]), 2),
@@ -578,6 +636,7 @@ def main():
              train_ret_last10=round(float(np.nanmean(metrics["ret"][s, -10:])), 3))
     for name in ("comm_swapped", "comm_removed", "random"):
       r[f"ret_{name}"] = rnd(runs[name]["ret"][s])
+      r[f"raw_ret_{name}"] = rnd(runs[name]["raw_ret"][s])
       r[f"frac_{name}"] = round(float(runs[name]["frac"][s]), 4)
       r[f"clear_step_{name}"] = round(float(runs[name]["clear_step"][s]), 1)
       r[f"left_{name}"] = round(float(runs[name]["left"][s]), 2)
@@ -592,9 +651,15 @@ def main():
       np.savez(f, **metrics)
     with open(os.path.join(a.out, "summary.json"), "w") as f:
       json.dump(dict(config=cfg, seeds=a.seeds, compile_s=compile_s, train_s=dt,
-                     steps_per_s=total / dt, peak_gpu_gib=peak, eval=results), f, indent=1)
+                     steps_per_s=total / dt, peak_gpu_gib=peak,
+                     checkpoint_steps=(t.checkpoint_updates * cfg["num_envs"] *
+                                       cfg["num_steps"]).tolist(),
+                     eval=results), f, indent=1)
     with open(os.path.join(a.out, "params.pkl"), "wb") as f:
       pickle.dump(jax.device_get(params), f)
+    if cfg["checkpoints"]:
+      with open(os.path.join(a.out, "checkpoints.pkl"), "wb") as f:
+        pickle.dump(jax.device_get(output[2]), f)
     print("saved to", a.out)
 
 

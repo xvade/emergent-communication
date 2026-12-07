@@ -319,6 +319,20 @@ check(tuple(int(v) for v in s2.pos[0]) == (1, 0) and tuple(int(v) for v in s2.po
       "an agent can move and send a message in one step")
 
 # --- eating and rewards --------------------------------------------------
+for mode in ("mixed", "common", "zero-sum"):
+  payoff_env = F.ForageCommsEnv(height=5, width=5, eat_radius=0, payoff_mode=mode)
+  payoff_state = state(payoff_env, [(0, 0), (2, 2)], [(0, 0)])
+  _, _, payoff, _, info = jax.jit(payoff_env.step_env)(payoff_state, still(payoff_env))
+  expected = {"mixed": [1, 0], "common": [1, 1], "zero-sum": [1, -1]}[mode]
+  check(np.allclose(payoff, expected) and np.allclose(info["raw_rewards"], [1, 0]),
+        f"{mode} payoff transforms individual apple rewards")
+
+for mode in ("common", "zero-sum"):
+  try:
+    F.ForageCommsEnv(num_agents=3, payoff_mode=mode)
+    check(False, f"{mode} rejects more than two agents")
+  except ValueError:
+    check(True, f"{mode} rejects more than two agents")
 full = np.ones((H, W), bool)
 _, s2, r, _, info = env.step_env(state(env, [[10, 10], [30, 30]], full), still(env))
 check(np.allclose(r, [9, 9]) and int(s2.apples.sum()) == H * W - 18,

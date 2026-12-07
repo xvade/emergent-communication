@@ -119,7 +119,7 @@ class ForageCommsEnv:
   def __init__(self, height=40, width=40, apple_prob=0.2, view_radius=3,
                eat_radius=1, reward=1.0, max_steps=50, comm_enabled=True,
                see_other=True, num_agents=2, vocab=16, slow_every=1,
-               apple_spread=0.0, wrap=True, see_apples=True):
+               apple_spread=0.0, wrap=True, see_apples=True, payoff_mode="mixed"):
     """comm_enabled=False removes the channel: every agent receives -1 (no
     message) whatever is sent. Observation and action spaces are unchanged,
     so the same network trains as a no-communication baseline.
@@ -129,6 +129,10 @@ class ForageCommsEnv:
     same to the apple channel. With both False an agent is given only its
     own position, can_move, speed and the messages.
     wrap=False puts walls round the grid."""
+    if payoff_mode not in ("mixed", "common", "zero-sum"):
+      raise ValueError("payoff_mode must be mixed, common, or zero-sum")
+    if payoff_mode != "mixed" and num_agents != 2:
+      raise ValueError("common and zero-sum payoff modes require two agents")
     if num_agents < 2 or vocab < 1 or slow_every < 1:
       raise ValueError("need num_agents >= 2, vocab >= 1 and slow_every >= 1")
     if not 0.0 <= apple_prob - apple_spread <= apple_prob + apple_spread <= 1.0:
@@ -140,6 +144,7 @@ class ForageCommsEnv:
     self.view_radius = view_radius
     self.eat_radius = eat_radius
     self.reward = reward
+    self.payoff_mode = payoff_mode
     self.max_steps = max_steps
     self.comm_enabled = comm_enabled
     self.see_other = see_other
@@ -197,6 +202,11 @@ class ForageCommsEnv:
     eaten = cover & state.apples
     share = 1.0 / jnp.maximum(n_cover, 1)                # an apple in k squares pays 1/k each
     rewards = (self.reward * jnp.sum(eaten * share, axis=(1, 2))).astype(jnp.float32)
+    raw_rewards = rewards
+    if self.payoff_mode == "common":
+      rewards = jnp.full_like(raw_rewards, raw_rewards.sum())
+    elif self.payoff_mode == "zero-sum":
+      rewards = raw_rewards - raw_rewards[::-1]
     apples = state.apples & (n_cover == 0)
 
     sent = msg if self.comm_enabled else jnp.full_like(msg, NO_MSG)
@@ -204,6 +214,7 @@ class ForageCommsEnv:
     done = t >= self.max_steps
     new_state = State(pos=pos, apples=apples, msg=sent, t=t)
     info = {
+        "raw_rewards": raw_rewards,
         "episode_done": done,
         "episode_length": t,
         "eaten": jnp.sum(eaten, axis=(1, 2)),            # apples in each agent's square
