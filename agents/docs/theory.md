@@ -322,6 +322,14 @@ Best fixed y on a grid:
 
 Figure: `strategic.png` in the job's output directory.
 
+**Follow-up runs** (2026-12-06, after the check below; tables in
+`agents/docs/experiment_plan.md`, E3b, "Results of the follow-up runs"):
+two more training seeds, matches of 500 to 8,000 episodes and bonuses 0.8 to
+3. The lie rate and the receiver's gain follow y = (p − κ + w_T)/(1 − p) and
+κ − w_T at every match length (gain at κ = 0.1: −0.027, +0.031, +0.049,
++0.063 for T = 500, 2,000, 4,000, 8,000), and the lie rate is the same at
+b = 2 and b = 3. Senders are dropped more often in longer matches.
+
 **Check in the gridworld: E3b** (2026-12-06; `agents/commsjax/match.py`;
 p = 0.3, b = 2, matches of T = 2,000 episodes, so w_T = 0.070). The receiver
 is a trained network that no longer learns, plus the rule. The sender is

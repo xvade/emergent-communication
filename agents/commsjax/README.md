@@ -38,6 +38,9 @@ Terms used throughout (the plan's "Terms" table has the full list):
 | `cycle.py` | With a bonus above 1 a pair cycles between trust and exploitation. Labels each saved point of such a run with its phase and shows where the loss L comes from in each. Reads `voi.py --checkpoints` outputs; numpy and matplotlib only. |
 | `lierate.py` | Does a receiver from an honest pair follow a sender that lies in a fixed share of episodes? Scripted, no training. |
 | `match.py` | Can a receiver's stop-listening rule keep a lying sender in check? A sender with a bonus plays long matches against a receiver that no longer learns and stops listening when its measured gain falls below a threshold. Scripted lie rates, a learning sender, and the summary tables. Checks in `test_match.py`. |
+| `trust.py` | Can a receiver learn when to stop listening? The senders lie at a fixed rate per match and do not learn; the receiver learns, episode by episode, whether to listen. Compared with the hand-written rule at threshold 0 and with the best possible stopping policy. Experiment E3c in the plan. Checks: `--test`. |
+| `joint.py` | Sender and receiver both learn. The receiver counts (message, apple state) pairs over a match, a small model turns the counts into an estimate of the sender's strategy, Bayes' rule gives the receiver's belief, and a learned choice decides each episode whether to listen. The sender learns with a bonus at the same time. Experiments E3d and E3e in the plan; for E3e the choice can see only the credibility (`--choice-inputs`) or be replaced by a stop-listening rule (`--threshold`). Checks: `--test`. |
+| `figures.py` | Draws the figures for a paper in `figures/` from saved outputs (`threshold_*`, `flip_*`, `commitment_*`, `relearning_after_flip`), each as PNG and PDF. Each figure makes one point and has no title or note; the header of the script lists what each caption needs to say. numpy and matplotlib only. |
 | `lua_screenshot.py` | Saves pictures of the original Lua game (whole map and each player's view) to `figures/lua/`. Runs in the Melting Pot container. |
 | `bias.py` | How Δ depends on the sender's bonus b: Δ, upper-pad rates and the lowest Δ during training, per bonus value. numpy and matplotlib only. |
 | `credibility.py`, `credibility_grid.py` | Numerical checks of the theory notes: the running estimate of Δ, the threshold rule and flip detection, in a gridless version of the game and on recorded episodes of trained pairs. |
@@ -152,6 +155,10 @@ Reproduce: `sbatch agents/experiments/commsjax/sweep.sbatch`, then
 One GPU does about 150,000 env steps/s in total, so the sweep took 5.4 GPU-hours.
 
 ## Cross-play and convention flips (plan E2, 2026-11-24)
+
+![Success rate of a receiver retrained against a sender with the opposite code](figures/relearning_after_flip.png)
+
+The figure shows the relearning runs described under this heading (job 43632928).
 
 **Cross-play (job 43518970).** Every trained sender from the sweep played with
 every trained receiver, 512 episodes per pairing, no training. Seeds with
@@ -815,6 +822,10 @@ python -m commsjax.cycle --out $R/cycle $R/voi-<job id>      # second check: the
 
 ## A receiver's stop-listening rule holds a lying sender to the threshold (plan E3b, 2026-12-06)
 
+![Sender's lie rate against the receiver's threshold](figures/threshold_lie_rate.png)
+
+The same plot for the receiver's gain and the sender's reward: `figures/threshold_gain.png`, `figures/threshold_reward.png`. One dot per pair and training seed, in matches without a drop; the line is the theory's value for matches of 2,000 episodes.
+
 **Question.** In the sections above, a sender with a bonus above 1 and a
 learning receiver cycle between trust and exploitation. Here the receiver does
 not learn. It is a network from a pair trained without a bonus (run 43655651,
@@ -920,14 +931,45 @@ bar.
   lie with the rule off are not evidence about the rule.
 
 Per-pair numbers for every run:
-`python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-*-1e8`.
+`python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-norule-1e8 $R/match-k0*-1e8`
+(the first runs at bonus 2; the commands for the follow-up runs are in `COMMANDS.md`).
 
-**Caveats.** One bonus value and one training run per pair and threshold.
+**Follow-up runs (2026-12-06, jobs 43900471–43900523).** More seeds, other
+match lengths and other bonuses; the bars were written into the plan before
+the runs finished, and the full tables are in the plan under E3b, "Results
+of the follow-up runs".
+
+* *Seeds.* With seeds 1 and 2 added, the lying senders' lie rates are
+  0.50–0.54, 0.38–0.41, 0.24–0.26 and 0.10–0.12 at thresholds 0, 0.1, 0.2
+  and 0.3 (theory 0.529, 0.386, 0.243, 0.100); three senders lie at a lower
+  rate, and four or more per threshold hardly lie at all. 74 of 96 senders are dropped
+  in under 10% of matches; which pair is dropped often changes from seed to
+  seed.
+* *Match length.* At threshold 0.1 the receiver's gain in matches without a
+  drop is −0.027, +0.031, +0.049 and +0.063 at 500, 2,000, 4,000 and 8,000
+  episodes per match (theory −0.029, +0.030, +0.049, +0.063), and the lie
+  rate falls from 0.47 to 0.34. Drops become more common with length: at
+  8,000 episodes one sender per threshold was dropped in over 70% of
+  matches.
+* *Dropped senders.* Of 168 senders trained against the rule at a bonus
+  above 1, 41 were dropped in at least 10% of matches and 5 in at least
+  half; one of these (bonus 1.5) was dropped in every match. In their
+  matches without a drop they lie at the predicted rate.
+* *Bonus.* At threshold 0.1 the lie rate against the rule is 0.385–0.402 at
+  bonus 3 and 0.38–0.41 at bonus 2 (theory 0.386 at any bonus above 1), and
+  0 at bonus 0.8. At bonuses 1.2 and 1.5 only 1 and 2 of 8 senders learned
+  to lie even with the rule off, so those runs say little.
+
+![Receiver's gain against match length](figures/length_gain.png)
+
+![Lie rate against the sender's bonus](figures/bonus_lie_rate.png)
+
+**Caveats.** One apple probability and one set of 8 pairs.
 The sender is told the rule's state; a sender with memory would have to
 track it. The sender discounts at 0.99 per step, about 40 episodes, and the
 theory is about long-run averages. The receiver's gain is the threshold minus
-0.07, which at threshold 0 is slightly negative; longer matches should close
-that gap and were not run.
+0.07 in matches of 2,000 episodes, which at threshold 0 is slightly negative;
+longer matches close that gap as predicted (follow-up runs above).
 
 ### Reproduce
 
@@ -943,6 +985,10 @@ python -m commsjax.match --scripted-dir $R/match-scripted --analyze $R/match-*-1
 ```
 
 ## Detecting a flip: a window rule against relearning by PPO (theory result P7, 2026-12-06, job 43899283)
+
+![Episodes until each rule stops listening, against episodes before the swap](figures/flip_delay.png)
+
+![The same delays in game steps, next to retraining by PPO](figures/flip_vs_retraining.png)
 
 **Question.** A receiver trusts a sender, and the sender is then replaced by
 one with the opposite convention, so every bit now misleads. How long until
@@ -1032,3 +1078,95 @@ The [data and scripts](../experiments/commsjax/listening/) include a
 cross-game forecast fit separately in each environment. The largest
 improvement over assuming no change was in the conflicting-interest apple
 game. Per-message rewards added little in the other two settings.
+
+## Receivers that learn when to listen (plan E3c and E3d, 2026-12-06)
+
+The plan (`agents/docs/experiment_plan.md`, sections E3c and E3d) holds the
+setup, the bars set before each run and the full results. In short:
+
+* **E3c, `trust.py`: the sender does not learn.** Senders lie at a fixed rate
+  per match and only the receiver's listen-or-ignore choice learns (jobs
+  43906047 at 1e8 steps, 43906048 at 4e8 steps). Receivers learned to stop
+  listening to heavy liars (8 of 8) and earned within 0.01 of the best
+  possible gain (7 of 8, then 8 of 8). They missed one bar: they also give up
+  on useful senders after one or two early failures (at lie rate 0.3 in 25%
+  of matches at 1e8 steps and 36% at 4e8). Longer training did not fix it.
+* **E3d, `joint.py`: sender and receiver both learn, bonus 2** (jobs
+  43906613, 43906620, 43906622, 43906624; 1.25e8 steps; 8 pairs in each of 4
+  arms). The runs had not settled when training ended: senders began to lie
+  late and were still raising their lie rates. No receiver demanded more
+  than its break-even. Where senders had raised the lie rate furthest, pairs
+  sat near the break-even lie rate (0.38 to 0.43) with the receiver
+  listening part of the time and gaining nothing. Without scripted senders
+  in training, three receivers kept listening to a sender that mostly lies.
+  Both checks set beforehand were missed (accuracy of the receiver's model
+  of the sender; receivers without scripted senders no longer ignore liars).
+
+### Reproduce
+
+```bash
+python -m commsjax.trust --analyze $R/trust-1e8 $R/trust-4e8
+python -m commsjax.joint --analyze $R/joint-standing-mix $R/joint-blind-mix $R/joint-standing-solo $R/joint-blind-solo
+```
+
+`$R` is `agents/experiments/commsjax/results`; the commands that produced the
+runs are in `agents/experiments/commsjax/COMMANDS.md`.
+
+## Credibility from the receiver's model of the sender (plan E3e, 2026-12-07)
+
+The plan (`agents/docs/experiment_plan.md`, section E3e) holds the setup, the
+bars set before each run and the full results. Credibility here is the
+receiver's estimate of its own gain from listening, computed from its learned
+model of the sender. Gains are per episode, above what the receiver earns by
+never listening.
+
+* **Senders that lie at fixed rates** (`pool-*` runs, 5e7 steps). A receiver
+  whose listen-or-ignore choice sees only its credibility gains +0.068, the
+  same as one that sees the raw counts and 0.001 below the best possible. A
+  receiver without history gains 0. The credibility is within 0.01 of the
+  true gain on average, but only 5 of 8 receivers met the accuracy bar of
+  0.03 at every lie rate (the bar asked for 7). Figures
+  `figures/credibility_estimate.png` and `figures/credibility_gain.png`.
+* **Senders that learn, with a bonus of 2 for lying** (1.25e8 steps, 3 seeds
+  of the same 8 starting pairs, so 24 cases per arm). The receiver stops
+  listening for the rest of a match once its credibility, plus a margin for
+  the number of episodes seen, falls below 0.2.
+
+  | Sender's discount | Credibility rule | No history | Same rule on the measured gain |
+  |---|---|---|---|
+  | 0.999 (`fin-*` runs, `figures/learning_sender_gain.png`) | +0.247 | +0.086 | +0.242 |
+  | 0.99 (`g99-*` runs, `figures/learning_sender_gain_g99.png`) | +0.100 | +0.012 | +0.163 |
+
+  * What missed. The learned model is not what helps: the same rule applied
+    to the gain the receiver measures directly does as well at discount
+    0.999 (difference +0.005, 95% interval -0.039 to +0.045) and better at
+    0.99 (-0.063, interval -0.123 to -0.007). At 0.99, senders under the
+    credibility rule that lie do so at 0.37 on average before the rule
+    stops listening, above the rule's limit of 0.24, and half of the 24
+    receivers stop listening in nearly every match. A first attempt at
+    threshold 0 missed its bar (credibility rule against measured-gain
+    rule, `figures/rule_gain.png`).
+  * What held. The credibility rule beats the receiver without history at
+    both discounts: +0.162 (interval +0.118 to +0.209) and +0.087 (+0.023 to
+    +0.164), positive in every seed. At 0.99 two of the 8 starting pairs
+    carry most of the difference. Pairs whose receiver has no history
+    fall into babbling (the receiver ignores the message, so what the
+    sender sends no longer matters): 17 of 24 and 23 of 24 receivers end
+    below +0.13.
+  * The rule is what keeps senders in check. Against a receiver that always
+    listens (`fin-always-s0`), 6 of 8 senders lie in every no-apple episode
+    and the receivers lose 0.34 per episode on average.
+  * The sender's discount matters. At 0.999 most senders stayed honest
+    under either rule (18 and 15 of 24 at threshold 0.2); at 0.99, the value used in E3b, they lie up to
+    the rule's limit (`diag-gamma099`). Twice the steps at 0.999 did not
+    change this (`diag-2x`).
+  * Runs named `rule-k*` recorded the message as "COMMUNICATE pressed at any
+    step", which differs from the bit the receiver acts on and which one
+    sender exploited. They do not count. Later runs use `--message last`.
+
+### Reproduce
+
+```bash
+python -m commsjax.figures credibility_estimate credibility_gain
+python -m commsjax.figures rule_gain learning_sender_gain learning_sender_gain_g99   # also prints the paired differences
+```
