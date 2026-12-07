@@ -1,0 +1,4484 @@
+{
+  "runs": [
+    {
+      "regime": "mixed",
+      "seed": 1000,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.5000838425545873,
+          "receiver_return": 0.5002020237139692,
+          "sender_best_response": 1.5250581531677792,
+          "receiver_best_response": 0.504135917126349,
+          "reliance_gain": 0.0002020237139691572,
+          "value_of_information": 0.004135917126348976,
+          "interpretation_loss": 0.003933893412379819,
+          "sender_gain_from_deviation": 0.024974310613191886,
+          "receiver_gain_from_deviation": 0.003933893412379819
+        },
+        {
+          "step": 25,
+          "sender_return": 1.5014661191458547,
+          "receiver_return": 0.5005224302094611,
+          "sender_best_response": 1.527932001267966,
+          "receiver_best_response": 0.5148087046130295,
+          "reliance_gain": 0.0005224302094610778,
+          "value_of_information": 0.014808704613029522,
+          "interpretation_loss": 0.014286274403568444,
+          "sender_gain_from_deviation": 0.026465882122111317,
+          "receiver_gain_from_deviation": 0.014286274403568444
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5036975230899579,
+          "receiver_return": 0.5012554838574363,
+          "sender_best_response": 1.5345176058399432,
+          "receiver_best_response": 0.5277990622271653,
+          "reliance_gain": 0.0012554838574363458,
+          "value_of_information": 0.027799062227165328,
+          "interpretation_loss": 0.026543578369728982,
+          "sender_gain_from_deviation": 0.030820082749985378,
+          "receiver_gain_from_deviation": 0.026543578369728982
+        },
+        {
+          "step": 75,
+          "sender_return": 1.50828565292713,
+          "receiver_return": 0.503070689978622,
+          "sender_best_response": 1.5523468339524624,
+          "receiver_best_response": 0.544712191396642,
+          "reliance_gain": 0.003070689978622032,
+          "value_of_information": 0.044712191396641954,
+          "interpretation_loss": 0.04164150141801992,
+          "sender_gain_from_deviation": 0.04406118102533241,
+          "receiver_gain_from_deviation": 0.04164150141801992
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5184424360067208,
+          "receiver_return": 0.5072437131010198,
+          "sender_best_response": 1.5776300658525135,
+          "receiver_best_response": 0.5703314244436585,
+          "reliance_gain": 0.007243713101019789,
+          "value_of_information": 0.07033142444365847,
+          "interpretation_loss": 0.06308771134263869,
+          "sender_gain_from_deviation": 0.05918762984579273,
+          "receiver_gain_from_deviation": 0.06308771134263869
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5392279939800644,
+          "receiver_return": 0.5157403352789826,
+          "sender_best_response": 1.6084904976972607,
+          "receiver_best_response": 0.599200343556615,
+          "reliance_gain": 0.015740335278982553,
+          "value_of_information": 0.099200343556615,
+          "interpretation_loss": 0.08346000827763245,
+          "sender_gain_from_deviation": 0.06926250371719633,
+          "receiver_gain_from_deviation": 0.08346000827763245
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5739444314089335,
+          "receiver_return": 0.5300960393289861,
+          "sender_best_response": 1.6523094796500302,
+          "receiver_best_response": 0.6346771356151557,
+          "reliance_gain": 0.03009603932898608,
+          "value_of_information": 0.1346771356151557,
+          "interpretation_loss": 0.10458109628616963,
+          "sender_gain_from_deviation": 0.07836504824109669,
+          "receiver_gain_from_deviation": 0.10458109628616963
+        },
+        {
+          "step": 175,
+          "sender_return": 1.6190879281339425,
+          "receiver_return": 0.5494897400740416,
+          "sender_best_response": 1.7104731829687432,
+          "receiver_best_response": 0.6693921846811539,
+          "reliance_gain": 0.04948974007404161,
+          "value_of_information": 0.1693921846811539,
+          "interpretation_loss": 0.1199024446071123,
+          "sender_gain_from_deviation": 0.09138525483480064,
+          "receiver_gain_from_deviation": 0.1199024446071123
+        },
+        {
+          "step": 200,
+          "sender_return": 1.669989401112263,
+          "receiver_return": 0.5699437645424242,
+          "sender_best_response": 1.7679504219225515,
+          "receiver_best_response": 0.6927950405154752,
+          "reliance_gain": 0.06994376454242424,
+          "value_of_information": 0.19279504051547525,
+          "interpretation_loss": 0.12285127597305101,
+          "sender_gain_from_deviation": 0.09796102081028857,
+          "receiver_gain_from_deviation": 0.12285127597305101
+        },
+        {
+          "step": 225,
+          "sender_return": 1.7267444274694135,
+          "receiver_return": 0.5869040774004548,
+          "sender_best_response": 1.8162107329134394,
+          "receiver_best_response": 0.707078676679304,
+          "reliance_gain": 0.0869040774004548,
+          "value_of_information": 0.20707867667930402,
+          "interpretation_loss": 0.12017459927884921,
+          "sender_gain_from_deviation": 0.0894663054440259,
+          "receiver_gain_from_deviation": 0.12017459927884921
+        },
+        {
+          "step": 250,
+          "sender_return": 1.7788421927504547,
+          "receiver_return": 0.6023968413942883,
+          "sender_best_response": 1.8468868132526082,
+          "receiver_best_response": 0.715562378164198,
+          "reliance_gain": 0.10239684139428828,
+          "value_of_information": 0.215562378164198,
+          "interpretation_loss": 0.1131655367699097,
+          "sender_gain_from_deviation": 0.06804462050215343,
+          "receiver_gain_from_deviation": 0.1131655367699097
+        },
+        {
+          "step": 275,
+          "sender_return": 1.8139237961067933,
+          "receiver_return": 0.6210946225181843,
+          "sender_best_response": 1.8620937387986483,
+          "receiver_best_response": 0.7203297780305209,
+          "reliance_gain": 0.12109462251818426,
+          "value_of_information": 0.2203297780305209,
+          "interpretation_loss": 0.09923515551233664,
+          "sender_gain_from_deviation": 0.04816994269185493,
+          "receiver_gain_from_deviation": 0.09923515551233664
+        },
+        {
+          "step": 300,
+          "sender_return": 1.8390882502386399,
+          "receiver_return": 0.6426598662722088,
+          "sender_best_response": 1.9131953944716065,
+          "receiver_best_response": 0.728543196742602,
+          "reliance_gain": 0.14265986627220884,
+          "value_of_information": 0.22854319674260204,
+          "interpretation_loss": 0.0858833304703932,
+          "sender_gain_from_deviation": 0.0741071442329666,
+          "receiver_gain_from_deviation": 0.0858833304703932
+        },
+        {
+          "step": 325,
+          "sender_return": 1.864843063094679,
+          "receiver_return": 0.6627300719568544,
+          "sender_best_response": 1.9629764935042175,
+          "receiver_best_response": 0.7337929581220033,
+          "reliance_gain": 0.1627300719568544,
+          "value_of_information": 0.2337929581220033,
+          "interpretation_loss": 0.07106288616514889,
+          "sender_gain_from_deviation": 0.09813343040953848,
+          "receiver_gain_from_deviation": 0.07106288616514889
+        },
+        {
+          "step": 350,
+          "sender_return": 1.8930780137139742,
+          "receiver_return": 0.6760145233636139,
+          "sender_best_response": 2.003315268742121,
+          "receiver_best_response": 0.7370783870099809,
+          "reliance_gain": 0.1760145233636139,
+          "value_of_information": 0.23707838700998085,
+          "interpretation_loss": 0.061063863646366956,
+          "sender_gain_from_deviation": 0.11023725502814696,
+          "receiver_gain_from_deviation": 0.061063863646366956
+        },
+        {
+          "step": 375,
+          "sender_return": 1.9226846975644636,
+          "receiver_return": 0.679511564415113,
+          "sender_best_response": 2.031535201924876,
+          "receiver_best_response": 0.7392843065234125,
+          "reliance_gain": 0.17951156441511296,
+          "value_of_information": 0.23928430652341248,
+          "interpretation_loss": 0.059772742108299526,
+          "sender_gain_from_deviation": 0.10885050436041221,
+          "receiver_gain_from_deviation": 0.059772742108299526
+        },
+        {
+          "step": 400,
+          "sender_return": 1.956015511637579,
+          "receiver_return": 0.6713896709927812,
+          "sender_best_response": 2.049867491295406,
+          "receiver_best_response": 0.7408538918676622,
+          "reliance_gain": 0.17138967099278124,
+          "value_of_information": 0.24085389186766215,
+          "interpretation_loss": 0.06946422087488091,
+          "sender_gain_from_deviation": 0.09385197965782699,
+          "receiver_gain_from_deviation": 0.06946422087488091
+        },
+        {
+          "step": 425,
+          "sender_return": 1.9920658978221282,
+          "receiver_return": 0.6548119338381702,
+          "sender_best_response": 2.0611247692975843,
+          "receiver_best_response": 0.7420223476226071,
+          "reliance_gain": 0.15481193383817016,
+          "value_of_information": 0.2420223476226071,
+          "interpretation_loss": 0.08721041378443695,
+          "sender_gain_from_deviation": 0.06905887147545609,
+          "receiver_gain_from_deviation": 0.08721041378443695
+        },
+        {
+          "step": 450,
+          "sender_return": 2.0196548048537744,
+          "receiver_return": 0.6414651252527253,
+          "sender_best_response": 2.067538016398536,
+          "receiver_best_response": 0.7429226418542418,
+          "reliance_gain": 0.14146512525272525,
+          "value_of_information": 0.24292264185424184,
+          "interpretation_loss": 0.10145751660151658,
+          "sender_gain_from_deviation": 0.04788321154476183,
+          "receiver_gain_from_deviation": 0.10145751660151658
+        },
+        {
+          "step": 475,
+          "sender_return": 2.0355615643280798,
+          "receiver_return": 0.6351769531275667,
+          "sender_best_response": 2.0707474749670336,
+          "receiver_best_response": 0.7436352116378546,
+          "reliance_gain": 0.13517695312756672,
+          "value_of_information": 0.24363521163785462,
+          "interpretation_loss": 0.1084582585102879,
+          "sender_gain_from_deviation": 0.03518591063895382,
+          "receiver_gain_from_deviation": 0.1084582585102879
+        },
+        {
+          "step": 500,
+          "sender_return": 2.0438035800139382,
+          "receiver_return": 0.6332602164344101,
+          "sender_best_response": 2.071596565532407,
+          "receiver_best_response": 0.7442112344153152,
+          "reliance_gain": 0.1332602164344101,
+          "value_of_information": 0.24421123441531523,
+          "interpretation_loss": 0.11095101798090512,
+          "sender_gain_from_deviation": 0.02779298551846887,
+          "receiver_gain_from_deviation": 0.11095101798090512
+        },
+        {
+          "step": 525,
+          "sender_return": 2.047095508399737,
+          "receiver_return": 0.6339580281906421,
+          "sender_best_response": 2.0702553877339867,
+          "receiver_best_response": 0.7446841920275196,
+          "reliance_gain": 0.13395802819064206,
+          "value_of_information": 0.24468419202751956,
+          "interpretation_loss": 0.1107261638368775,
+          "sender_gain_from_deviation": 0.023159879334249567,
+          "receiver_gain_from_deviation": 0.1107261638368775
+        },
+        {
+          "step": 550,
+          "sender_return": 2.0462776383455155,
+          "receiver_return": 0.6369711361992464,
+          "sender_best_response": 2.0663280818396523,
+          "receiver_best_response": 0.745076165469029,
+          "reliance_gain": 0.1369711361992464,
+          "value_of_information": 0.245076165469029,
+          "interpretation_loss": 0.1081050292697826,
+          "sender_gain_from_deviation": 0.02005044349413687,
+          "receiver_gain_from_deviation": 0.1081050292697826
+        },
+        {
+          "step": 575,
+          "sender_return": 2.0409138380734566,
+          "receiver_return": 0.6431846529135429,
+          "sender_best_response": 2.058791436064745,
+          "receiver_best_response": 0.7454011569960569,
+          "reliance_gain": 0.14318465291354288,
+          "value_of_information": 0.2454011569960569,
+          "interpretation_loss": 0.10221650408251404,
+          "sender_gain_from_deviation": 0.017877597991288408,
+          "receiver_gain_from_deviation": 0.10221650408251404
+        },
+        {
+          "step": 600,
+          "sender_return": 2.0298924448535884,
+          "receiver_return": 0.6547559387337181,
+          "sender_best_response": 2.046212795496585,
+          "receiver_best_response": 0.7456665738962669,
+          "reliance_gain": 0.15475593873371807,
+          "value_of_information": 0.2456665738962669,
+          "interpretation_loss": 0.09091063516254883,
+          "sender_gain_from_deviation": 0.01632035064299675,
+          "receiver_gain_from_deviation": 0.09091063516254883
+        },
+        {
+          "step": 625,
+          "sender_return": 2.014069995260873,
+          "receiver_return": 0.6735010335246105,
+          "sender_best_response": 2.0291158323904974,
+          "receiver_best_response": 0.7458747776484276,
+          "reliance_gain": 0.17350103352461055,
+          "value_of_information": 0.24587477764842758,
+          "interpretation_loss": 0.07237374412381703,
+          "sender_gain_from_deviation": 0.015045837129624484,
+          "receiver_gain_from_deviation": 0.07237374412381703
+        },
+        {
+          "step": 650,
+          "sender_return": 2.0000010413649516,
+          "receiver_return": 0.6949909407059008,
+          "sender_best_response": 2.016227092342522,
+          "receiver_best_response": 0.7460292046986859,
+          "reliance_gain": 0.19499094070590084,
+          "value_of_information": 0.24602920469868594,
+          "interpretation_loss": 0.051038263992785105,
+          "sender_gain_from_deviation": 0.01622605097757024,
+          "receiver_gain_from_deviation": 0.051038263992785105
+        },
+        {
+          "step": 675,
+          "sender_return": 1.9927052185653777,
+          "receiver_return": 0.7113556096520609,
+          "sender_best_response": 2.050594593178355,
+          "receiver_best_response": 0.7461411180645349,
+          "reliance_gain": 0.2113556096520609,
+          "value_of_information": 0.24614111806453487,
+          "interpretation_loss": 0.034785508412473964,
+          "sender_gain_from_deviation": 0.057889374612977385,
+          "receiver_gain_from_deviation": 0.034785508412473964
+        },
+        {
+          "step": 700,
+          "sender_return": 1.9901905955894437,
+          "receiver_return": 0.7214595472456664,
+          "sender_best_response": 2.0718238635933672,
+          "receiver_best_response": 0.7462237827044506,
+          "reliance_gain": 0.2214595472456664,
+          "value_of_information": 0.24622378270445056,
+          "interpretation_loss": 0.024764235458784145,
+          "sender_gain_from_deviation": 0.08163326800392356,
+          "receiver_gain_from_deviation": 0.024764235458784145
+        },
+        {
+          "step": 725,
+          "sender_return": 1.989723794664451,
+          "receiver_return": 0.7275936632749389,
+          "sender_best_response": 2.0847186680400216,
+          "receiver_best_response": 0.7462858512915829,
+          "reliance_gain": 0.2275936632749389,
+          "value_of_information": 0.24628585129158287,
+          "interpretation_loss": 0.018692188016643962,
+          "sender_gain_from_deviation": 0.09499487337557055,
+          "receiver_gain_from_deviation": 0.018692188016643962
+        },
+        {
+          "step": 750,
+          "sender_return": 1.9900116268453882,
+          "receiver_return": 0.7315140230127758,
+          "sender_best_response": 2.0929659929259894,
+          "receiver_best_response": 0.7464110298448213,
+          "reliance_gain": 0.2315140230127758,
+          "value_of_information": 0.24641102984482133,
+          "interpretation_loss": 0.014897006832045534,
+          "sender_gain_from_deviation": 0.10295436608060116,
+          "receiver_gain_from_deviation": 0.014897006832045534
+        },
+        {
+          "step": 775,
+          "sender_return": 1.990555782059383,
+          "receiver_return": 0.7341701785572361,
+          "sender_best_response": 2.0985632546668027,
+          "receiver_best_response": 0.7466911060018053,
+          "reliance_gain": 0.2341701785572361,
+          "value_of_information": 0.24669110600180533,
+          "interpretation_loss": 0.01252092744456923,
+          "sender_gain_from_deviation": 0.10800747260741961,
+          "receiver_gain_from_deviation": 0.01252092744456923
+        },
+        {
+          "step": 800,
+          "sender_return": 1.99116805606598,
+          "receiver_return": 0.7360614949484101,
+          "sender_best_response": 2.1025626419060144,
+          "receiver_best_response": 0.7469230492140875,
+          "reliance_gain": 0.2360614949484101,
+          "value_of_information": 0.24692304921408748,
+          "interpretation_loss": 0.010861554265677364,
+          "sender_gain_from_deviation": 0.11139458584003448,
+          "receiver_gain_from_deviation": 0.010861554265677364
+        },
+        {
+          "step": 825,
+          "sender_return": 1.9917773986171061,
+          "receiver_return": 0.7374621529887064,
+          "sender_best_response": 2.1055428153848563,
+          "receiver_best_response": 0.74711900461592,
+          "reliance_gain": 0.23746215298870643,
+          "value_of_information": 0.24711900461591996,
+          "interpretation_loss": 0.009656851627213525,
+          "sender_gain_from_deviation": 0.1137654167677502,
+          "receiver_gain_from_deviation": 0.009656851627213525
+        },
+        {
+          "step": 850,
+          "sender_return": 1.9923584668474714,
+          "receiver_return": 0.7385311947414854,
+          "sender_best_response": 2.1078401120677195,
+          "receiver_best_response": 0.7472873438274343,
+          "reliance_gain": 0.23853119474148543,
+          "value_of_information": 0.24728734382743434,
+          "interpretation_loss": 0.008756149085948906,
+          "sender_gain_from_deviation": 0.11548164522024806,
+          "receiver_gain_from_deviation": 0.008756149085948906
+        },
+        {
+          "step": 875,
+          "sender_return": 1.9929043520389274,
+          "receiver_return": 0.7393657318749937,
+          "sender_best_response": 2.109660526060116,
+          "receiver_best_response": 0.7474339885035757,
+          "reliance_gain": 0.23936573187499366,
+          "value_of_information": 0.24743398850357567,
+          "interpretation_loss": 0.008068256628582016,
+          "sender_gain_from_deviation": 0.11675617402118843,
+          "receiver_gain_from_deviation": 0.008068256628582016
+        },
+        {
+          "step": 900,
+          "sender_return": 1.9934156732017076,
+          "receiver_return": 0.7400277242933323,
+          "sender_best_response": 2.111136157354062,
+          "receiver_best_response": 0.7475632362226892,
+          "reliance_gain": 0.2400277242933323,
+          "value_of_information": 0.24756323622268916,
+          "interpretation_loss": 0.007535511929356864,
+          "sender_gain_from_deviation": 0.11772048415235425,
+          "receiver_gain_from_deviation": 0.007535511929356864
+        },
+        {
+          "step": 925,
+          "sender_return": 1.9938960492964477,
+          "receiver_return": 0.7405581480676597,
+          "sender_best_response": 2.112355136267931,
+          "receiver_best_response": 0.7476782812688537,
+          "reliance_gain": 0.24055814806765974,
+          "value_of_information": 0.24767828126885372,
+          "interpretation_loss": 0.007120133201193979,
+          "sender_gain_from_deviation": 0.11845908697148344,
+          "receiver_gain_from_deviation": 0.007120133201193979
+        },
+        {
+          "step": 950,
+          "sender_return": 1.9943501902001293,
+          "receiver_return": 0.7409848601141288,
+          "sender_best_response": 2.113378286022325,
+          "receiver_best_response": 0.7477815497750455,
+          "reliance_gain": 0.24098486011412878,
+          "value_of_information": 0.24778154977504552,
+          "interpretation_loss": 0.006796689660916733,
+          "sender_gain_from_deviation": 0.11902809582219565,
+          "receiver_gain_from_deviation": 0.006796689660916733
+        },
+        {
+          "step": 975,
+          "sender_return": 1.9947831134172926,
+          "receiver_return": 0.7413271516833048,
+          "sender_best_response": 2.114248825576419,
+          "receiver_best_response": 0.7478749204778654,
+          "reliance_gain": 0.24132715168330476,
+          "value_of_information": 0.2478749204778654,
+          "interpretation_loss": 0.006547768794560649,
+          "sender_gain_from_deviation": 0.11946571215912649,
+          "receiver_gain_from_deviation": 0.006547768794560649
+        },
+        {
+          "step": 1000,
+          "sender_return": 1.9951998652127059,
+          "receiver_return": 0.7415984760845125,
+          "sender_best_response": 2.1149982492766024,
+          "receiver_best_response": 0.7479598735660323,
+          "reliance_gain": 0.24159847608451246,
+          "value_of_information": 0.24795987356603233,
+          "interpretation_loss": 0.00636139748151987,
+          "sender_gain_from_deviation": 0.11979838406389653,
+          "receiver_gain_from_deviation": 0.00636139748151987
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.018995208344780728,
+          0.9810047916552193
+        ],
+        [
+          0.9949540838546553,
+          0.005045916145344503
+        ],
+        [
+          0.9964893898207244,
+          0.003510610179275652
+        ],
+        [
+          0.9957385905477619,
+          0.004261409452238034
+        ],
+        [
+          0.981292079054493,
+          0.018707920945506933
+        ],
+        [
+          0.005040807924036477,
+          0.9949591920759635
+        ],
+        [
+          0.0035047662417834265,
+          0.9964952337582166
+        ],
+        [
+          0.004263136579744309,
+          0.9957368634202556
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.0007259046577067845,
+          0.0010144018785481089,
+          0.002195988103821222,
+          0.9734198862774256,
+          0.01837581998763004,
+          0.0024960118443259293,
+          0.0010525116875735338,
+          0.0007194755629684994
+        ],
+        [
+          0.01889086685742482,
+          0.0024600838128382855,
+          0.001100405601707528,
+          0.0007201455042337213,
+          0.0007382233550453363,
+          0.0010815867028654983,
+          0.0025527382099653083,
+          0.9724559499559194
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1001,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.4997954210796363,
+          "receiver_return": 0.4998025351901263,
+          "sender_best_response": 1.5068135939200853,
+          "receiver_best_response": 0.5171997376130177,
+          "reliance_gain": -0.00019746480987370418,
+          "value_of_information": 0.01719973761301774,
+          "interpretation_loss": 0.017397202422891445,
+          "sender_gain_from_deviation": 0.007018172840449033,
+          "receiver_gain_from_deviation": 0.017397202422891445
+        },
+        {
+          "step": 25,
+          "sender_return": 1.5000479179390276,
+          "receiver_return": 0.5000337803391967,
+          "sender_best_response": 1.502546110025454,
+          "receiver_best_response": 0.5166444874193656,
+          "reliance_gain": 3.378033919665402e-05,
+          "value_of_information": 0.01664448741936564,
+          "interpretation_loss": 0.016610707080168985,
+          "sender_gain_from_deviation": 0.0024981920864264318,
+          "receiver_gain_from_deviation": 0.016610707080168985
+        },
+        {
+          "step": 50,
+          "sender_return": 1.500317161929174,
+          "receiver_return": 0.5002640590064535,
+          "sender_best_response": 1.5100558992208537,
+          "receiver_best_response": 0.5171735360942522,
+          "reliance_gain": 0.0002640590064535431,
+          "value_of_information": 0.017173536094252206,
+          "interpretation_loss": 0.016909477087798663,
+          "sender_gain_from_deviation": 0.009738737291679733,
+          "receiver_gain_from_deviation": 0.016909477087798663
+        },
+        {
+          "step": 75,
+          "sender_return": 1.500968217415008,
+          "receiver_return": 0.5006176133346175,
+          "sender_best_response": 1.5190914735449454,
+          "receiver_best_response": 0.5193320911117966,
+          "reliance_gain": 0.0006176133346175172,
+          "value_of_information": 0.019332091111796568,
+          "interpretation_loss": 0.01871447777717905,
+          "sender_gain_from_deviation": 0.01812325612993737,
+          "receiver_gain_from_deviation": 0.01871447777717905
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5026256559520554,
+          "receiver_return": 0.5013307743567412,
+          "sender_best_response": 1.5292116502865187,
+          "receiver_best_response": 0.5279571421735973,
+          "reliance_gain": 0.0013307743567412267,
+          "value_of_information": 0.02795714217359735,
+          "interpretation_loss": 0.026626367816856122,
+          "sender_gain_from_deviation": 0.026585994334463292,
+          "receiver_gain_from_deviation": 0.026626367816856122
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5065435352704242,
+          "receiver_return": 0.5029133728742224,
+          "sender_best_response": 1.5453130764581748,
+          "receiver_best_response": 0.5410652667534379,
+          "reliance_gain": 0.002913372874222442,
+          "value_of_information": 0.04106526675343791,
+          "interpretation_loss": 0.03815189387921547,
+          "sender_gain_from_deviation": 0.03876954118775067,
+          "receiver_gain_from_deviation": 0.03815189387921547
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5150131334259975,
+          "receiver_return": 0.5063491503561786,
+          "sender_best_response": 1.56891348583233,
+          "receiver_best_response": 0.5659879969767801,
+          "reliance_gain": 0.006349150356178557,
+          "value_of_information": 0.06598799697678015,
+          "interpretation_loss": 0.05963884662060159,
+          "sender_gain_from_deviation": 0.0539003524063324,
+          "receiver_gain_from_deviation": 0.05963884662060159
+        },
+        {
+          "step": 175,
+          "sender_return": 1.5311555214890007,
+          "receiver_return": 0.5130560684722969,
+          "sender_best_response": 1.5970989408803586,
+          "receiver_best_response": 0.5945129851399931,
+          "reliance_gain": 0.0130560684722969,
+          "value_of_information": 0.09451298513999307,
+          "interpretation_loss": 0.08145691666769617,
+          "sender_gain_from_deviation": 0.06594341939135795,
+          "receiver_gain_from_deviation": 0.08145691666769617
+        },
+        {
+          "step": 200,
+          "sender_return": 1.5573467201074094,
+          "receiver_return": 0.5241692967874666,
+          "sender_best_response": 1.633189060207614,
+          "receiver_best_response": 0.620112833349369,
+          "reliance_gain": 0.0241692967874666,
+          "value_of_information": 0.12011283334936895,
+          "interpretation_loss": 0.09594353656190235,
+          "sender_gain_from_deviation": 0.07584234010020463,
+          "receiver_gain_from_deviation": 0.09594353656190235
+        },
+        {
+          "step": 225,
+          "sender_return": 1.593492118174057,
+          "receiver_return": 0.5400615708298266,
+          "sender_best_response": 1.6859704453734454,
+          "receiver_best_response": 0.6557453708384433,
+          "reliance_gain": 0.04006157082982664,
+          "value_of_information": 0.1557453708384433,
+          "interpretation_loss": 0.11568380000861667,
+          "sender_gain_from_deviation": 0.09247832719938853,
+          "receiver_gain_from_deviation": 0.11568380000861667
+        },
+        {
+          "step": 250,
+          "sender_return": 1.6388195225193343,
+          "receiver_return": 0.5604447793625497,
+          "sender_best_response": 1.7407996709684619,
+          "receiver_best_response": 0.6837755277760064,
+          "reliance_gain": 0.06044477936254966,
+          "value_of_information": 0.18377552777600636,
+          "interpretation_loss": 0.1233307484134567,
+          "sender_gain_from_deviation": 0.10198014844912762,
+          "receiver_gain_from_deviation": 0.1233307484134567
+        },
+        {
+          "step": 275,
+          "sender_return": 1.701093809786169,
+          "receiver_return": 0.5851049840240662,
+          "sender_best_response": 1.7930969724413655,
+          "receiver_best_response": 0.7006694550511958,
+          "reliance_gain": 0.08510498402406619,
+          "value_of_information": 0.20066945505119582,
+          "interpretation_loss": 0.11556447102712963,
+          "sender_gain_from_deviation": 0.09200316265519648,
+          "receiver_gain_from_deviation": 0.11556447102712963
+        },
+        {
+          "step": 300,
+          "sender_return": 1.773946294772241,
+          "receiver_return": 0.6152861309831437,
+          "sender_best_response": 1.861675691680822,
+          "receiver_best_response": 0.7093910872868083,
+          "reliance_gain": 0.11528613098314366,
+          "value_of_information": 0.20939108728680833,
+          "interpretation_loss": 0.09410495630366467,
+          "sender_gain_from_deviation": 0.08772939690858084,
+          "receiver_gain_from_deviation": 0.09410495630366467
+        },
+        {
+          "step": 325,
+          "sender_return": 1.8358164662657206,
+          "receiver_return": 0.6441183293304514,
+          "sender_best_response": 1.936336729939994,
+          "receiver_best_response": 0.7219205373570409,
+          "reliance_gain": 0.14411832933045143,
+          "value_of_information": 0.22192053735704087,
+          "interpretation_loss": 0.07780220802658944,
+          "sender_gain_from_deviation": 0.10052026367427347,
+          "receiver_gain_from_deviation": 0.07780220802658944
+        },
+        {
+          "step": 350,
+          "sender_return": 1.884737136380134,
+          "receiver_return": 0.6637910422532721,
+          "sender_best_response": 1.9923086624299424,
+          "receiver_best_response": 0.730023995939479,
+          "reliance_gain": 0.16379104225327212,
+          "value_of_information": 0.23002399593947898,
+          "interpretation_loss": 0.06623295368620685,
+          "sender_gain_from_deviation": 0.10757152604980846,
+          "receiver_gain_from_deviation": 0.06623295368620685
+        },
+        {
+          "step": 375,
+          "sender_return": 1.9247036945972749,
+          "receiver_return": 0.6712032469053966,
+          "sender_best_response": 2.0291082457400282,
+          "receiver_best_response": 0.7346799566043304,
+          "reliance_gain": 0.17120324690539657,
+          "value_of_information": 0.2346799566043304,
+          "interpretation_loss": 0.06347670969893382,
+          "sender_gain_from_deviation": 0.10440455114275338,
+          "receiver_gain_from_deviation": 0.06347670969893382
+        },
+        {
+          "step": 400,
+          "sender_return": 1.9611436460816611,
+          "receiver_return": 0.6661213849944665,
+          "sender_best_response": 2.051763214526003,
+          "receiver_best_response": 0.7376398781459055,
+          "reliance_gain": 0.1661213849944665,
+          "value_of_information": 0.23763987814590548,
+          "interpretation_loss": 0.07151849315143899,
+          "sender_gain_from_deviation": 0.09061956844434182,
+          "receiver_gain_from_deviation": 0.07151849315143899
+        },
+        {
+          "step": 425,
+          "sender_return": 1.9960248135079135,
+          "receiver_return": 0.6524317351675244,
+          "sender_best_response": 2.0656536141479465,
+          "receiver_best_response": 0.7396675387065972,
+          "reliance_gain": 0.1524317351675244,
+          "value_of_information": 0.23966753870659718,
+          "interpretation_loss": 0.08723580353907279,
+          "sender_gain_from_deviation": 0.06962880064003296,
+          "receiver_gain_from_deviation": 0.08723580353907279
+        },
+        {
+          "step": 450,
+          "sender_return": 2.0238507555202916,
+          "receiver_return": 0.6395394484453498,
+          "sender_best_response": 2.0744199004949713,
+          "receiver_best_response": 0.7411355356068097,
+          "reliance_gain": 0.13953944844534982,
+          "value_of_information": 0.24113553560680967,
+          "interpretation_loss": 0.10159608716145985,
+          "sender_gain_from_deviation": 0.05056914497467968,
+          "receiver_gain_from_deviation": 0.10159608716145985
+        },
+        {
+          "step": 475,
+          "sender_return": 2.0423282498644615,
+          "receiver_return": 0.6318947381426178,
+          "sender_best_response": 2.080261165323524,
+          "receiver_best_response": 0.7422441444316388,
+          "reliance_gain": 0.13189473814261776,
+          "value_of_information": 0.24224414443163877,
+          "interpretation_loss": 0.11034940628902101,
+          "sender_gain_from_deviation": 0.03793291545906241,
+          "receiver_gain_from_deviation": 0.11034940628902101
+        },
+        {
+          "step": 500,
+          "sender_return": 2.0543054975269426,
+          "receiver_return": 0.6280008581958101,
+          "sender_best_response": 2.084374050121137,
+          "receiver_best_response": 0.7431094898898915,
+          "reliance_gain": 0.12800085819581009,
+          "value_of_information": 0.24310948988989145,
+          "interpretation_loss": 0.11510863169408136,
+          "sender_gain_from_deviation": 0.030068552594194387,
+          "receiver_gain_from_deviation": 0.11510863169408136
+        },
+        {
+          "step": 525,
+          "sender_return": 2.062455759031336,
+          "receiver_return": 0.6260591052443106,
+          "sender_best_response": 2.0873830707236145,
+          "receiver_best_response": 0.7438029929740928,
+          "reliance_gain": 0.12605910524431063,
+          "value_of_information": 0.2438029929740928,
+          "interpretation_loss": 0.11774388772978217,
+          "sender_gain_from_deviation": 0.024927311692278575,
+          "receiver_gain_from_deviation": 0.11774388772978217
+        },
+        {
+          "step": 550,
+          "sender_return": 2.068288675509996,
+          "receiver_return": 0.6251096264723905,
+          "sender_best_response": 2.0896293374493644,
+          "receiver_best_response": 0.7443707751684796,
+          "reliance_gain": 0.12510962647239054,
+          "value_of_information": 0.2443707751684796,
+          "interpretation_loss": 0.11926114869608906,
+          "sender_gain_from_deviation": 0.021340661939368566,
+          "receiver_gain_from_deviation": 0.11926114869608906
+        },
+        {
+          "step": 575,
+          "sender_return": 2.07261322031436,
+          "receiver_return": 0.6246932938251818,
+          "sender_best_response": 2.0913105208776157,
+          "receiver_best_response": 0.7448438707920937,
+          "reliance_gain": 0.1246932938251818,
+          "value_of_information": 0.2448438707920937,
+          "interpretation_loss": 0.12015057696691189,
+          "sender_gain_from_deviation": 0.01869730056325558,
+          "receiver_gain_from_deviation": 0.12015057696691189
+        },
+        {
+          "step": 600,
+          "sender_return": 2.075880556283447,
+          "receiver_return": 0.6245878010130475,
+          "sender_best_response": 2.0925448394351815,
+          "receiver_best_response": 0.7452438973072781,
+          "reliance_gain": 0.12458780101304745,
+          "value_of_information": 0.24524389730727814,
+          "interpretation_loss": 0.12065609629423069,
+          "sender_gain_from_deviation": 0.016664283151734516,
+          "receiver_gain_from_deviation": 0.12065609629423069
+        },
+        {
+          "step": 625,
+          "sender_return": 2.078352756212125,
+          "receiver_return": 0.6246841130709738,
+          "sender_best_response": 2.093401339052002,
+          "receiver_best_response": 0.7455863572294961,
+          "reliance_gain": 0.12468411307097382,
+          "value_of_information": 0.24558635722949607,
+          "interpretation_loss": 0.12090224415852224,
+          "sender_gain_from_deviation": 0.015048582839876978,
+          "receiver_gain_from_deviation": 0.12090224415852224
+        },
+        {
+          "step": 650,
+          "sender_return": 2.0801826934207237,
+          "receiver_return": 0.6249321850943474,
+          "sender_best_response": 2.0939141591551724,
+          "receiver_best_response": 0.7458826433717172,
+          "reliance_gain": 0.12493218509434745,
+          "value_of_information": 0.24588264337171717,
+          "interpretation_loss": 0.12095045827736972,
+          "sender_gain_from_deviation": 0.013731465734448722,
+          "receiver_gain_from_deviation": 0.12095045827736972
+        },
+        {
+          "step": 675,
+          "sender_return": 2.081451602688458,
+          "receiver_return": 0.625317912638021,
+          "sender_best_response": 2.0940877503076827,
+          "receiver_best_response": 0.7461413012709042,
+          "reliance_gain": 0.12531791263802095,
+          "value_of_information": 0.24614130127090417,
+          "interpretation_loss": 0.12082338863288322,
+          "sender_gain_from_deviation": 0.012636147619224491,
+          "receiver_gain_from_deviation": 0.12082338863288322
+        },
+        {
+          "step": 700,
+          "sender_return": 2.0821841877550193,
+          "receiver_return": 0.6258558804890744,
+          "sender_best_response": 2.093895162407973,
+          "receiver_best_response": 0.746368847672471,
+          "reliance_gain": 0.12585588048907437,
+          "value_of_information": 0.24636884767247103,
+          "interpretation_loss": 0.12051296718339666,
+          "sender_gain_from_deviation": 0.011710974652953787,
+          "receiver_gain_from_deviation": 0.12051296718339666
+        },
+        {
+          "step": 725,
+          "sender_return": 2.0823481528631054,
+          "receiver_return": 0.6265933692241913,
+          "sender_best_response": 2.093268421777993,
+          "receiver_best_response": 0.746570312105654,
+          "reliance_gain": 0.1265933692241913,
+          "value_of_information": 0.24657031210565405,
+          "interpretation_loss": 0.11997694288146277,
+          "sender_gain_from_deviation": 0.010920268914887732,
+          "receiver_gain_from_deviation": 0.11997694288146277
+        },
+        {
+          "step": 750,
+          "sender_return": 2.081837281341372,
+          "receiver_return": 0.627628228567039,
+          "sender_best_response": 2.0920765593568578,
+          "receiver_best_response": 0.7467495962744805,
+          "reliance_gain": 0.12762822856703904,
+          "value_of_information": 0.24674959627448045,
+          "interpretation_loss": 0.11912136770744142,
+          "sender_gain_from_deviation": 0.010239278015485631,
+          "receiver_gain_from_deviation": 0.11912136770744142
+        },
+        {
+          "step": 775,
+          "sender_return": 2.0804300681393855,
+          "receiver_return": 0.6291524743799249,
+          "sender_best_response": 2.090081728004203,
+          "receiver_best_response": 0.7469097023404192,
+          "reliance_gain": 0.12915247437992494,
+          "value_of_information": 0.2469097023404192,
+          "interpretation_loss": 0.11775722796049426,
+          "sender_gain_from_deviation": 0.009651659864817752,
+          "receiver_gain_from_deviation": 0.11775722796049426
+        },
+        {
+          "step": 800,
+          "sender_return": 2.0777112598371663,
+          "receiver_return": 0.6315501463095194,
+          "sender_best_response": 2.086860247731465,
+          "receiver_best_response": 0.7470528497936153,
+          "reliance_gain": 0.13155014630951944,
+          "value_of_information": 0.2470528497936153,
+          "interpretation_loss": 0.11550270348409586,
+          "sender_gain_from_deviation": 0.009148987894298521,
+          "receiver_gain_from_deviation": 0.11550270348409586
+        },
+        {
+          "step": 825,
+          "sender_return": 2.0729827638685565,
+          "receiver_return": 0.6355880562461275,
+          "sender_best_response": 2.0817145978696026,
+          "receiver_best_response": 0.7471804783317866,
+          "reliance_gain": 0.13558805624612746,
+          "value_of_information": 0.24718047833178658,
+          "interpretation_loss": 0.11159242208565912,
+          "sender_gain_from_deviation": 0.008731834001046046,
+          "receiver_gain_from_deviation": 0.11159242208565912
+        },
+        {
+          "step": 850,
+          "sender_return": 2.065518548601881,
+          "receiver_return": 0.6425270030493841,
+          "sender_best_response": 2.0739247242773313,
+          "receiver_best_response": 0.7472931842343257,
+          "reliance_gain": 0.14252700304938415,
+          "value_of_information": 0.24729318423432567,
+          "interpretation_loss": 0.10476618118494152,
+          "sender_gain_from_deviation": 0.0084061756754501,
+          "receiver_gain_from_deviation": 0.10476618118494152
+        },
+        {
+          "step": 875,
+          "sender_return": 2.0563122799020306,
+          "receiver_return": 0.652801571712115,
+          "sender_best_response": 2.064459153552091,
+          "receiver_best_response": 0.7473910680988329,
+          "reliance_gain": 0.15280157171211495,
+          "value_of_information": 0.24739106809883293,
+          "interpretation_loss": 0.09458949638671799,
+          "sender_gain_from_deviation": 0.008146873650060282,
+          "receiver_gain_from_deviation": 0.09458949638671799
+        },
+        {
+          "step": 900,
+          "sender_return": 2.0492021798619944,
+          "receiver_return": 0.6632058517858949,
+          "sender_best_response": 2.057060809022661,
+          "receiver_best_response": 0.7474753680889143,
+          "reliance_gain": 0.16320585178589486,
+          "value_of_information": 0.24747536808891435,
+          "interpretation_loss": 0.08426951630301949,
+          "sender_gain_from_deviation": 0.007858629160666819,
+          "receiver_gain_from_deviation": 0.08426951630301949
+        },
+        {
+          "step": 925,
+          "sender_return": 2.045760509324813,
+          "receiver_return": 0.6704693120679786,
+          "sender_best_response": 2.0532563847481784,
+          "receiver_best_response": 0.7475492465543547,
+          "reliance_gain": 0.17046931206797855,
+          "value_of_information": 0.24754924655435473,
+          "interpretation_loss": 0.07707993448637618,
+          "sender_gain_from_deviation": 0.0074958754233653835,
+          "receiver_gain_from_deviation": 0.07707993448637618
+        },
+        {
+          "step": 950,
+          "sender_return": 2.04448860805262,
+          "receiver_return": 0.674886213121967,
+          "sender_best_response": 2.051591907170772,
+          "receiver_best_response": 0.7476157523486084,
+          "reliance_gain": 0.17488621312196695,
+          "value_of_information": 0.24761575234860844,
+          "interpretation_loss": 0.0727295392266415,
+          "sender_gain_from_deviation": 0.0071032991181518845,
+          "receiver_gain_from_deviation": 0.0727295392266415
+        },
+        {
+          "step": 975,
+          "sender_return": 2.0441155450168615,
+          "receiver_return": 0.6776372973427219,
+          "sender_best_response": 2.050837503853406,
+          "receiver_best_response": 0.7476767712556116,
+          "reliance_gain": 0.17763729734272193,
+          "value_of_information": 0.2476767712556116,
+          "interpretation_loss": 0.07003947391288967,
+          "sender_gain_from_deviation": 0.006721958836544584,
+          "receiver_gain_from_deviation": 0.07003947391288967
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.044071949668008,
+          "receiver_return": 0.6794771696714161,
+          "sender_best_response": 2.0504404170272106,
+          "receiver_best_response": 0.7477333890737468,
+          "reliance_gain": 0.17947716967141614,
+          "value_of_information": 0.24773338907374676,
+          "interpretation_loss": 0.06825621940233062,
+          "sender_gain_from_deviation": 0.006368467359202601,
+          "receiver_gain_from_deviation": 0.06825621940233062
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.0032197925207106677,
+          0.9967802074792894
+        ],
+        [
+          0.00405974932816682,
+          0.9959402506718331
+        ],
+        [
+          0.0067975942706813034,
+          0.9932024057293187
+        ],
+        [
+          0.989039363577293,
+          0.010960636422707098
+        ],
+        [
+          0.9967735707577031,
+          0.0032264292422969154
+        ],
+        [
+          0.9959422041871565,
+          0.004057795812843542
+        ],
+        [
+          0.9932131314956579,
+          0.006786868504342125
+        ],
+        [
+          0.01108818607036967,
+          0.9889118139296303
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.0034116819480988006,
+          0.0023187528269442005,
+          0.0021976252658336775,
+          0.002954078866926185,
+          0.0066055041485645685,
+          0.03461526935306093,
+          0.9414595993220527,
+          0.006437488268518909
+        ],
+        [
+          0.008498703428392285,
+          0.9065244551680588,
+          0.07107763140634712,
+          0.004896378990789159,
+          0.0024695068194368797,
+          0.001854936352289008,
+          0.0018098489590466784,
+          0.0028685388756400916
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1002,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.4998602971312243,
+          "receiver_return": 0.5000282343637081,
+          "sender_best_response": 1.521909684253918,
+          "receiver_best_response": 0.5028357159186473,
+          "reliance_gain": 2.8234363708135035e-05,
+          "value_of_information": 0.0028357159186472858,
+          "interpretation_loss": 0.0028074815549391507,
+          "sender_gain_from_deviation": 0.022049387122693664,
+          "receiver_gain_from_deviation": 0.0028074815549391507
+        },
+        {
+          "step": 25,
+          "sender_return": 1.5008713267137608,
+          "receiver_return": 0.5002516390884855,
+          "sender_best_response": 1.5237065543394868,
+          "receiver_best_response": 0.5104437405991626,
+          "reliance_gain": 0.0002516390884854669,
+          "value_of_information": 0.010443740599162643,
+          "interpretation_loss": 0.010192101510677176,
+          "sender_gain_from_deviation": 0.022835227625725985,
+          "receiver_gain_from_deviation": 0.010192101510677176
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5023348748843033,
+          "receiver_return": 0.500735232062681,
+          "sender_best_response": 1.5284371020861949,
+          "receiver_best_response": 0.5226036612336469,
+          "reliance_gain": 0.0007352320626810016,
+          "value_of_information": 0.022603661233646877,
+          "interpretation_loss": 0.021868429170965875,
+          "sender_gain_from_deviation": 0.026102227201891592,
+          "receiver_gain_from_deviation": 0.021868429170965875
+        },
+        {
+          "step": 75,
+          "sender_return": 1.5051095598024042,
+          "receiver_return": 0.5019293196424311,
+          "sender_best_response": 1.538767183247764,
+          "receiver_best_response": 0.5361873239863305,
+          "reliance_gain": 0.0019293196424311487,
+          "value_of_information": 0.03618732398633051,
+          "interpretation_loss": 0.03425800434389936,
+          "sender_gain_from_deviation": 0.03365762344535983,
+          "receiver_gain_from_deviation": 0.03425800434389936
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5111281059483324,
+          "receiver_return": 0.5047017360581808,
+          "sender_best_response": 1.5605382821903395,
+          "receiver_best_response": 0.5584016616801881,
+          "reliance_gain": 0.004701736058180805,
+          "value_of_information": 0.05840166168018812,
+          "interpretation_loss": 0.053699925622007316,
+          "sender_gain_from_deviation": 0.049410176242007164,
+          "receiver_gain_from_deviation": 0.053699925622007316
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5243127624453987,
+          "receiver_return": 0.5106364048712866,
+          "sender_best_response": 1.588634505139951,
+          "receiver_best_response": 0.5851413656555666,
+          "reliance_gain": 0.010636404871286587,
+          "value_of_information": 0.08514136565556663,
+          "interpretation_loss": 0.07450496078428004,
+          "sender_gain_from_deviation": 0.06432174269455238,
+          "receiver_gain_from_deviation": 0.07450496078428004
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5507620971140195,
+          "receiver_return": 0.5219245572731916,
+          "sender_best_response": 1.6302695758420107,
+          "receiver_best_response": 0.611375168302527,
+          "reliance_gain": 0.021924557273191647,
+          "value_of_information": 0.11137516830252703,
+          "interpretation_loss": 0.08945061102933538,
+          "sender_gain_from_deviation": 0.07950747872799124,
+          "receiver_gain_from_deviation": 0.08945061102933538
+        },
+        {
+          "step": 175,
+          "sender_return": 1.5952468548445318,
+          "receiver_return": 0.5399230567413141,
+          "sender_best_response": 1.6926231048432903,
+          "receiver_best_response": 0.6513363295196197,
+          "reliance_gain": 0.039923056741314134,
+          "value_of_information": 0.15133632951961973,
+          "interpretation_loss": 0.1114132727783056,
+          "sender_gain_from_deviation": 0.09737624999875849,
+          "receiver_gain_from_deviation": 0.1114132727783056
+        },
+        {
+          "step": 200,
+          "sender_return": 1.654813144062776,
+          "receiver_return": 0.5618259296711579,
+          "sender_best_response": 1.7578162346735298,
+          "receiver_best_response": 0.6824692964614604,
+          "reliance_gain": 0.06182592967115785,
+          "value_of_information": 0.18246929646146037,
+          "interpretation_loss": 0.12064336679030252,
+          "sender_gain_from_deviation": 0.10300309061075374,
+          "receiver_gain_from_deviation": 0.12064336679030252
+        },
+        {
+          "step": 225,
+          "sender_return": 1.72151443880296,
+          "receiver_return": 0.5818426299451702,
+          "sender_best_response": 1.8132282595078777,
+          "receiver_best_response": 0.701516496283491,
+          "reliance_gain": 0.08184262994517022,
+          "value_of_information": 0.201516496283491,
+          "interpretation_loss": 0.11967386633832078,
+          "sender_gain_from_deviation": 0.09171382070491774,
+          "receiver_gain_from_deviation": 0.11967386633832078
+        },
+        {
+          "step": 250,
+          "sender_return": 1.7811279332939596,
+          "receiver_return": 0.6009591108607701,
+          "sender_best_response": 1.8507694065297995,
+          "receiver_best_response": 0.7124392779661863,
+          "reliance_gain": 0.10095911086077014,
+          "value_of_information": 0.21243927796618634,
+          "interpretation_loss": 0.1114801671054162,
+          "sender_gain_from_deviation": 0.06964147323583991,
+          "receiver_gain_from_deviation": 0.1114801671054162
+        },
+        {
+          "step": 275,
+          "sender_return": 1.8248444637812253,
+          "receiver_return": 0.6231514642990809,
+          "sender_best_response": 1.8747822496559334,
+          "receiver_best_response": 0.7193112137998361,
+          "reliance_gain": 0.12315146429908086,
+          "value_of_information": 0.2193112137998361,
+          "interpretation_loss": 0.09615974950075523,
+          "sender_gain_from_deviation": 0.049937785874708096,
+          "receiver_gain_from_deviation": 0.09615974950075523
+        },
+        {
+          "step": 300,
+          "sender_return": 1.8597346242057107,
+          "receiver_return": 0.6474334643333818,
+          "sender_best_response": 1.9306403507034449,
+          "receiver_best_response": 0.7284024545127011,
+          "reliance_gain": 0.14743346433338178,
+          "value_of_information": 0.22840245451270114,
+          "interpretation_loss": 0.08096899017931936,
+          "sender_gain_from_deviation": 0.07090572649773419,
+          "receiver_gain_from_deviation": 0.08096899017931936
+        },
+        {
+          "step": 325,
+          "sender_return": 1.8917424104146243,
+          "receiver_return": 0.668645451097523,
+          "sender_best_response": 1.9840753582821025,
+          "receiver_best_response": 0.7337066867769328,
+          "reliance_gain": 0.16864545109752305,
+          "value_of_information": 0.23370668677693285,
+          "interpretation_loss": 0.0650612356794098,
+          "sender_gain_from_deviation": 0.09233294786747814,
+          "receiver_gain_from_deviation": 0.0650612356794098
+        },
+        {
+          "step": 350,
+          "sender_return": 1.920452255893073,
+          "receiver_return": 0.6819172160627975,
+          "sender_best_response": 2.0234608681502295,
+          "receiver_best_response": 0.7370422156835401,
+          "reliance_gain": 0.18191721606279754,
+          "value_of_information": 0.23704221568354011,
+          "interpretation_loss": 0.055124999620742576,
+          "sender_gain_from_deviation": 0.10300861225715652,
+          "receiver_gain_from_deviation": 0.055124999620742576
+        },
+        {
+          "step": 375,
+          "sender_return": 1.9460400187305347,
+          "receiver_return": 0.6859596869090826,
+          "sender_best_response": 2.0490547440235396,
+          "receiver_best_response": 0.7392849969891644,
+          "reliance_gain": 0.1859596869090826,
+          "value_of_information": 0.2392849969891644,
+          "interpretation_loss": 0.05332531008008179,
+          "sender_gain_from_deviation": 0.10301472529300493,
+          "receiver_gain_from_deviation": 0.05332531008008179
+        },
+        {
+          "step": 400,
+          "sender_return": 1.9720354934199125,
+          "receiver_return": 0.6803317899194199,
+          "sender_best_response": 2.065311387854961,
+          "receiver_best_response": 0.7408810415053276,
+          "reliance_gain": 0.1803317899194199,
+          "value_of_information": 0.24088104150532763,
+          "interpretation_loss": 0.06054925158590774,
+          "sender_gain_from_deviation": 0.09327589443504847,
+          "receiver_gain_from_deviation": 0.06054925158590774
+        },
+        {
+          "step": 425,
+          "sender_return": 2.0012744022072564,
+          "receiver_return": 0.6655320203663937,
+          "sender_best_response": 2.0757996090075843,
+          "receiver_best_response": 0.74206972149655,
+          "reliance_gain": 0.1655320203663937,
+          "value_of_information": 0.24206972149655004,
+          "interpretation_loss": 0.07653770113015634,
+          "sender_gain_from_deviation": 0.07452520680032793,
+          "receiver_gain_from_deviation": 0.07653770113015634
+        },
+        {
+          "step": 450,
+          "sender_return": 2.02882072149735,
+          "receiver_return": 0.6487942224377892,
+          "sender_best_response": 2.0826966723921627,
+          "receiver_best_response": 0.742987199895636,
+          "reliance_gain": 0.14879422243778917,
+          "value_of_information": 0.242987199895636,
+          "interpretation_loss": 0.09419297745784683,
+          "sender_gain_from_deviation": 0.053875950894812785,
+          "receiver_gain_from_deviation": 0.09419297745784683
+        },
+        {
+          "step": 475,
+          "sender_return": 2.0482619589861706,
+          "receiver_return": 0.6376364945560731,
+          "sender_best_response": 2.087380399280697,
+          "receiver_best_response": 0.7437157611179797,
+          "reliance_gain": 0.13763649455607307,
+          "value_of_information": 0.24371576111797966,
+          "interpretation_loss": 0.10607926656190658,
+          "sender_gain_from_deviation": 0.03911844029452638,
+          "receiver_gain_from_deviation": 0.10607926656190658
+        },
+        {
+          "step": 500,
+          "sender_return": 2.0605795292142712,
+          "receiver_return": 0.6316990508984945,
+          "sender_best_response": 2.090700952663944,
+          "receiver_best_response": 0.7443078503512615,
+          "reliance_gain": 0.13169905089849454,
+          "value_of_information": 0.24430785035126146,
+          "interpretation_loss": 0.11260879945276692,
+          "sender_gain_from_deviation": 0.030121423449672946,
+          "receiver_gain_from_deviation": 0.11260879945276692
+        },
+        {
+          "step": 525,
+          "sender_return": 2.0686390546446645,
+          "receiver_return": 0.6286256331525482,
+          "sender_best_response": 2.0931380089734657,
+          "receiver_best_response": 0.7447983147409363,
+          "reliance_gain": 0.12862563315254816,
+          "value_of_information": 0.24479831474093627,
+          "interpretation_loss": 0.11617268158838812,
+          "sender_gain_from_deviation": 0.024498954328801226,
+          "receiver_gain_from_deviation": 0.11617268158838812
+        },
+        {
+          "step": 550,
+          "sender_return": 2.0742292687734434,
+          "receiver_return": 0.627002944747039,
+          "sender_best_response": 2.0949611879137513,
+          "receiver_best_response": 0.7452111197331331,
+          "reliance_gain": 0.127002944747039,
+          "value_of_information": 0.24521111973313314,
+          "interpretation_loss": 0.11820817498609415,
+          "sender_gain_from_deviation": 0.02073191914030792,
+          "receiver_gain_from_deviation": 0.11820817498609415
+        },
+        {
+          "step": 575,
+          "sender_return": 2.0782885199796426,
+          "receiver_return": 0.6261487892633149,
+          "sender_best_response": 2.0963283995252353,
+          "receiver_best_response": 0.7455632531309,
+          "reliance_gain": 0.12614878926331485,
+          "value_of_information": 0.2455632531309,
+          "interpretation_loss": 0.11941446386758514,
+          "sender_gain_from_deviation": 0.01803987954559272,
+          "receiver_gain_from_deviation": 0.11941446386758514
+        },
+        {
+          "step": 600,
+          "sender_return": 2.081319185834396,
+          "receiver_return": 0.6257339233572254,
+          "sender_best_response": 2.0973346556541,
+          "receiver_best_response": 0.7458670789945478,
+          "reliance_gain": 0.12573392335722544,
+          "value_of_information": 0.24586707899454785,
+          "interpretation_loss": 0.12013315563732241,
+          "sender_gain_from_deviation": 0.01601546981970392,
+          "receiver_gain_from_deviation": 0.12013315563732241
+        },
+        {
+          "step": 625,
+          "sender_return": 2.083603373714803,
+          "receiver_return": 0.6255942050286449,
+          "sender_best_response": 2.0980358855706354,
+          "receiver_best_response": 0.7461318036599147,
+          "reliance_gain": 0.12559420502864493,
+          "value_of_information": 0.24613180365991472,
+          "interpretation_loss": 0.12053759863126978,
+          "sender_gain_from_deviation": 0.014432511855832164,
+          "receiver_gain_from_deviation": 0.12053759863126978
+        },
+        {
+          "step": 650,
+          "sender_return": 2.0853032896689556,
+          "receiver_return": 0.625647846061155,
+          "sender_best_response": 2.0984603983907246,
+          "receiver_best_response": 0.746364417313576,
+          "reliance_gain": 0.12564784606115498,
+          "value_of_information": 0.24636441731357595,
+          "interpretation_loss": 0.12071657125242097,
+          "sender_gain_from_deviation": 0.013157108721769006,
+          "receiver_gain_from_deviation": 0.12071657125242097
+        },
+        {
+          "step": 675,
+          "sender_return": 2.0865079057928955,
+          "receiver_return": 0.6258592579161786,
+          "sender_best_response": 2.0986133338955937,
+          "receiver_best_response": 0.7465703156468387,
+          "reliance_gain": 0.12585925791617858,
+          "value_of_information": 0.24657031564683873,
+          "interpretation_loss": 0.12071105773066015,
+          "sender_gain_from_deviation": 0.012105428102698212,
+          "receiver_gain_from_deviation": 0.12071105773066015
+        },
+        {
+          "step": 700,
+          "sender_return": 2.0872533145781524,
+          "receiver_return": 0.6262245523138479,
+          "sender_best_response": 2.098475863439869,
+          "receiver_best_response": 0.7467537197225373,
+          "reliance_gain": 0.12622455231384788,
+          "value_of_information": 0.24675371972253735,
+          "interpretation_loss": 0.12052916740868946,
+          "sender_gain_from_deviation": 0.011222548861716586,
+          "receiver_gain_from_deviation": 0.12052916740868946
+        },
+        {
+          "step": 725,
+          "sender_return": 2.087527305145194,
+          "receiver_return": 0.6267695764598106,
+          "sender_best_response": 2.097998604370835,
+          "receiver_best_response": 0.7469179637818891,
+          "reliance_gain": 0.12676957645981057,
+          "value_of_information": 0.24691796378188913,
+          "interpretation_loss": 0.12014838732207855,
+          "sender_gain_from_deviation": 0.01047129922564105,
+          "receiver_gain_from_deviation": 0.12014838732207855
+        },
+        {
+          "step": 750,
+          "sender_return": 2.08725996630887,
+          "receiver_return": 0.6275595250675229,
+          "sender_best_response": 2.0970861567767196,
+          "receiver_best_response": 0.7470656921745256,
+          "reliance_gain": 0.12755952506752288,
+          "value_of_information": 0.24706569217452556,
+          "interpretation_loss": 0.11950616710700268,
+          "sender_gain_from_deviation": 0.009826190467849827,
+          "receiver_gain_from_deviation": 0.11950616710700268
+        },
+        {
+          "step": 775,
+          "sender_return": 2.0862951791366795,
+          "receiver_return": 0.6287266005711055,
+          "sender_best_response": 2.095565445635442,
+          "receiver_best_response": 0.7471989879110745,
+          "reliance_gain": 0.12872660057110552,
+          "value_of_information": 0.24719898791107453,
+          "interpretation_loss": 0.11847238733996901,
+          "sender_gain_from_deviation": 0.009270266498762503,
+          "receiver_gain_from_deviation": 0.11847238733996901
+        },
+        {
+          "step": 800,
+          "sender_return": 2.084329708399652,
+          "receiver_return": 0.6305346877185888,
+          "sender_best_response": 2.093123753156779,
+          "receiver_best_response": 0.7473194400722871,
+          "reliance_gain": 0.13053468771858878,
+          "value_of_information": 0.24731944007228712,
+          "interpretation_loss": 0.11678475235369834,
+          "sender_gain_from_deviation": 0.008794044757126862,
+          "receiver_gain_from_deviation": 0.11678475235369834
+        },
+        {
+          "step": 825,
+          "sender_return": 2.0808065964596767,
+          "receiver_return": 0.633520562374003,
+          "sender_best_response": 2.089203006786404,
+          "receiver_best_response": 0.7474281413407833,
+          "reliance_gain": 0.133520562374003,
+          "value_of_information": 0.24742814134078328,
+          "interpretation_loss": 0.11390757896678028,
+          "sender_gain_from_deviation": 0.00839641032672711,
+          "receiver_gain_from_deviation": 0.11390757896678028
+        },
+        {
+          "step": 850,
+          "sender_return": 2.074858358733913,
+          "receiver_return": 0.6387180983423701,
+          "sender_best_response": 2.0829439592886825,
+          "receiver_best_response": 0.7475256031325784,
+          "reliance_gain": 0.13871809834237014,
+          "value_of_information": 0.24752560313257843,
+          "interpretation_loss": 0.10880750479020829,
+          "sender_gain_from_deviation": 0.008085600554769368,
+          "receiver_gain_from_deviation": 0.10880750479020829
+        },
+        {
+          "step": 875,
+          "sender_return": 2.066051032096281,
+          "receiver_return": 0.6473818054893952,
+          "sender_best_response": 2.0739140504741354,
+          "receiver_best_response": 0.7476117173373704,
+          "reliance_gain": 0.14738180548939517,
+          "value_of_information": 0.24761171733737042,
+          "interpretation_loss": 0.10022991184797525,
+          "sender_gain_from_deviation": 0.007863018377854303,
+          "receiver_gain_from_deviation": 0.10022991184797525
+        },
+        {
+          "step": 900,
+          "sender_return": 2.05684213541494,
+          "receiver_return": 0.6583697278006254,
+          "sender_best_response": 2.064502865341444,
+          "receiver_best_response": 0.7476864796630537,
+          "reliance_gain": 0.15836972780062541,
+          "value_of_information": 0.24768647966305368,
+          "interpretation_loss": 0.08931675186242827,
+          "sender_gain_from_deviation": 0.007660729926503684,
+          "receiver_gain_from_deviation": 0.08931675186242827
+        },
+        {
+          "step": 925,
+          "sender_return": 2.050986808714587,
+          "receiver_return": 0.6674382738673191,
+          "sender_best_response": 2.0583630182862134,
+          "receiver_best_response": 0.7477515322689162,
+          "reliance_gain": 0.16743827386731913,
+          "value_of_information": 0.24775153226891622,
+          "interpretation_loss": 0.08031325840159709,
+          "sender_gain_from_deviation": 0.007376209571626546,
+          "receiver_gain_from_deviation": 0.08031325840159709
+        },
+        {
+          "step": 950,
+          "sender_return": 2.04835747919063,
+          "receiver_return": 0.6731337406949476,
+          "sender_best_response": 2.0553782348687424,
+          "receiver_best_response": 0.7478095712083104,
+          "reliance_gain": 0.17313374069494758,
+          "value_of_information": 0.24780957120831038,
+          "interpretation_loss": 0.0746758305133628,
+          "sender_gain_from_deviation": 0.007020755678112334,
+          "receiver_gain_from_deviation": 0.0746758305133628
+        },
+        {
+          "step": 975,
+          "sender_return": 2.0473369121640133,
+          "receiver_return": 0.6765611478118366,
+          "sender_best_response": 2.053988771108525,
+          "receiver_best_response": 0.7478626112539256,
+          "reliance_gain": 0.17656114781183663,
+          "value_of_information": 0.2478626112539256,
+          "interpretation_loss": 0.07130146344208899,
+          "sender_gain_from_deviation": 0.0066518589445117016,
+          "receiver_gain_from_deviation": 0.07130146344208899
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.0469893446463368,
+          "receiver_return": 0.6787413370689589,
+          "sender_best_response": 2.0532903933824214,
+          "receiver_best_response": 0.7479118107550725,
+          "reliance_gain": 0.1787413370689589,
+          "value_of_information": 0.24791181075507251,
+          "interpretation_loss": 0.06917047368611362,
+          "sender_gain_from_deviation": 0.0063010487360846135,
+          "receiver_gain_from_deviation": 0.06917047368611362
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.0061961821121735115,
+          0.9938038178878265
+        ],
+        [
+          0.98847078381217,
+          0.011529216187830076
+        ],
+        [
+          0.9969236831089655,
+          0.003076316891034425
+        ],
+        [
+          0.9962872938464362,
+          0.003712706153563789
+        ],
+        [
+          0.9937839739914761,
+          0.006216026008523966
+        ],
+        [
+          0.011430874568698927,
+          0.988569125431301
+        ],
+        [
+          0.0030640644456311353,
+          0.9969359355543689
+        ],
+        [
+          0.0037165130771751784,
+          0.9962834869228249
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.0017919273043018043,
+          0.0025402016475311014,
+          0.005380097035394302,
+          0.028596290988190824,
+          0.9497931908122884,
+          0.007511827199867871,
+          0.0026101670051832723,
+          0.0017762980072424505
+        ],
+        [
+          0.08172038619161201,
+          0.005356626358675217,
+          0.002352893021400736,
+          0.0017638609115378536,
+          0.0017676700761630059,
+          0.002594989679614341,
+          0.007080553503564989,
+          0.8973630202574319
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1003,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.49998181444806,
+          "receiver_return": 0.4999297201556958,
+          "sender_best_response": 1.5031313400537352,
+          "receiver_best_response": 0.5092202529994274,
+          "reliance_gain": -7.027984430418854e-05,
+          "value_of_information": 0.009220252999427414,
+          "interpretation_loss": 0.009290532843731603,
+          "sender_gain_from_deviation": 0.003149525605675274,
+          "receiver_gain_from_deviation": 0.009290532843731603
+        },
+        {
+          "step": 25,
+          "sender_return": 1.500077774108513,
+          "receiver_return": 0.5000040922653042,
+          "sender_best_response": 1.5040282590957061,
+          "receiver_best_response": 0.5098239435566858,
+          "reliance_gain": 4.0922653041786106e-06,
+          "value_of_information": 0.00982394355668581,
+          "interpretation_loss": 0.009819851291381632,
+          "sender_gain_from_deviation": 0.003950484987193192,
+          "receiver_gain_from_deviation": 0.009819851291381632
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5002511714743647,
+          "receiver_return": 0.5001110521380916,
+          "sender_best_response": 1.507695457314529,
+          "receiver_best_response": 0.5115304520279557,
+          "reliance_gain": 0.00011105213809159409,
+          "value_of_information": 0.011530452027955662,
+          "interpretation_loss": 0.011419399889864068,
+          "sender_gain_from_deviation": 0.007444285840164211,
+          "receiver_gain_from_deviation": 0.011419399889864068
+        },
+        {
+          "step": 75,
+          "sender_return": 1.5006501097093685,
+          "receiver_return": 0.5003082264010504,
+          "sender_best_response": 1.5134515005725886,
+          "receiver_best_response": 0.5168318954367535,
+          "reliance_gain": 0.00030822640105043764,
+          "value_of_information": 0.016831895436753452,
+          "interpretation_loss": 0.016523669035703015,
+          "sender_gain_from_deviation": 0.012801390863220075,
+          "receiver_gain_from_deviation": 0.016523669035703015
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5015633336751222,
+          "receiver_return": 0.5007210482339133,
+          "sender_best_response": 1.5213217868508813,
+          "receiver_best_response": 0.5249912416439035,
+          "reliance_gain": 0.0007210482339132795,
+          "value_of_information": 0.02499124164390354,
+          "interpretation_loss": 0.02427019340999026,
+          "sender_gain_from_deviation": 0.019758453175759083,
+          "receiver_gain_from_deviation": 0.02427019340999026
+        },
+        {
+          "step": 125,
+          "sender_return": 1.503604217911533,
+          "receiver_return": 0.501630197335166,
+          "sender_best_response": 1.5329147595624177,
+          "receiver_best_response": 0.5355130774220431,
+          "reliance_gain": 0.001630197335166006,
+          "value_of_information": 0.03551307742204313,
+          "interpretation_loss": 0.03388288008687712,
+          "sender_gain_from_deviation": 0.02931054165088476,
+          "receiver_gain_from_deviation": 0.03388288008687712
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5080999346952721,
+          "receiver_return": 0.5036496391440205,
+          "sender_best_response": 1.552093942035592,
+          "receiver_best_response": 0.5482374970835617,
+          "reliance_gain": 0.0036496391440205,
+          "value_of_information": 0.04823749708356173,
+          "interpretation_loss": 0.04458785793954123,
+          "sender_gain_from_deviation": 0.043994007340319774,
+          "receiver_gain_from_deviation": 0.04458785793954123
+        },
+        {
+          "step": 175,
+          "sender_return": 1.517797337011616,
+          "receiver_return": 0.5080245184189218,
+          "sender_best_response": 1.5773548432942655,
+          "receiver_best_response": 0.5742487419288199,
+          "reliance_gain": 0.008024518418921822,
+          "value_of_information": 0.07424874192881992,
+          "interpretation_loss": 0.0662242235098981,
+          "sender_gain_from_deviation": 0.05955750628264944,
+          "receiver_gain_from_deviation": 0.0662242235098981
+        },
+        {
+          "step": 200,
+          "sender_return": 1.5375732807259355,
+          "receiver_return": 0.516833457572647,
+          "sender_best_response": 1.607130140637005,
+          "receiver_best_response": 0.602490821448096,
+          "reliance_gain": 0.01683345757264698,
+          "value_of_information": 0.10249082144809596,
+          "interpretation_loss": 0.08565736387544898,
+          "sender_gain_from_deviation": 0.06955685991106964,
+          "receiver_gain_from_deviation": 0.08565736387544898
+        },
+        {
+          "step": 225,
+          "sender_return": 1.5732016291548296,
+          "receiver_return": 0.5322508213435461,
+          "sender_best_response": 1.6643302015613732,
+          "receiver_best_response": 0.6339999104637954,
+          "reliance_gain": 0.032250821343546066,
+          "value_of_information": 0.13399991046379545,
+          "interpretation_loss": 0.10174908912024938,
+          "sender_gain_from_deviation": 0.0911285724065436,
+          "receiver_gain_from_deviation": 0.10174908912024938
+        },
+        {
+          "step": 250,
+          "sender_return": 1.6254072276265448,
+          "receiver_return": 0.5536495820400283,
+          "sender_best_response": 1.729750979245914,
+          "receiver_best_response": 0.6704210864974237,
+          "reliance_gain": 0.05364958204002834,
+          "value_of_information": 0.1704210864974237,
+          "interpretation_loss": 0.11677150445739537,
+          "sender_gain_from_deviation": 0.10434375161936926,
+          "receiver_gain_from_deviation": 0.11677150445739537
+        },
+        {
+          "step": 275,
+          "sender_return": 1.6888845135406383,
+          "receiver_return": 0.5751597775263525,
+          "sender_best_response": 1.7914318523060355,
+          "receiver_best_response": 0.6943091041294164,
+          "reliance_gain": 0.0751597775263525,
+          "value_of_information": 0.19430910412941638,
+          "interpretation_loss": 0.11914932660306388,
+          "sender_gain_from_deviation": 0.10254733876539723,
+          "receiver_gain_from_deviation": 0.11914932660306388
+        },
+        {
+          "step": 300,
+          "sender_return": 1.7547209207626426,
+          "receiver_return": 0.5937657153380391,
+          "sender_best_response": 1.8375336734453547,
+          "receiver_best_response": 0.7082371699103321,
+          "reliance_gain": 0.09376571533803912,
+          "value_of_information": 0.20823716991033214,
+          "interpretation_loss": 0.11447145457229302,
+          "sender_gain_from_deviation": 0.08281275268271204,
+          "receiver_gain_from_deviation": 0.11447145457229302
+        },
+        {
+          "step": 325,
+          "sender_return": 1.80723107819452,
+          "receiver_return": 0.6144157061959441,
+          "sender_best_response": 1.8666841648806043,
+          "receiver_best_response": 0.7160761454650708,
+          "reliance_gain": 0.1144157061959441,
+          "value_of_information": 0.2160761454650708,
+          "interpretation_loss": 0.10166043926912671,
+          "sender_gain_from_deviation": 0.05945308668608429,
+          "receiver_gain_from_deviation": 0.10166043926912671
+        },
+        {
+          "step": 350,
+          "sender_return": 1.8458433596203703,
+          "receiver_return": 0.6380346658295843,
+          "sender_best_response": 1.9091027664141742,
+          "receiver_best_response": 0.7248989164444173,
+          "reliance_gain": 0.13803466582958435,
+          "value_of_information": 0.22489891644441729,
+          "interpretation_loss": 0.08686425061483294,
+          "sender_gain_from_deviation": 0.06325940679380393,
+          "receiver_gain_from_deviation": 0.08686425061483294
+        },
+        {
+          "step": 375,
+          "sender_return": 1.8782504629188281,
+          "receiver_return": 0.6603572493917859,
+          "sender_best_response": 1.9639647009355228,
+          "receiver_best_response": 0.7316772361535371,
+          "reliance_gain": 0.16035724939178586,
+          "value_of_information": 0.23167723615353708,
+          "interpretation_loss": 0.07131998676175122,
+          "sender_gain_from_deviation": 0.08571423801669464,
+          "receiver_gain_from_deviation": 0.07131998676175122
+        },
+        {
+          "step": 400,
+          "sender_return": 1.9077081965420932,
+          "receiver_return": 0.6765160412234059,
+          "sender_best_response": 2.008048314144359,
+          "receiver_best_response": 0.7357508474593193,
+          "reliance_gain": 0.17651604122340592,
+          "value_of_information": 0.2357508474593193,
+          "interpretation_loss": 0.05923480623591337,
+          "sender_gain_from_deviation": 0.1003401176022658,
+          "receiver_gain_from_deviation": 0.05923480623591337
+        },
+        {
+          "step": 425,
+          "sender_return": 1.9345212325664798,
+          "receiver_return": 0.6839105226259767,
+          "sender_best_response": 2.0385641402590338,
+          "receiver_best_response": 0.738400993149193,
+          "reliance_gain": 0.18391052262597674,
+          "value_of_information": 0.23840099314919305,
+          "interpretation_loss": 0.05449047052321632,
+          "sender_gain_from_deviation": 0.10404290769255398,
+          "receiver_gain_from_deviation": 0.05449047052321632
+        },
+        {
+          "step": 450,
+          "sender_return": 1.960872003038736,
+          "receiver_return": 0.6816265165777842,
+          "sender_best_response": 2.0582839556312296,
+          "receiver_best_response": 0.7402408593880381,
+          "reliance_gain": 0.18162651657778417,
+          "value_of_information": 0.24024085938803807,
+          "interpretation_loss": 0.058614342810253905,
+          "sender_gain_from_deviation": 0.09741195259249347,
+          "receiver_gain_from_deviation": 0.058614342810253905
+        },
+        {
+          "step": 475,
+          "sender_return": 1.9902329047548017,
+          "receiver_return": 0.6692666665879381,
+          "sender_best_response": 2.0709471615652206,
+          "receiver_best_response": 0.7415854769671935,
+          "reliance_gain": 0.1692666665879381,
+          "value_of_information": 0.24158547696719346,
+          "interpretation_loss": 0.07231881037925536,
+          "sender_gain_from_deviation": 0.08071425681041888,
+          "receiver_gain_from_deviation": 0.07231881037925536
+        },
+        {
+          "step": 500,
+          "sender_return": 2.019881197698157,
+          "receiver_return": 0.6521805626549442,
+          "sender_best_response": 2.079165592317714,
+          "receiver_best_response": 0.7426081753470709,
+          "reliance_gain": 0.15218056265494417,
+          "value_of_information": 0.2426081753470709,
+          "interpretation_loss": 0.09042761269212674,
+          "sender_gain_from_deviation": 0.059284394619556924,
+          "receiver_gain_from_deviation": 0.09042761269212674
+        },
+        {
+          "step": 525,
+          "sender_return": 2.042057153489912,
+          "receiver_return": 0.6395253809231408,
+          "sender_best_response": 2.0846327975050487,
+          "receiver_best_response": 0.743410824284891,
+          "reliance_gain": 0.13952538092314082,
+          "value_of_information": 0.24341082428489103,
+          "interpretation_loss": 0.10388544336175021,
+          "sender_gain_from_deviation": 0.04257564401513658,
+          "receiver_gain_from_deviation": 0.10388544336175021
+        },
+        {
+          "step": 550,
+          "sender_return": 2.0561691533901625,
+          "receiver_return": 0.6326454269802309,
+          "sender_best_response": 2.0884261290918027,
+          "receiver_best_response": 0.7440569298622519,
+          "reliance_gain": 0.13264542698023085,
+          "value_of_information": 0.24405692986225191,
+          "interpretation_loss": 0.11141150288202106,
+          "sender_gain_from_deviation": 0.03225697570164021,
+          "receiver_gain_from_deviation": 0.11141150288202106
+        },
+        {
+          "step": 575,
+          "sender_return": 2.065254187475916,
+          "receiver_return": 0.6291307035676811,
+          "sender_best_response": 2.0911605775764346,
+          "receiver_best_response": 0.7445879493796155,
+          "reliance_gain": 0.12913070356768108,
+          "value_of_information": 0.24458794937961548,
+          "interpretation_loss": 0.1154572458119344,
+          "sender_gain_from_deviation": 0.02590639010051854,
+          "receiver_gain_from_deviation": 0.1154572458119344
+        },
+        {
+          "step": 600,
+          "sender_return": 2.0714492510522087,
+          "receiver_return": 0.6273127006920712,
+          "sender_best_response": 2.0931768315814305,
+          "receiver_best_response": 0.74503196655511,
+          "reliance_gain": 0.12731270069207123,
+          "value_of_information": 0.24503196655510995,
+          "interpretation_loss": 0.11771926586303871,
+          "sender_gain_from_deviation": 0.021727580529221857,
+          "receiver_gain_from_deviation": 0.11771926586303871
+        },
+        {
+          "step": 625,
+          "sender_return": 2.075885510228766,
+          "receiver_return": 0.6263761214764699,
+          "sender_best_response": 2.0946709367129235,
+          "receiver_best_response": 0.7454086297797932,
+          "reliance_gain": 0.12637612147646993,
+          "value_of_information": 0.24540862977979316,
+          "interpretation_loss": 0.11903250830332324,
+          "sender_gain_from_deviation": 0.018785426484157597,
+          "receiver_gain_from_deviation": 0.11903250830332324
+        },
+        {
+          "step": 650,
+          "sender_return": 2.079161699401184,
+          "receiver_return": 0.6259322807805238,
+          "sender_best_response": 2.0957598939783755,
+          "receiver_best_response": 0.7457320800362442,
+          "reliance_gain": 0.12593228078052376,
+          "value_of_information": 0.24573208003624425,
+          "interpretation_loss": 0.11979979925572048,
+          "sender_gain_from_deviation": 0.01659819457719136,
+          "receiver_gain_from_deviation": 0.11979979925572048
+        },
+        {
+          "step": 675,
+          "sender_return": 2.081610599244989,
+          "receiver_return": 0.6257897909891521,
+          "sender_best_response": 2.096513501008246,
+          "receiver_best_response": 0.7460127463184547,
+          "reliance_gain": 0.1257897909891521,
+          "value_of_information": 0.2460127463184547,
+          "interpretation_loss": 0.1202229553293026,
+          "sender_gain_from_deviation": 0.014902901763256704,
+          "receiver_gain_from_deviation": 0.1202229553293026
+        },
+        {
+          "step": 700,
+          "sender_return": 2.0834237073388198,
+          "receiver_return": 0.6258531930994011,
+          "sender_best_response": 2.096969943938498,
+          "receiver_best_response": 0.746258482738441,
+          "reliance_gain": 0.12585319309940113,
+          "value_of_information": 0.24625848273844098,
+          "interpretation_loss": 0.12040528963903985,
+          "sender_gain_from_deviation": 0.013546236599678352,
+          "receiver_gain_from_deviation": 0.12040528963903985
+        },
+        {
+          "step": 725,
+          "sender_return": 2.084709383358918,
+          "receiver_return": 0.6260786623238276,
+          "sender_best_response": 2.0971427959713496,
+          "receiver_best_response": 0.7464753102913435,
+          "reliance_gain": 0.12607866232382758,
+          "value_of_information": 0.2464753102913435,
+          "interpretation_loss": 0.12039664796751592,
+          "sender_gain_from_deviation": 0.012433412612431471,
+          "receiver_gain_from_deviation": 0.12039664796751592
+        },
+        {
+          "step": 750,
+          "sender_return": 2.085519471802577,
+          "receiver_return": 0.6264553245722463,
+          "sender_best_response": 2.0970223773174417,
+          "receiver_best_response": 0.7466679131011469,
+          "reliance_gain": 0.12645532457224629,
+          "value_of_information": 0.24666791310114689,
+          "interpretation_loss": 0.1202125885289006,
+          "sender_gain_from_deviation": 0.011502905514864548,
+          "receiver_gain_from_deviation": 0.1202125885289006
+        },
+        {
+          "step": 775,
+          "sender_return": 2.085858598328436,
+          "receiver_return": 0.6270000279360137,
+          "sender_best_response": 2.0965718625166407,
+          "receiver_best_response": 0.7468399767287541,
+          "reliance_gain": 0.12700002793601373,
+          "value_of_information": 0.24683997672875413,
+          "interpretation_loss": 0.1198399487927404,
+          "sender_gain_from_deviation": 0.010713264188204619,
+          "receiver_gain_from_deviation": 0.1198399487927404
+        },
+        {
+          "step": 800,
+          "sender_return": 2.0856803332414144,
+          "receiver_return": 0.627762468655347,
+          "sender_best_response": 2.095716265228886,
+          "receiver_best_response": 0.7469944204296519,
+          "reliance_gain": 0.12776246865534702,
+          "value_of_information": 0.24699442042965192,
+          "interpretation_loss": 0.1192319517743049,
+          "sender_gain_from_deviation": 0.010035931987471436,
+          "receiver_gain_from_deviation": 0.1192319517743049
+        },
+        {
+          "step": 825,
+          "sender_return": 2.08486774393039,
+          "receiver_return": 0.6288440452405869,
+          "sender_best_response": 2.094319088435656,
+          "receiver_best_response": 0.7471335531564877,
+          "reliance_gain": 0.1288440452405869,
+          "value_of_information": 0.24713355315648766,
+          "interpretation_loss": 0.11828950791590076,
+          "sender_gain_from_deviation": 0.009451344505265968,
+          "receiver_gain_from_deviation": 0.11828950791590076
+        },
+        {
+          "step": 850,
+          "sender_return": 2.083188309214483,
+          "receiver_return": 0.6304431328439578,
+          "sender_best_response": 2.0921354491640134,
+          "receiver_best_response": 0.747259166922384,
+          "reliance_gain": 0.1304431328439578,
+          "value_of_information": 0.24725916692238403,
+          "interpretation_loss": 0.11681603407842622,
+          "sender_gain_from_deviation": 0.008947139949530225,
+          "receiver_gain_from_deviation": 0.11681603407842622
+        },
+        {
+          "step": 875,
+          "sender_return": 2.0802050899956024,
+          "receiver_return": 0.6329573392602043,
+          "sender_best_response": 2.0887232734394914,
+          "receiver_best_response": 0.7473725652951446,
+          "reliance_gain": 0.13295733926020425,
+          "value_of_information": 0.24737256529514462,
+          "interpretation_loss": 0.11441522603494036,
+          "sender_gain_from_deviation": 0.008518183443888994,
+          "receiver_gain_from_deviation": 0.11441522603494036
+        },
+        {
+          "step": 900,
+          "sender_return": 2.075154451354165,
+          "receiver_return": 0.637186667891071,
+          "sender_best_response": 2.0833224676424873,
+          "receiver_best_response": 0.7474745093358084,
+          "reliance_gain": 0.13718666789107103,
+          "value_of_information": 0.2474745093358084,
+          "interpretation_loss": 0.11028784144473736,
+          "sender_gain_from_deviation": 0.0081680162883222,
+          "receiver_gain_from_deviation": 0.11028784144473736
+        },
+        {
+          "step": 925,
+          "sender_return": 2.0671263790485193,
+          "receiver_return": 0.6444631703116737,
+          "sender_best_response": 2.0750311140687328,
+          "receiver_best_response": 0.7475651027375797,
+          "reliance_gain": 0.14446317031167366,
+          "value_of_information": 0.2475651027375797,
+          "interpretation_loss": 0.10310193242590604,
+          "sender_gain_from_deviation": 0.007904735020213494,
+          "receiver_gain_from_deviation": 0.10310193242590604
+        },
+        {
+          "step": 950,
+          "sender_return": 2.056854992810315,
+          "receiver_return": 0.6552488906806244,
+          "sender_best_response": 2.064555125905652,
+          "receiver_best_response": 0.7476440231603896,
+          "reliance_gain": 0.15524889068062442,
+          "value_of_information": 0.24764402316038958,
+          "interpretation_loss": 0.09239513247976516,
+          "sender_gain_from_deviation": 0.007700133095337236,
+          "receiver_gain_from_deviation": 0.09239513247976516
+        },
+        {
+          "step": 975,
+          "sender_return": 2.048245529193149,
+          "receiver_return": 0.6661636680362228,
+          "sender_best_response": 2.0556963587160593,
+          "receiver_best_response": 0.7477119419370536,
+          "reliance_gain": 0.16616366803622284,
+          "value_of_information": 0.2477119419370536,
+          "interpretation_loss": 0.08154827390083075,
+          "sender_gain_from_deviation": 0.007450829522910318,
+          "receiver_gain_from_deviation": 0.08154827390083075
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.0430895028071148,
+          "receiver_return": 0.6739597773551349,
+          "sender_best_response": 2.050203959616904,
+          "receiver_best_response": 0.747771274204104,
+          "reliance_gain": 0.1739597773551349,
+          "value_of_information": 0.24777127420410405,
+          "interpretation_loss": 0.07381149684896915,
+          "sender_gain_from_deviation": 0.007114456809789171,
+          "receiver_gain_from_deviation": 0.07381149684896915
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.006456988896500499,
+          0.9935430111034995
+        ],
+        [
+          0.9861222945550404,
+          0.01387770544495962
+        ],
+        [
+          0.9966503406424498,
+          0.0033496593575501844
+        ],
+        [
+          0.9959929587817377,
+          0.00400704121826243
+        ],
+        [
+          0.9935183890197081,
+          0.006481610980291854
+        ],
+        [
+          0.013859135328704817,
+          0.9861408646712951
+        ],
+        [
+          0.0033582703806976115,
+          0.9966417296193023
+        ],
+        [
+          0.0039995003413851515,
+          0.9960004996586148
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.00267914382236702,
+          0.0038067805790075533,
+          0.008427296566705537,
+          0.08422907209272448,
+          0.8844212441612654,
+          0.009697088750030051,
+          0.003959628963985175,
+          0.0027797450639146432
+        ],
+        [
+          0.18116472958127355,
+          0.009262146250945028,
+          0.0035732050503632096,
+          0.0026643179911364926,
+          0.002702015605341862,
+          0.0036503503912524143,
+          0.008835001616318354,
+          0.788148233513369
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1004,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.500642136342017,
+          "receiver_return": 0.5003783043765244,
+          "sender_best_response": 1.51653238524492,
+          "receiver_best_response": 0.5167313415045902,
+          "reliance_gain": 0.00037830437652441873,
+          "value_of_information": 0.016731341504590214,
+          "interpretation_loss": 0.016353037128065795,
+          "sender_gain_from_deviation": 0.015890248902902915,
+          "receiver_gain_from_deviation": 0.016353037128065795
+        },
+        {
+          "step": 25,
+          "sender_return": 1.501711297914543,
+          "receiver_return": 0.5008617956059793,
+          "sender_best_response": 1.523636087037941,
+          "receiver_best_response": 0.5242488040572872,
+          "reliance_gain": 0.0008617956059793208,
+          "value_of_information": 0.024248804057287243,
+          "interpretation_loss": 0.023387008451307922,
+          "sender_gain_from_deviation": 0.021924789123398014,
+          "receiver_gain_from_deviation": 0.023387008451307922
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5040689781611025,
+          "receiver_return": 0.5019167009039054,
+          "sender_best_response": 1.5366416457017846,
+          "receiver_best_response": 0.5369064991047345,
+          "reliance_gain": 0.0019167009039053884,
+          "value_of_information": 0.036906499104734536,
+          "interpretation_loss": 0.03498979820082915,
+          "sender_gain_from_deviation": 0.03257266754068211,
+          "receiver_gain_from_deviation": 0.03498979820082915
+        },
+        {
+          "step": 75,
+          "sender_return": 1.509231880027269,
+          "receiver_return": 0.5042295996083441,
+          "sender_best_response": 1.5552868952564454,
+          "receiver_best_response": 0.5565285457641176,
+          "reliance_gain": 0.004229599608344126,
+          "value_of_information": 0.05652854576411759,
+          "interpretation_loss": 0.05229894615577346,
+          "sender_gain_from_deviation": 0.04605501522917632,
+          "receiver_gain_from_deviation": 0.05229894615577346
+        },
+        {
+          "step": 100,
+          "sender_return": 1.520230752525819,
+          "receiver_return": 0.5091251384895558,
+          "sender_best_response": 1.57750090003635,
+          "receiver_best_response": 0.5797337725693115,
+          "reliance_gain": 0.009125138489555762,
+          "value_of_information": 0.07973377256931147,
+          "interpretation_loss": 0.0706086340797557,
+          "sender_gain_from_deviation": 0.057270147510531055,
+          "receiver_gain_from_deviation": 0.0706086340797557
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5417236526812987,
+          "receiver_return": 0.5186116301632799,
+          "sender_best_response": 1.6199453837255637,
+          "receiver_best_response": 0.6044531595864915,
+          "reliance_gain": 0.018611630163279935,
+          "value_of_information": 0.10445315958649148,
+          "interpretation_loss": 0.08584152942321155,
+          "sender_gain_from_deviation": 0.078221731044265,
+          "receiver_gain_from_deviation": 0.08584152942321155
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5777730597528976,
+          "receiver_return": 0.5343660002755937,
+          "sender_best_response": 1.6731468394678188,
+          "receiver_best_response": 0.6437313522501992,
+          "reliance_gain": 0.03436600027559367,
+          "value_of_information": 0.14373135225019917,
+          "interpretation_loss": 0.10936535197460551,
+          "sender_gain_from_deviation": 0.09537377971492123,
+          "receiver_gain_from_deviation": 0.10936535197460551
+        },
+        {
+          "step": 175,
+          "sender_return": 1.6301797699533513,
+          "receiver_return": 0.5559225189889616,
+          "sender_best_response": 1.7285718962162693,
+          "receiver_best_response": 0.6734017158297587,
+          "reliance_gain": 0.05592251898896161,
+          "value_of_information": 0.17340171582975872,
+          "interpretation_loss": 0.1174791968407971,
+          "sender_gain_from_deviation": 0.09839212626291793,
+          "receiver_gain_from_deviation": 0.1174791968407971
+        },
+        {
+          "step": 200,
+          "sender_return": 1.6988388644159778,
+          "receiver_return": 0.582691822892183,
+          "sender_best_response": 1.7852870266967904,
+          "receiver_best_response": 0.6910015944968328,
+          "reliance_gain": 0.08269182289218302,
+          "value_of_information": 0.19100159449683285,
+          "interpretation_loss": 0.10830977160464983,
+          "sender_gain_from_deviation": 0.08644816228081265,
+          "receiver_gain_from_deviation": 0.10830977160464983
+        },
+        {
+          "step": 225,
+          "sender_return": 1.7709667153236635,
+          "receiver_return": 0.6135072904948121,
+          "sender_best_response": 1.8696929140530139,
+          "receiver_best_response": 0.709120710222525,
+          "reliance_gain": 0.11350729049481212,
+          "value_of_information": 0.20912071022252499,
+          "interpretation_loss": 0.09561341972771287,
+          "sender_gain_from_deviation": 0.0987261987293504,
+          "receiver_gain_from_deviation": 0.09561341972771287
+        },
+        {
+          "step": 250,
+          "sender_return": 1.8358039689188683,
+          "receiver_return": 0.6391741049651873,
+          "sender_best_response": 1.9428926251001464,
+          "receiver_best_response": 0.7225939679301212,
+          "reliance_gain": 0.13917410496518734,
+          "value_of_information": 0.2225939679301212,
+          "interpretation_loss": 0.08341986296493387,
+          "sender_gain_from_deviation": 0.10708865618127805,
+          "receiver_gain_from_deviation": 0.08341986296493387
+        },
+        {
+          "step": 275,
+          "sender_return": 1.891254950734456,
+          "receiver_return": 0.6510875490107605,
+          "sender_best_response": 1.9944841413953844,
+          "receiver_best_response": 0.7299734388796657,
+          "reliance_gain": 0.1510875490107605,
+          "value_of_information": 0.2299734388796657,
+          "interpretation_loss": 0.07888588986890521,
+          "sender_gain_from_deviation": 0.1032291906609284,
+          "receiver_gain_from_deviation": 0.07888588986890521
+        },
+        {
+          "step": 300,
+          "sender_return": 1.9398639488889677,
+          "receiver_return": 0.6481467616991372,
+          "sender_best_response": 2.026372342443205,
+          "receiver_best_response": 0.7344222925299142,
+          "reliance_gain": 0.1481467616991372,
+          "value_of_information": 0.2344222925299142,
+          "interpretation_loss": 0.08627553083077699,
+          "sender_gain_from_deviation": 0.08650839355423745,
+          "receiver_gain_from_deviation": 0.08627553083077699
+        },
+        {
+          "step": 325,
+          "sender_return": 1.9805539431564663,
+          "receiver_return": 0.6380376352929964,
+          "sender_best_response": 2.045279994788147,
+          "receiver_best_response": 0.7373318826668136,
+          "reliance_gain": 0.1380376352929964,
+          "value_of_information": 0.2373318826668136,
+          "interpretation_loss": 0.0992942473738172,
+          "sender_gain_from_deviation": 0.06472605163168055,
+          "receiver_gain_from_deviation": 0.0992942473738172
+        },
+        {
+          "step": 350,
+          "sender_return": 2.0089939839419806,
+          "receiver_return": 0.630298036628609,
+          "sender_best_response": 2.0567200075390626,
+          "receiver_best_response": 0.7393584674394829,
+          "reliance_gain": 0.13029803662860895,
+          "value_of_information": 0.23935846743948286,
+          "interpretation_loss": 0.10906043081087391,
+          "sender_gain_from_deviation": 0.047726023597082,
+          "receiver_gain_from_deviation": 0.10906043081087391
+        },
+        {
+          "step": 375,
+          "sender_return": 2.0271211554711,
+          "receiver_return": 0.6264904693646024,
+          "sender_best_response": 2.0639776236191345,
+          "receiver_best_response": 0.7408408538262554,
+          "reliance_gain": 0.1264904693646024,
+          "value_of_information": 0.24084085382625542,
+          "interpretation_loss": 0.11435038446165302,
+          "sender_gain_from_deviation": 0.03685646814803434,
+          "receiver_gain_from_deviation": 0.11435038446165302
+        },
+        {
+          "step": 400,
+          "sender_return": 2.038837999395122,
+          "receiver_return": 0.6249943529829126,
+          "sender_best_response": 2.068718397133585,
+          "receiver_best_response": 0.7419675590992854,
+          "reliance_gain": 0.12499435298291262,
+          "value_of_information": 0.24196755909928536,
+          "interpretation_loss": 0.11697320611637274,
+          "sender_gain_from_deviation": 0.029880397738463405,
+          "receiver_gain_from_deviation": 0.11697320611637274
+        },
+        {
+          "step": 425,
+          "sender_return": 2.046627449900196,
+          "receiver_return": 0.6246826759779669,
+          "sender_best_response": 2.0717615805337393,
+          "receiver_best_response": 0.7428501922128715,
+          "reliance_gain": 0.1246826759779669,
+          "value_of_information": 0.24285019221287152,
+          "interpretation_loss": 0.11816751623490462,
+          "sender_gain_from_deviation": 0.025134130633543084,
+          "receiver_gain_from_deviation": 0.11816751623490462
+        },
+        {
+          "step": 450,
+          "sender_return": 2.0517886339459768,
+          "receiver_return": 0.6250457302294214,
+          "sender_best_response": 2.0735047301552876,
+          "receiver_best_response": 0.7435584159634668,
+          "reliance_gain": 0.12504573022942145,
+          "value_of_information": 0.24355841596346683,
+          "interpretation_loss": 0.11851268573404539,
+          "sender_gain_from_deviation": 0.02171609620931081,
+          "receiver_gain_from_deviation": 0.11851268573404539
+        },
+        {
+          "step": 475,
+          "sender_return": 2.0549596565380397,
+          "receiver_return": 0.6259087523028228,
+          "sender_best_response": 2.0741012111995176,
+          "receiver_best_response": 0.7441376487948261,
+          "reliance_gain": 0.12590875230282284,
+          "value_of_information": 0.24413764879482613,
+          "interpretation_loss": 0.1182288964920033,
+          "sender_gain_from_deviation": 0.019141554661477933,
+          "receiver_gain_from_deviation": 0.1182288964920033
+        },
+        {
+          "step": 500,
+          "sender_return": 2.0563796755778947,
+          "receiver_return": 0.6273023153743064,
+          "sender_best_response": 2.073516474591285,
+          "receiver_best_response": 0.7446185134033886,
+          "reliance_gain": 0.12730231537430636,
+          "value_of_information": 0.24461851340338858,
+          "interpretation_loss": 0.11731619802908222,
+          "sender_gain_from_deviation": 0.01713679901339038,
+          "receiver_gain_from_deviation": 0.11731619802908222
+        },
+        {
+          "step": 525,
+          "sender_return": 2.0559747446624352,
+          "receiver_return": 0.6294616990093533,
+          "sender_best_response": 2.0715149700044004,
+          "receiver_best_response": 0.7450220880890548,
+          "reliance_gain": 0.12946169900935334,
+          "value_of_information": 0.2450220880890548,
+          "interpretation_loss": 0.11556038907970145,
+          "sender_gain_from_deviation": 0.015540225341965197,
+          "receiver_gain_from_deviation": 0.11556038907970145
+        },
+        {
+          "step": 550,
+          "sender_return": 2.0533591458627307,
+          "receiver_return": 0.6329420811939622,
+          "sender_best_response": 2.0676144014132154,
+          "receiver_best_response": 0.7453628604842314,
+          "reliance_gain": 0.13294208119396222,
+          "value_of_information": 0.2453628604842314,
+          "interpretation_loss": 0.11242077929026917,
+          "sender_gain_from_deviation": 0.01425525555048468,
+          "receiver_gain_from_deviation": 0.11242077929026917
+        },
+        {
+          "step": 575,
+          "sender_return": 2.047977413185251,
+          "receiver_return": 0.638794061238274,
+          "sender_best_response": 2.061201158077859,
+          "receiver_best_response": 0.7456503670303312,
+          "reliance_gain": 0.13879406123827398,
+          "value_of_information": 0.24565036703033116,
+          "interpretation_loss": 0.10685630579205718,
+          "sender_gain_from_deviation": 0.013223744892608025,
+          "receiver_gain_from_deviation": 0.10685630579205718
+        },
+        {
+          "step": 600,
+          "sender_return": 2.0401940146951234,
+          "receiver_return": 0.6480718025127168,
+          "sender_best_response": 2.052579008004313,
+          "receiver_best_response": 0.7458905798989011,
+          "reliance_gain": 0.1480718025127168,
+          "value_of_information": 0.24589057989890106,
+          "interpretation_loss": 0.09781877738618427,
+          "sender_gain_from_deviation": 0.012384993309189518,
+          "receiver_gain_from_deviation": 0.09781877738618427
+        },
+        {
+          "step": 625,
+          "sender_return": 2.0330400851185733,
+          "receiver_return": 0.659235680500085,
+          "sender_best_response": 2.044651092810021,
+          "receiver_best_response": 0.746089107394338,
+          "reliance_gain": 0.15923568050008496,
+          "value_of_information": 0.24608910739433798,
+          "interpretation_loss": 0.08685342689425302,
+          "sender_gain_from_deviation": 0.011611007691447739,
+          "receiver_gain_from_deviation": 0.08685342689425302
+        },
+        {
+          "step": 650,
+          "sender_return": 2.0290355757778946,
+          "receiver_return": 0.6684444451341589,
+          "sender_best_response": 2.0398336043883796,
+          "receiver_best_response": 0.7462547112229414,
+          "reliance_gain": 0.1684444451341589,
+          "value_of_information": 0.2462547112229414,
+          "interpretation_loss": 0.0778102660887825,
+          "sender_gain_from_deviation": 0.010798028610484955,
+          "receiver_gain_from_deviation": 0.0778102660887825
+        },
+        {
+          "step": 675,
+          "sender_return": 2.0270572479775604,
+          "receiver_return": 0.6747515932292882,
+          "sender_best_response": 2.037041668111636,
+          "receiver_best_response": 0.7463965630820155,
+          "reliance_gain": 0.17475159322928824,
+          "value_of_information": 0.24639656308201552,
+          "interpretation_loss": 0.07164496985272728,
+          "sender_gain_from_deviation": 0.009984420134075744,
+          "receiver_gain_from_deviation": 0.07164496985272728
+        },
+        {
+          "step": 700,
+          "sender_return": 2.025412301469745,
+          "receiver_return": 0.6793517078103497,
+          "sender_best_response": 2.0346399556538435,
+          "receiver_best_response": 0.7465206453574904,
+          "reliance_gain": 0.1793517078103497,
+          "value_of_information": 0.2465206453574904,
+          "interpretation_loss": 0.0671689375471407,
+          "sender_gain_from_deviation": 0.009227654184098544,
+          "receiver_gain_from_deviation": 0.0671689375471407
+        },
+        {
+          "step": 725,
+          "sender_return": 2.023050689342261,
+          "receiver_return": 0.6834727228839205,
+          "sender_best_response": 2.0315932260182,
+          "receiver_best_response": 0.7466300543618213,
+          "reliance_gain": 0.18347272288392047,
+          "value_of_information": 0.24663005436182128,
+          "interpretation_loss": 0.06315733147790081,
+          "sender_gain_from_deviation": 0.008542536675939072,
+          "receiver_gain_from_deviation": 0.06315733147790081
+        },
+        {
+          "step": 750,
+          "sender_return": 2.0191190984618705,
+          "receiver_return": 0.6882505741608786,
+          "sender_best_response": 2.027035806020112,
+          "receiver_best_response": 0.7467259518489233,
+          "reliance_gain": 0.18825057416087865,
+          "value_of_information": 0.24672595184892332,
+          "interpretation_loss": 0.05847537768804467,
+          "sender_gain_from_deviation": 0.007916707558241587,
+          "receiver_gain_from_deviation": 0.05847537768804467
+        },
+        {
+          "step": 775,
+          "sender_return": 2.012750507450351,
+          "receiver_return": 0.6951019823284945,
+          "sender_best_response": 2.020074236844135,
+          "receiver_best_response": 0.7468268355940502,
+          "reliance_gain": 0.19510198232849452,
+          "value_of_information": 0.24682683559405016,
+          "interpretation_loss": 0.05172485326555565,
+          "sender_gain_from_deviation": 0.0073237293937840064,
+          "receiver_gain_from_deviation": 0.05172485326555565
+        },
+        {
+          "step": 800,
+          "sender_return": 2.004107327255972,
+          "receiver_return": 0.7052467218671603,
+          "sender_best_response": 2.035896674121065,
+          "receiver_best_response": 0.7470283598546918,
+          "reliance_gain": 0.2052467218671603,
+          "value_of_information": 0.24702835985469185,
+          "interpretation_loss": 0.04178163798753154,
+          "sender_gain_from_deviation": 0.03178934686509294,
+          "receiver_gain_from_deviation": 0.04178163798753154
+        },
+        {
+          "step": 825,
+          "sender_return": 1.99640616185146,
+          "receiver_return": 0.7168053875331567,
+          "sender_best_response": 2.0596821801560394,
+          "receiver_best_response": 0.7472095796142777,
+          "reliance_gain": 0.2168053875331567,
+          "value_of_information": 0.2472095796142777,
+          "interpretation_loss": 0.030404192081120995,
+          "sender_gain_from_deviation": 0.06327601830457952,
+          "receiver_gain_from_deviation": 0.030404192081120995
+        },
+        {
+          "step": 850,
+          "sender_return": 1.9924095174900134,
+          "receiver_return": 0.7256968486503717,
+          "sender_best_response": 2.0782685797955014,
+          "receiver_best_response": 0.7473719955523078,
+          "reliance_gain": 0.22569684865037165,
+          "value_of_information": 0.24737199555230782,
+          "interpretation_loss": 0.02167514690193617,
+          "sender_gain_from_deviation": 0.08585906230548801,
+          "receiver_gain_from_deviation": 0.02167514690193617
+        },
+        {
+          "step": 875,
+          "sender_return": 1.9910724506080952,
+          "receiver_return": 0.7312358156182803,
+          "sender_best_response": 2.090007442109155,
+          "receiver_best_response": 0.7475162489089664,
+          "reliance_gain": 0.23123581561828033,
+          "value_of_information": 0.2475162489089664,
+          "interpretation_loss": 0.01628043329068607,
+          "sender_gain_from_deviation": 0.09893499150105978,
+          "receiver_gain_from_deviation": 0.01628043329068607
+        },
+        {
+          "step": 900,
+          "sender_return": 1.9908865803921247,
+          "receiver_return": 0.7346411931207841,
+          "sender_best_response": 2.097310053165937,
+          "receiver_best_response": 0.7476440646485765,
+          "reliance_gain": 0.23464119312078413,
+          "value_of_information": 0.24764406464857647,
+          "interpretation_loss": 0.013002871527792337,
+          "sender_gain_from_deviation": 0.10642347277381248,
+          "receiver_gain_from_deviation": 0.013002871527792337
+        },
+        {
+          "step": 925,
+          "sender_return": 1.9911352685602184,
+          "receiver_return": 0.7368540926529017,
+          "sender_best_response": 2.102107909862738,
+          "receiver_best_response": 0.747757707141415,
+          "reliance_gain": 0.2368540926529017,
+          "value_of_information": 0.24775770714141498,
+          "interpretation_loss": 0.010903614488513291,
+          "sender_gain_from_deviation": 0.11097264130251983,
+          "receiver_gain_from_deviation": 0.010903614488513291
+        },
+        {
+          "step": 950,
+          "sender_return": 1.9915391253373758,
+          "receiver_return": 0.738381323466985,
+          "sender_best_response": 2.1054577015935845,
+          "receiver_best_response": 0.7478593432897935,
+          "reliance_gain": 0.23838132346698504,
+          "value_of_information": 0.24785934328979353,
+          "interpretation_loss": 0.009478019822808492,
+          "sender_gain_from_deviation": 0.11391857625620871,
+          "receiver_gain_from_deviation": 0.009478019822808492
+        },
+        {
+          "step": 975,
+          "sender_return": 1.9919896798659824,
+          "receiver_return": 0.7394889005297429,
+          "sender_best_response": 2.1079199949052048,
+          "receiver_best_response": 0.7479508292351857,
+          "reliance_gain": 0.23948890052974292,
+          "value_of_information": 0.24795082923518574,
+          "interpretation_loss": 0.008461928705442823,
+          "sender_gain_from_deviation": 0.11593031503922235,
+          "receiver_gain_from_deviation": 0.008461928705442823
+        },
+        {
+          "step": 1000,
+          "sender_return": 1.9924439927105018,
+          "receiver_return": 0.7403231085132913,
+          "sender_best_response": 2.1098057469934077,
+          "receiver_best_response": 0.7480336953619424,
+          "reliance_gain": 0.2403231085132913,
+          "value_of_information": 0.24803369536194242,
+          "interpretation_loss": 0.007710586848651113,
+          "sender_gain_from_deviation": 0.11736175428290596,
+          "receiver_gain_from_deviation": 0.007710586848651113
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.9968704562290519,
+          0.0031295437709482044
+        ],
+        [
+          0.9959026835409247,
+          0.004097316459075166
+        ],
+        [
+          0.9869782737167021,
+          0.01302172628329786
+        ],
+        [
+          0.005395055655312789,
+          0.9946049443446872
+        ],
+        [
+          0.0031111847858546577,
+          0.9968888152141453
+        ],
+        [
+          0.004103016982513193,
+          0.9958969830174867
+        ],
+        [
+          0.013148254797608424,
+          0.9868517452023916
+        ],
+        [
+          0.9946159720015835,
+          0.005384027998416503
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.004382707366829198,
+          0.9719577105791879,
+          0.017340092223139168,
+          0.002031989947222306,
+          0.0010649837138268206,
+          0.0008303363790129602,
+          0.000901022168152563,
+          0.0014911576226292664
+        ],
+        [
+          0.0017498900326281515,
+          0.0013961480816942768,
+          0.0015371018117854988,
+          0.0024669243151005417,
+          0.006590913929174526,
+          0.9407921607311345,
+          0.042311374239549705,
+          0.003155486858932716
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1005,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.49962649437577,
+          "receiver_return": 0.4997388515267194,
+          "sender_best_response": 1.5126350699029742,
+          "receiver_best_response": 0.5120904741317585,
+          "reliance_gain": -0.00026114847328062574,
+          "value_of_information": 0.012090474131758455,
+          "interpretation_loss": 0.012351622605039081,
+          "sender_gain_from_deviation": 0.013008575527204247,
+          "receiver_gain_from_deviation": 0.012351622605039081
+        },
+        {
+          "step": 25,
+          "sender_return": 1.4998867933077882,
+          "receiver_return": 0.4998580138537243,
+          "sender_best_response": 1.5075322798325863,
+          "receiver_best_response": 0.5089119112944593,
+          "reliance_gain": -0.0001419861462756966,
+          "value_of_information": 0.00891191129445934,
+          "interpretation_loss": 0.009053897440735037,
+          "sender_gain_from_deviation": 0.0076454865247981285,
+          "receiver_gain_from_deviation": 0.009053897440735037
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5000118456424434,
+          "receiver_return": 0.4999404405212393,
+          "sender_best_response": 1.5027073654356085,
+          "receiver_best_response": 0.5088555774272164,
+          "reliance_gain": -5.955947876068457e-05,
+          "value_of_information": 0.008855577427216432,
+          "interpretation_loss": 0.008915136905977117,
+          "sender_gain_from_deviation": 0.0026955197931650687,
+          "receiver_gain_from_deviation": 0.008915136905977117
+        },
+        {
+          "step": 75,
+          "sender_return": 1.5001295626924203,
+          "receiver_return": 0.5000320121783821,
+          "sender_best_response": 1.506133060758763,
+          "receiver_best_response": 0.510130251425708,
+          "reliance_gain": 3.2012178382112566e-05,
+          "value_of_information": 0.010130251425708003,
+          "interpretation_loss": 0.01009823924732589,
+          "sender_gain_from_deviation": 0.006003498066342816,
+          "receiver_gain_from_deviation": 0.01009823924732589
+        },
+        {
+          "step": 100,
+          "sender_return": 1.500383019790472,
+          "receiver_return": 0.5001816882730129,
+          "sender_best_response": 1.5111020874745233,
+          "receiver_best_response": 0.5129446232658064,
+          "reliance_gain": 0.00018168827301290325,
+          "value_of_information": 0.012944623265806365,
+          "interpretation_loss": 0.012762934992793462,
+          "sender_gain_from_deviation": 0.010719067684051398,
+          "receiver_gain_from_deviation": 0.012762934992793462
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5010276631823036,
+          "receiver_return": 0.5004833031639088,
+          "sender_best_response": 1.5172422521022308,
+          "receiver_best_response": 0.5189063208465671,
+          "reliance_gain": 0.00048330316390876593,
+          "value_of_information": 0.01890632084656707,
+          "interpretation_loss": 0.018423017682658305,
+          "sender_gain_from_deviation": 0.01621458891992722,
+          "receiver_gain_from_deviation": 0.018423017682658305
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5025894246937532,
+          "receiver_return": 0.5011432428363664,
+          "sender_best_response": 1.5283571498150594,
+          "receiver_best_response": 0.5298866223304189,
+          "reliance_gain": 0.0011432428363663538,
+          "value_of_information": 0.029886622330418944,
+          "interpretation_loss": 0.02874337949405259,
+          "sender_gain_from_deviation": 0.025767725121306206,
+          "receiver_gain_from_deviation": 0.02874337949405259
+        },
+        {
+          "step": 175,
+          "sender_return": 1.5061200262752088,
+          "receiver_return": 0.5025959656867394,
+          "sender_best_response": 1.5422539805707949,
+          "receiver_best_response": 0.544814881751797,
+          "reliance_gain": 0.0025959656867393655,
+          "value_of_information": 0.04481488175179704,
+          "interpretation_loss": 0.04221891606505768,
+          "sender_gain_from_deviation": 0.03613395429558608,
+          "receiver_gain_from_deviation": 0.04221891606505768
+        },
+        {
+          "step": 200,
+          "sender_return": 1.5135008976367346,
+          "receiver_return": 0.5056670444207798,
+          "sender_best_response": 1.5624358395280926,
+          "receiver_best_response": 0.5624199232651403,
+          "reliance_gain": 0.00566704442077981,
+          "value_of_information": 0.06241992326514034,
+          "interpretation_loss": 0.05675287884436053,
+          "sender_gain_from_deviation": 0.04893494189135805,
+          "receiver_gain_from_deviation": 0.05675287884436053
+        },
+        {
+          "step": 225,
+          "sender_return": 1.5275526515764015,
+          "receiver_return": 0.5117013578923162,
+          "sender_best_response": 1.5942497881778388,
+          "receiver_best_response": 0.5910101764479473,
+          "reliance_gain": 0.011701357892316189,
+          "value_of_information": 0.09101017644794729,
+          "interpretation_loss": 0.0793088185556311,
+          "sender_gain_from_deviation": 0.06669713660143728,
+          "receiver_gain_from_deviation": 0.0793088185556311
+        },
+        {
+          "step": 250,
+          "sender_return": 1.5518459303862069,
+          "receiver_return": 0.5224996617898926,
+          "sender_best_response": 1.6320236014927334,
+          "receiver_best_response": 0.6246078593090361,
+          "reliance_gain": 0.0224996617898926,
+          "value_of_information": 0.12460785930903606,
+          "interpretation_loss": 0.10210819751914346,
+          "sender_gain_from_deviation": 0.08017767110652652,
+          "receiver_gain_from_deviation": 0.10210819751914346
+        },
+        {
+          "step": 275,
+          "sender_return": 1.5909434836969913,
+          "receiver_return": 0.5399205156620547,
+          "sender_best_response": 1.6728658702583477,
+          "receiver_best_response": 0.6521939635005642,
+          "reliance_gain": 0.03992051566205468,
+          "value_of_information": 0.15219396350056424,
+          "interpretation_loss": 0.11227344783850957,
+          "sender_gain_from_deviation": 0.08192238656135631,
+          "receiver_gain_from_deviation": 0.11227344783850957
+        },
+        {
+          "step": 300,
+          "sender_return": 1.647497429319537,
+          "receiver_return": 0.5645280802785199,
+          "sender_best_response": 1.747833303512656,
+          "receiver_best_response": 0.675717654865758,
+          "reliance_gain": 0.06452808027851986,
+          "value_of_information": 0.17571765486575797,
+          "interpretation_loss": 0.1111895745872381,
+          "sender_gain_from_deviation": 0.10033587419311907,
+          "receiver_gain_from_deviation": 0.1111895745872381
+        },
+        {
+          "step": 325,
+          "sender_return": 1.714438520568988,
+          "receiver_return": 0.591016815703878,
+          "sender_best_response": 1.824479831045824,
+          "receiver_best_response": 0.7017102396581703,
+          "reliance_gain": 0.09101681570387798,
+          "value_of_information": 0.20171023965817025,
+          "interpretation_loss": 0.11069342395429227,
+          "sender_gain_from_deviation": 0.11004131047683585,
+          "receiver_gain_from_deviation": 0.11069342395429227
+        },
+        {
+          "step": 350,
+          "sender_return": 1.7846669715636536,
+          "receiver_return": 0.6087636425111377,
+          "sender_best_response": 1.8890380097454118,
+          "receiver_best_response": 0.7164312425587787,
+          "reliance_gain": 0.10876364251113768,
+          "value_of_information": 0.21643124255877866,
+          "interpretation_loss": 0.10766760004764098,
+          "sender_gain_from_deviation": 0.10437103818175819,
+          "receiver_gain_from_deviation": 0.10766760004764098
+        },
+        {
+          "step": 375,
+          "sender_return": 1.849508198817785,
+          "receiver_return": 0.6152038505248008,
+          "sender_best_response": 1.931869419959639,
+          "receiver_best_response": 0.7249201354144279,
+          "reliance_gain": 0.11520385052480075,
+          "value_of_information": 0.2249201354144279,
+          "interpretation_loss": 0.10971628488962715,
+          "sender_gain_from_deviation": 0.08236122114185385,
+          "receiver_gain_from_deviation": 0.10971628488962715
+        },
+        {
+          "step": 400,
+          "sender_return": 1.8941340604691939,
+          "receiver_return": 0.620024739036369,
+          "sender_best_response": 1.9542388243942932,
+          "receiver_best_response": 0.7301129638813425,
+          "reliance_gain": 0.12002473903636901,
+          "value_of_information": 0.2301129638813425,
+          "interpretation_loss": 0.11008822484497349,
+          "sender_gain_from_deviation": 0.060104763925099336,
+          "receiver_gain_from_deviation": 0.11008822484497349
+        },
+        {
+          "step": 425,
+          "sender_return": 1.917433019419082,
+          "receiver_return": 0.6288084556001026,
+          "sender_best_response": 1.9625747846548445,
+          "receiver_best_response": 0.7334483775714701,
+          "reliance_gain": 0.12880845560010257,
+          "value_of_information": 0.23344837757147008,
+          "interpretation_loss": 0.10463992197136751,
+          "sender_gain_from_deviation": 0.04514176523576241,
+          "receiver_gain_from_deviation": 0.10463992197136751
+        },
+        {
+          "step": 450,
+          "sender_return": 1.9273991668216406,
+          "receiver_return": 0.6428642233459001,
+          "sender_best_response": 1.962682646072295,
+          "receiver_best_response": 0.7356380518718251,
+          "reliance_gain": 0.1428642233459001,
+          "value_of_information": 0.23563805187182507,
+          "interpretation_loss": 0.09277382852592497,
+          "sender_gain_from_deviation": 0.03528347925065445,
+          "receiver_gain_from_deviation": 0.09277382852592497
+        },
+        {
+          "step": 475,
+          "sender_return": 1.9325395102408234,
+          "receiver_return": 0.6621528351399879,
+          "sender_best_response": 1.9605877594871506,
+          "receiver_best_response": 0.7370464856675522,
+          "reliance_gain": 0.1621528351399879,
+          "value_of_information": 0.23704648566755215,
+          "interpretation_loss": 0.07489365052756425,
+          "sender_gain_from_deviation": 0.028048249246327206,
+          "receiver_gain_from_deviation": 0.07489365052756425
+        },
+        {
+          "step": 500,
+          "sender_return": 1.9391928953148916,
+          "receiver_return": 0.6828227612206116,
+          "sender_best_response": 1.9945165720260942,
+          "receiver_best_response": 0.738983042172803,
+          "reliance_gain": 0.18282276122061158,
+          "value_of_information": 0.23898304217280297,
+          "interpretation_loss": 0.05616028095219139,
+          "sender_gain_from_deviation": 0.05532367671120264,
+          "receiver_gain_from_deviation": 0.05616028095219139
+        },
+        {
+          "step": 525,
+          "sender_return": 1.9482430426671271,
+          "receiver_return": 0.6993819245062584,
+          "sender_best_response": 2.031892811765962,
+          "receiver_best_response": 0.7408889194077577,
+          "reliance_gain": 0.19938192450625836,
+          "value_of_information": 0.2408889194077577,
+          "interpretation_loss": 0.04150699490149934,
+          "sender_gain_from_deviation": 0.08364976909883493,
+          "receiver_gain_from_deviation": 0.04150699490149934
+        },
+        {
+          "step": 550,
+          "sender_return": 1.9572769055411041,
+          "receiver_return": 0.7101902242243202,
+          "sender_best_response": 2.056932533133637,
+          "receiver_best_response": 0.7422333539044557,
+          "reliance_gain": 0.2101902242243202,
+          "value_of_information": 0.24223335390445566,
+          "interpretation_loss": 0.03204312968013545,
+          "sender_gain_from_deviation": 0.09965562759253288,
+          "receiver_gain_from_deviation": 0.03204312968013545
+        },
+        {
+          "step": 575,
+          "sender_return": 1.9649844730785222,
+          "receiver_return": 0.7167234990619542,
+          "sender_best_response": 2.0729044151971214,
+          "receiver_best_response": 0.7432212481625557,
+          "reliance_gain": 0.2167234990619542,
+          "value_of_information": 0.24322124816255575,
+          "interpretation_loss": 0.026497749100601542,
+          "sender_gain_from_deviation": 0.10791994211859923,
+          "receiver_gain_from_deviation": 0.026497749100601542
+        },
+        {
+          "step": 600,
+          "sender_return": 1.9714145438861463,
+          "receiver_return": 0.7205286840739885,
+          "sender_best_response": 2.0833823391613606,
+          "receiver_best_response": 0.7439764999330802,
+          "reliance_gain": 0.2205286840739885,
+          "value_of_information": 0.24397649993308024,
+          "interpretation_loss": 0.023447815859091725,
+          "sender_gain_from_deviation": 0.11196779527521428,
+          "receiver_gain_from_deviation": 0.023447815859091725
+        },
+        {
+          "step": 625,
+          "sender_return": 1.9770207275796254,
+          "receiver_return": 0.7224772030851159,
+          "sender_best_response": 2.0905888258701495,
+          "receiver_best_response": 0.744573595543502,
+          "reliance_gain": 0.22247720308511587,
+          "value_of_information": 0.244573595543502,
+          "interpretation_loss": 0.022096392458386127,
+          "sender_gain_from_deviation": 0.11356809829052406,
+          "receiver_gain_from_deviation": 0.022096392458386127
+        },
+        {
+          "step": 650,
+          "sender_return": 1.9823305470480168,
+          "receiver_return": 0.7229053800103912,
+          "sender_best_response": 2.0957745274298145,
+          "receiver_best_response": 0.74505859177052,
+          "reliance_gain": 0.22290538001039117,
+          "value_of_information": 0.24505859177052003,
+          "interpretation_loss": 0.022153211760128855,
+          "sender_gain_from_deviation": 0.1134439803817977,
+          "receiver_gain_from_deviation": 0.022153211760128855
+        },
+        {
+          "step": 675,
+          "sender_return": 1.9879770228009839,
+          "receiver_return": 0.7217163702596041,
+          "sender_best_response": 2.099651767118136,
+          "receiver_best_response": 0.7454611579151917,
+          "reliance_gain": 0.2217163702596041,
+          "value_of_information": 0.24546115791519174,
+          "interpretation_loss": 0.02374478765558763,
+          "sender_gain_from_deviation": 0.11167474431715196,
+          "receiver_gain_from_deviation": 0.02374478765558763
+        },
+        {
+          "step": 700,
+          "sender_return": 1.9949172018514325,
+          "receiver_return": 0.7182796579860662,
+          "sender_best_response": 2.1026425506206117,
+          "receiver_best_response": 0.74580120979889,
+          "reliance_gain": 0.2182796579860662,
+          "value_of_information": 0.24580120979888997,
+          "interpretation_loss": 0.027521551812823786,
+          "sender_gain_from_deviation": 0.10772534876917916,
+          "receiver_gain_from_deviation": 0.027521551812823786
+        },
+        {
+          "step": 725,
+          "sender_return": 2.004858352103657,
+          "receiver_return": 0.7110749165075408,
+          "sender_best_response": 2.1050070872806375,
+          "receiver_best_response": 0.7460926188555305,
+          "reliance_gain": 0.21107491650754084,
+          "value_of_information": 0.24609261885553047,
+          "interpretation_loss": 0.03501770234798962,
+          "sender_gain_from_deviation": 0.10014873517698053,
+          "receiver_gain_from_deviation": 0.03501770234798962
+        },
+        {
+          "step": 750,
+          "sender_return": 2.0204817533156145,
+          "receiver_return": 0.6975291936669709,
+          "sender_best_response": 2.106910273926339,
+          "receiver_best_response": 0.7463453586403399,
+          "reliance_gain": 0.19752919366697086,
+          "value_of_information": 0.2463453586403399,
+          "interpretation_loss": 0.04881616497336905,
+          "sender_gain_from_deviation": 0.08642852061072448,
+          "receiver_gain_from_deviation": 0.04881616497336905
+        },
+        {
+          "step": 775,
+          "sender_return": 2.0424861699909025,
+          "receiver_return": 0.6771289184501224,
+          "sender_best_response": 2.1084579623324973,
+          "receiver_best_response": 0.7465667967422416,
+          "reliance_gain": 0.17712891845012235,
+          "value_of_information": 0.24656679674224158,
+          "interpretation_loss": 0.06943787829211923,
+          "sender_gain_from_deviation": 0.06597179234159478,
+          "receiver_gain_from_deviation": 0.06943787829211923
+        },
+        {
+          "step": 800,
+          "sender_return": 2.0640448938813014,
+          "receiver_return": 0.6570633912514534,
+          "sender_best_response": 2.1097236485878788,
+          "receiver_best_response": 0.7467625046708042,
+          "reliance_gain": 0.1570633912514534,
+          "value_of_information": 0.24676250467080418,
+          "interpretation_loss": 0.08969911341935077,
+          "sender_gain_from_deviation": 0.04567875470657734,
+          "receiver_gain_from_deviation": 0.08969911341935077
+        },
+        {
+          "step": 825,
+          "sender_return": 2.078740650441528,
+          "receiver_return": 0.6439140849352623,
+          "sender_best_response": 2.1107686932680836,
+          "receiver_best_response": 0.7469367854478477,
+          "reliance_gain": 0.14391408493526225,
+          "value_of_information": 0.2469367854478477,
+          "interpretation_loss": 0.10302270051258544,
+          "sender_gain_from_deviation": 0.03202804282655558,
+          "receiver_gain_from_deviation": 0.10302270051258544
+        },
+        {
+          "step": 850,
+          "sender_return": 2.087569023708518,
+          "receiver_return": 0.6365925703528948,
+          "sender_best_response": 2.1116443974518164,
+          "receiver_best_response": 0.7470930232185937,
+          "reliance_gain": 0.13659257035289485,
+          "value_of_information": 0.24709302321859372,
+          "interpretation_loss": 0.11050045286569887,
+          "sender_gain_from_deviation": 0.02407537374329838,
+          "receiver_gain_from_deviation": 0.11050045286569887
+        },
+        {
+          "step": 875,
+          "sender_return": 2.09309204989484,
+          "receiver_return": 0.6324601211733213,
+          "sender_best_response": 2.1123891531849197,
+          "receiver_best_response": 0.7472339184526667,
+          "reliance_gain": 0.1324601211733213,
+          "value_of_information": 0.24723391845266673,
+          "interpretation_loss": 0.11477379727934545,
+          "sender_gain_from_deviation": 0.019297103290079498,
+          "receiver_gain_from_deviation": 0.11477379727934545
+        },
+        {
+          "step": 900,
+          "sender_return": 2.0968279274714097,
+          "receiver_return": 0.6299802254637031,
+          "sender_best_response": 2.11303067634443,
+          "receiver_best_response": 0.7473616528510085,
+          "reliance_gain": 0.12998022546370314,
+          "value_of_information": 0.24736165285100853,
+          "interpretation_loss": 0.11738142738730539,
+          "sender_gain_from_deviation": 0.016202748873020312,
+          "receiver_gain_from_deviation": 0.11738142738730539
+        },
+        {
+          "step": 925,
+          "sender_return": 2.0995357339709093,
+          "receiver_return": 0.6284005310590054,
+          "sender_best_response": 2.1135892474315545,
+          "receiver_best_response": 0.7474780088034814,
+          "reliance_gain": 0.1284005310590054,
+          "value_of_information": 0.24747800880348136,
+          "interpretation_loss": 0.11907747774447597,
+          "sender_gain_from_deviation": 0.014053513460645206,
+          "receiver_gain_from_deviation": 0.11907747774447597
+        },
+        {
+          "step": 950,
+          "sender_return": 2.101606085786115,
+          "receiver_return": 0.6273441684991404,
+          "sender_best_response": 2.1140800451541883,
+          "receiver_best_response": 0.7475844573796129,
+          "reliance_gain": 0.12734416849914043,
+          "value_of_information": 0.24758445737961288,
+          "interpretation_loss": 0.12024028888047245,
+          "sender_gain_from_deviation": 0.012473959368073384,
+          "receiver_gain_from_deviation": 0.12024028888047245
+        },
+        {
+          "step": 975,
+          "sender_return": 2.1032540908615247,
+          "receiver_return": 0.6266104063125011,
+          "sender_best_response": 2.1145146713438656,
+          "receiver_best_response": 0.7476822239997026,
+          "reliance_gain": 0.1266104063125011,
+          "value_of_information": 0.24768222399970263,
+          "interpretation_loss": 0.12107181768720154,
+          "sender_gain_from_deviation": 0.01126058048234091,
+          "receiver_gain_from_deviation": 0.12107181768720154
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.104606564650027,
+          "receiver_return": 0.6260854768949669,
+          "sender_best_response": 2.114902156888224,
+          "receiver_best_response": 0.7477723380837347,
+          "reliance_gain": 0.12608547689496685,
+          "value_of_information": 0.24777233808373467,
+          "interpretation_loss": 0.12168686118876781,
+          "sender_gain_from_deviation": 0.010295592238196871,
+          "receiver_gain_from_deviation": 0.12168686118876781
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.005754486118852446,
+          0.9942455138811477
+        ],
+        [
+          0.9544181269170922,
+          0.04558187308290795
+        ],
+        [
+          0.9960985459958953,
+          0.0039014540041046927
+        ],
+        [
+          0.9959232461298496,
+          0.0040767538701504714
+        ],
+        [
+          0.9941959308524607,
+          0.005804069147539176
+        ],
+        [
+          0.04275012702323073,
+          0.9572498729767693
+        ],
+        [
+          0.0039041355560642276,
+          0.9960958644439358
+        ],
+        [
+          0.004062469046693204,
+          0.9959375309533067
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.00103136949992129,
+          0.001140893332438758,
+          0.002068005705846936,
+          0.007230510666509007,
+          0.9756403279030296,
+          0.009733268995950055,
+          0.0019310282551532815,
+          0.0012245956411513026
+        ],
+        [
+          0.9711629183037673,
+          0.009338317407361454,
+          0.0021475300105929396,
+          0.001333942314943015,
+          0.0010880238956000592,
+          0.001211240562925398,
+          0.0021757780573859503,
+          0.011542249447424097
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1006,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.4998258428935403,
+          "receiver_return": 0.5000252780253396,
+          "sender_best_response": 1.5091022381199624,
+          "receiver_best_response": 0.5084143070530662,
+          "reliance_gain": 2.5278025339581234e-05,
+          "value_of_information": 0.008414307053066228,
+          "interpretation_loss": 0.008389029027726647,
+          "sender_gain_from_deviation": 0.009276395226422096,
+          "receiver_gain_from_deviation": 0.008389029027726647
+        },
+        {
+          "step": 25,
+          "sender_return": 1.5000069879239997,
+          "receiver_return": 0.5000846122946675,
+          "sender_best_response": 1.508999065333303,
+          "receiver_best_response": 0.5041057411946854,
+          "reliance_gain": 8.461229466749653e-05,
+          "value_of_information": 0.0041057411946854305,
+          "interpretation_loss": 0.004021128900017934,
+          "sender_gain_from_deviation": 0.0089920774093033,
+          "receiver_gain_from_deviation": 0.004021128900017934
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5001742733067325,
+          "receiver_return": 0.500125479231309,
+          "sender_best_response": 1.5097042415962996,
+          "receiver_best_response": 0.5052952939395818,
+          "reliance_gain": 0.0001254792313090114,
+          "value_of_information": 0.0052952939395818355,
+          "interpretation_loss": 0.005169814708272824,
+          "sender_gain_from_deviation": 0.009529968289567092,
+          "receiver_gain_from_deviation": 0.005169814708272824
+        },
+        {
+          "step": 75,
+          "sender_return": 1.5003935850720573,
+          "receiver_return": 0.5001874677954813,
+          "sender_best_response": 1.5114834264074113,
+          "receiver_best_response": 0.5076319916940617,
+          "reliance_gain": 0.00018746779548128867,
+          "value_of_information": 0.007631991694061702,
+          "interpretation_loss": 0.007444523898580413,
+          "sender_gain_from_deviation": 0.011089841335353956,
+          "receiver_gain_from_deviation": 0.007444523898580413
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5007632253021392,
+          "receiver_return": 0.5003264477890146,
+          "sender_best_response": 1.5142773295292156,
+          "receiver_best_response": 0.5107946639905729,
+          "reliance_gain": 0.0003264477890145834,
+          "value_of_information": 0.010794663990572939,
+          "interpretation_loss": 0.010468216201558356,
+          "sender_gain_from_deviation": 0.013514104227076329,
+          "receiver_gain_from_deviation": 0.010468216201558356
+        },
+        {
+          "step": 125,
+          "sender_return": 1.501500332781807,
+          "receiver_return": 0.5006512407398873,
+          "sender_best_response": 1.5181556909056981,
+          "receiver_best_response": 0.5193504197724119,
+          "reliance_gain": 0.0006512407398873155,
+          "value_of_information": 0.01935041977241192,
+          "interpretation_loss": 0.018699179032524604,
+          "sender_gain_from_deviation": 0.016655358123891073,
+          "receiver_gain_from_deviation": 0.018699179032524604
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5031022161639538,
+          "receiver_return": 0.501393475088374,
+          "sender_best_response": 1.5284854205727603,
+          "receiver_best_response": 0.5309331188761097,
+          "reliance_gain": 0.0013934750883739522,
+          "value_of_information": 0.030933118876109722,
+          "interpretation_loss": 0.02953964378773577,
+          "sender_gain_from_deviation": 0.02538320440880648,
+          "receiver_gain_from_deviation": 0.02953964378773577
+        },
+        {
+          "step": 175,
+          "sender_return": 1.5066598150223611,
+          "receiver_return": 0.5030366253308431,
+          "sender_best_response": 1.5438774801337554,
+          "receiver_best_response": 0.5453634522395955,
+          "reliance_gain": 0.0030366253308431457,
+          "value_of_information": 0.04536345223959548,
+          "interpretation_loss": 0.042326826908752335,
+          "sender_gain_from_deviation": 0.03721766511139424,
+          "receiver_gain_from_deviation": 0.042326826908752335
+        },
+        {
+          "step": 200,
+          "sender_return": 1.514467067365484,
+          "receiver_return": 0.5065271312650821,
+          "sender_best_response": 1.5709755121690039,
+          "receiver_best_response": 0.5647858995913508,
+          "reliance_gain": 0.006527131265082087,
+          "value_of_information": 0.06478589959135084,
+          "interpretation_loss": 0.05825876832626875,
+          "sender_gain_from_deviation": 0.0565084448035198,
+          "receiver_gain_from_deviation": 0.05825876832626875
+        },
+        {
+          "step": 225,
+          "sender_return": 1.5311375028349583,
+          "receiver_return": 0.5135928677280286,
+          "sender_best_response": 1.6065600638462418,
+          "receiver_best_response": 0.5962208648957243,
+          "reliance_gain": 0.01359286772802859,
+          "value_of_information": 0.09622086489572435,
+          "interpretation_loss": 0.08262799716769575,
+          "sender_gain_from_deviation": 0.07542256101128353,
+          "receiver_gain_from_deviation": 0.08262799716769575
+        },
+        {
+          "step": 250,
+          "sender_return": 1.564149700771956,
+          "receiver_return": 0.5269512225234656,
+          "sender_best_response": 1.6487381337110545,
+          "receiver_best_response": 0.6288059068342493,
+          "reliance_gain": 0.0269512225234656,
+          "value_of_information": 0.1288059068342493,
+          "interpretation_loss": 0.1018546843107837,
+          "sender_gain_from_deviation": 0.08458843293909846,
+          "receiver_gain_from_deviation": 0.1018546843107837
+        },
+        {
+          "step": 275,
+          "sender_return": 1.6185809412648389,
+          "receiver_return": 0.5488310211935441,
+          "sender_best_response": 1.70875530465013,
+          "receiver_best_response": 0.6549262789207689,
+          "reliance_gain": 0.0488310211935441,
+          "value_of_information": 0.15492627892076893,
+          "interpretation_loss": 0.10609525772722483,
+          "sender_gain_from_deviation": 0.09017436338529117,
+          "receiver_gain_from_deviation": 0.10609525772722483
+        },
+        {
+          "step": 300,
+          "sender_return": 1.6889323656040895,
+          "receiver_return": 0.5767710558366214,
+          "sender_best_response": 1.7909939198715523,
+          "receiver_best_response": 0.6893683227861558,
+          "reliance_gain": 0.07677105583662136,
+          "value_of_information": 0.18936832278615578,
+          "interpretation_loss": 0.11259726694953442,
+          "sender_gain_from_deviation": 0.10206155426746277,
+          "receiver_gain_from_deviation": 0.11259726694953442
+        },
+        {
+          "step": 325,
+          "sender_return": 1.7654819165114415,
+          "receiver_return": 0.6012641042313426,
+          "sender_best_response": 1.8695982386194825,
+          "receiver_best_response": 0.7096788637579965,
+          "reliance_gain": 0.10126410423134258,
+          "value_of_information": 0.2096788637579965,
+          "interpretation_loss": 0.10841475952665391,
+          "sender_gain_from_deviation": 0.104116322108041,
+          "receiver_gain_from_deviation": 0.10841475952665391
+        },
+        {
+          "step": 350,
+          "sender_return": 1.8384943617749152,
+          "receiver_return": 0.6133674696991614,
+          "sender_best_response": 1.9293252969550918,
+          "receiver_best_response": 0.7212931685025473,
+          "reliance_gain": 0.11336746969916145,
+          "value_of_information": 0.22129316850254732,
+          "interpretation_loss": 0.10792569880338587,
+          "sender_gain_from_deviation": 0.0908309351801766,
+          "receiver_gain_from_deviation": 0.10792569880338587
+        },
+        {
+          "step": 375,
+          "sender_return": 1.8965560538232635,
+          "receiver_return": 0.6161067377416722,
+          "sender_best_response": 1.9663794335381313,
+          "receiver_best_response": 0.7282523813926788,
+          "reliance_gain": 0.11610673774167224,
+          "value_of_information": 0.22825238139267878,
+          "interpretation_loss": 0.11214564365100654,
+          "sender_gain_from_deviation": 0.06982337971486774,
+          "receiver_gain_from_deviation": 0.11214564365100654
+        },
+        {
+          "step": 400,
+          "sender_return": 1.9345039898396466,
+          "receiver_return": 0.6175916568131067,
+          "sender_best_response": 1.9870332342836021,
+          "receiver_best_response": 0.7326822560964328,
+          "reliance_gain": 0.11759165681310668,
+          "value_of_information": 0.23268225609643278,
+          "interpretation_loss": 0.1150905992833261,
+          "sender_gain_from_deviation": 0.05252924444395557,
+          "receiver_gain_from_deviation": 0.1150905992833261
+        },
+        {
+          "step": 425,
+          "sender_return": 1.9565425048304588,
+          "receiver_return": 0.6203863787376047,
+          "sender_best_response": 1.997501465333249,
+          "receiver_best_response": 0.7356642396381763,
+          "reliance_gain": 0.12038637873760472,
+          "value_of_information": 0.2356642396381763,
+          "interpretation_loss": 0.11527786090057157,
+          "sender_gain_from_deviation": 0.04095896050279024,
+          "receiver_gain_from_deviation": 0.11527786090057157
+        },
+        {
+          "step": 450,
+          "sender_return": 1.9678351283411208,
+          "receiver_return": 0.6246198039730839,
+          "sender_best_response": 2.0010610852041837,
+          "receiver_best_response": 0.7377628118923314,
+          "reliance_gain": 0.12461980397308392,
+          "value_of_information": 0.2377628118923314,
+          "interpretation_loss": 0.11314300791924747,
+          "sender_gain_from_deviation": 0.033225956863062844,
+          "receiver_gain_from_deviation": 0.11314300791924747
+        },
+        {
+          "step": 475,
+          "sender_return": 1.9713429108492913,
+          "receiver_return": 0.6307858974914211,
+          "sender_best_response": 1.9991259528205145,
+          "receiver_best_response": 0.7392843518026317,
+          "reliance_gain": 0.1307858974914211,
+          "value_of_information": 0.23928435180263175,
+          "interpretation_loss": 0.10849845431121063,
+          "sender_gain_from_deviation": 0.027783041971223277,
+          "receiver_gain_from_deviation": 0.10849845431121063
+        },
+        {
+          "step": 500,
+          "sender_return": 1.9690326342671265,
+          "receiver_return": 0.6399863565111039,
+          "sender_best_response": 1.9927485654244386,
+          "receiver_best_response": 0.7404011364695291,
+          "reliance_gain": 0.13998635651110392,
+          "value_of_information": 0.2404011364695291,
+          "interpretation_loss": 0.10041477995842518,
+          "sender_gain_from_deviation": 0.023715931157312076,
+          "receiver_gain_from_deviation": 0.10041477995842518
+        },
+        {
+          "step": 525,
+          "sender_return": 1.9637959750188092,
+          "receiver_return": 0.6526936760068462,
+          "sender_best_response": 1.9842427227643777,
+          "receiver_best_response": 0.7412151662420108,
+          "reliance_gain": 0.15269367600684625,
+          "value_of_information": 0.24121516624201078,
+          "interpretation_loss": 0.08852149023516453,
+          "sender_gain_from_deviation": 0.02044674774556854,
+          "receiver_gain_from_deviation": 0.08852149023516453
+        },
+        {
+          "step": 550,
+          "sender_return": 1.9585525158106167,
+          "receiver_return": 0.6668621463136039,
+          "sender_best_response": 1.9761452761248188,
+          "receiver_best_response": 0.7417971642479044,
+          "reliance_gain": 0.16686214631360385,
+          "value_of_information": 0.24179716424790443,
+          "interpretation_loss": 0.07493501793430057,
+          "sender_gain_from_deviation": 0.017592760314202094,
+          "receiver_gain_from_deviation": 0.07493501793430057
+        },
+        {
+          "step": 575,
+          "sender_return": 1.9534551176266906,
+          "receiver_return": 0.6805088276644561,
+          "sender_best_response": 1.9806940200475123,
+          "receiver_best_response": 0.7427078722415532,
+          "reliance_gain": 0.18050882766445608,
+          "value_of_information": 0.2427078722415532,
+          "interpretation_loss": 0.06219904457709713,
+          "sender_gain_from_deviation": 0.02723890242082172,
+          "receiver_gain_from_deviation": 0.06219904457709713
+        },
+        {
+          "step": 600,
+          "sender_return": 1.9493677937628042,
+          "receiver_return": 0.6937605030590877,
+          "sender_best_response": 2.0085394332823676,
+          "receiver_best_response": 0.7435998156591199,
+          "reliance_gain": 0.19376050305908765,
+          "value_of_information": 0.24359981565911992,
+          "interpretation_loss": 0.04983931260003227,
+          "sender_gain_from_deviation": 0.05917163951956339,
+          "receiver_gain_from_deviation": 0.04983931260003227
+        },
+        {
+          "step": 625,
+          "sender_return": 1.9491929415878293,
+          "receiver_return": 0.7058747453041134,
+          "sender_best_response": 2.034777686385503,
+          "receiver_best_response": 0.7443055026346399,
+          "reliance_gain": 0.20587474530411343,
+          "value_of_information": 0.2443055026346399,
+          "interpretation_loss": 0.03843075733052648,
+          "sender_gain_from_deviation": 0.08558474479767386,
+          "receiver_gain_from_deviation": 0.03843075733052648
+        },
+        {
+          "step": 650,
+          "sender_return": 1.9530564410093194,
+          "receiver_return": 0.7152212264779275,
+          "sender_best_response": 2.055943222698759,
+          "receiver_best_response": 0.7448721816699913,
+          "reliance_gain": 0.21522122647792752,
+          "value_of_information": 0.24487218166999125,
+          "interpretation_loss": 0.029650955192063733,
+          "sender_gain_from_deviation": 0.10288678168943965,
+          "receiver_gain_from_deviation": 0.029650955192063733
+        },
+        {
+          "step": 675,
+          "sender_return": 1.9584794643242238,
+          "receiver_return": 0.7215719781858748,
+          "sender_best_response": 2.0710502882459014,
+          "receiver_best_response": 0.7453335463235939,
+          "reliance_gain": 0.22157197818587482,
+          "value_of_information": 0.24533354632359394,
+          "interpretation_loss": 0.023761568137719125,
+          "sender_gain_from_deviation": 0.11257082392167761,
+          "receiver_gain_from_deviation": 0.023761568137719125
+        },
+        {
+          "step": 700,
+          "sender_return": 1.9637865118422257,
+          "receiver_return": 0.7257085434791273,
+          "sender_best_response": 2.081481370654843,
+          "receiver_best_response": 0.7457149069527745,
+          "reliance_gain": 0.22570854347912728,
+          "value_of_information": 0.24571490695277454,
+          "interpretation_loss": 0.02000636347364726,
+          "sender_gain_from_deviation": 0.11769485881261721,
+          "receiver_gain_from_deviation": 0.02000636347364726
+        },
+        {
+          "step": 725,
+          "sender_return": 1.9684868565099947,
+          "receiver_return": 0.7283820013326318,
+          "sender_best_response": 2.0888116102920606,
+          "receiver_best_response": 0.7460351298023953,
+          "reliance_gain": 0.22838200133263176,
+          "value_of_information": 0.24603512980239528,
+          "interpretation_loss": 0.017653128469763524,
+          "sender_gain_from_deviation": 0.12032475378206597,
+          "receiver_gain_from_deviation": 0.017653128469763524
+        },
+        {
+          "step": 750,
+          "sender_return": 1.9725955251138345,
+          "receiver_return": 0.7300663752359192,
+          "sender_best_response": 2.09413617107427,
+          "receiver_best_response": 0.7463080143535179,
+          "reliance_gain": 0.23006637523591922,
+          "value_of_information": 0.2463080143535179,
+          "interpretation_loss": 0.016241639117598683,
+          "sender_gain_from_deviation": 0.12154064596043557,
+          "receiver_gain_from_deviation": 0.016241639117598683
+        },
+        {
+          "step": 775,
+          "sender_return": 1.9762713477638072,
+          "receiver_return": 0.7310180484535325,
+          "sender_best_response": 2.098136393113718,
+          "receiver_best_response": 0.7465436272805013,
+          "reliance_gain": 0.23101804845353247,
+          "value_of_information": 0.24654362728050128,
+          "interpretation_loss": 0.015525578826968811,
+          "sender_gain_from_deviation": 0.1218650453499106,
+          "receiver_gain_from_deviation": 0.015525578826968811
+        },
+        {
+          "step": 800,
+          "sender_return": 1.9797089266129626,
+          "receiver_return": 0.7313458516810638,
+          "sender_best_response": 2.101232523938868,
+          "receiver_best_response": 0.7467493865879762,
+          "reliance_gain": 0.2313458516810638,
+          "value_of_information": 0.24674938658797618,
+          "interpretation_loss": 0.015403534906912375,
+          "sender_gain_from_deviation": 0.12152359732590523,
+          "receiver_gain_from_deviation": 0.015403534906912375
+        },
+        {
+          "step": 825,
+          "sender_return": 1.9831317186661972,
+          "receiver_return": 0.7310407272170052,
+          "sender_best_response": 2.1036897363487803,
+          "receiver_best_response": 0.7469308459623688,
+          "reliance_gain": 0.2310407272170052,
+          "value_of_information": 0.2469308459623688,
+          "interpretation_loss": 0.015890118745363613,
+          "sender_gain_from_deviation": 0.12055801768258312,
+          "receiver_gain_from_deviation": 0.015890118745363613
+        },
+        {
+          "step": 850,
+          "sender_return": 1.9868343155801755,
+          "receiver_return": 0.7299602726444387,
+          "sender_best_response": 2.1056804348717404,
+          "receiver_best_response": 0.7470922366860788,
+          "reliance_gain": 0.22996027264443875,
+          "value_of_information": 0.24709223668607883,
+          "interpretation_loss": 0.01713196404164008,
+          "sender_gain_from_deviation": 0.11884611929156486,
+          "receiver_gain_from_deviation": 0.01713196404164008
+        },
+        {
+          "step": 875,
+          "sender_return": 1.9912837808614532,
+          "receiver_return": 0.7277482019941752,
+          "sender_best_response": 2.1073197468422626,
+          "receiver_best_response": 0.7472368381528647,
+          "reliance_gain": 0.22774820199417523,
+          "value_of_information": 0.24723683815286468,
+          "interpretation_loss": 0.019488636158689454,
+          "sender_gain_from_deviation": 0.11603596598080945,
+          "receiver_gain_from_deviation": 0.019488636158689454
+        },
+        {
+          "step": 900,
+          "sender_return": 1.9973465387958365,
+          "receiver_return": 0.7236235564358371,
+          "sender_best_response": 2.108685637967864,
+          "receiver_best_response": 0.7473672326466683,
+          "reliance_gain": 0.2236235564358371,
+          "value_of_information": 0.24736723264666827,
+          "interpretation_loss": 0.023743676210831177,
+          "sender_gain_from_deviation": 0.11133909917202733,
+          "receiver_gain_from_deviation": 0.023743676210831177
+        },
+        {
+          "step": 925,
+          "sender_return": 2.0067672590349606,
+          "receiver_return": 0.7159180404775,
+          "sender_best_response": 2.1098297697829556,
+          "receiver_best_response": 0.7474854826737046,
+          "reliance_gain": 0.21591804047749996,
+          "value_of_information": 0.24748548267370463,
+          "interpretation_loss": 0.031567442196204665,
+          "sender_gain_from_deviation": 0.103062510747995,
+          "receiver_gain_from_deviation": 0.031567442196204665
+        },
+        {
+          "step": 950,
+          "sender_return": 2.022607051299759,
+          "receiver_return": 0.7016579615007712,
+          "sender_best_response": 2.110782134019436,
+          "receiver_best_response": 0.7475932560102087,
+          "reliance_gain": 0.2016579615007712,
+          "value_of_information": 0.24759325601020865,
+          "interpretation_loss": 0.04593529450943745,
+          "sender_gain_from_deviation": 0.088175082719677,
+          "receiver_gain_from_deviation": 0.04593529450943745
+        },
+        {
+          "step": 975,
+          "sender_return": 2.0460099279724564,
+          "receiver_return": 0.6797796674295086,
+          "sender_best_response": 2.1115549404934666,
+          "receiver_best_response": 0.7476919152409827,
+          "reliance_gain": 0.17977966742950857,
+          "value_of_information": 0.24769191524098266,
+          "interpretation_loss": 0.06791224781147409,
+          "sender_gain_from_deviation": 0.06554501252101019,
+          "receiver_gain_from_deviation": 0.06791224781147409
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.06851599560373,
+          "receiver_return": 0.658686423465514,
+          "sender_best_response": 2.112161431665356,
+          "receiver_best_response": 0.7477825853492772,
+          "reliance_gain": 0.15868642346551398,
+          "value_of_information": 0.24778258534927722,
+          "interpretation_loss": 0.08909616188376324,
+          "sender_gain_from_deviation": 0.043645436061626075,
+          "receiver_gain_from_deviation": 0.08909616188376324
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.003879381346837786,
+          0.9961206186531623
+        ],
+        [
+          0.005609906218486008,
+          0.9943900937815139
+        ],
+        [
+          0.7018042162871844,
+          0.2981957837128156
+        ],
+        [
+          0.9956014375982128,
+          0.004398562401787089
+        ],
+        [
+          0.9961201642545562,
+          0.003879835745443772
+        ],
+        [
+          0.9944152488451072,
+          0.005584751154892742
+        ],
+        [
+          0.3194719642535868,
+          0.6805280357464132
+        ],
+        [
+          0.004366980451834924,
+          0.9956330195481651
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.0014225711728454895,
+          0.0012341802569563033,
+          0.0014779093762588057,
+          0.0030324623284937735,
+          0.029752752854159573,
+          0.9443951240503063,
+          0.016286602407900787,
+          0.0023983975530788232
+        ],
+        [
+          0.007550693954596176,
+          0.9734922937318062,
+          0.011930576878582552,
+          0.001839079121869189,
+          0.001086179992219999,
+          0.0009775148902927372,
+          0.0010640996113520144,
+          0.002059561819281044
+        ]
+      ]
+    },
+    {
+      "regime": "mixed",
+      "seed": 1007,
+      "steps": 1000,
+      "learning_rate": 1.0,
+      "benchmarks": {
+        "no_message_receiver": 0.5,
+        "optimal_encoding_receiver": 0.75
+      },
+      "history": [
+        {
+          "step": 0,
+          "sender_return": 1.5005793482908176,
+          "receiver_return": 0.5003581333306703,
+          "sender_best_response": 1.5248720084867895,
+          "receiver_best_response": 0.5104523831055692,
+          "reliance_gain": 0.00035813333067025166,
+          "value_of_information": 0.010452383105569174,
+          "interpretation_loss": 0.010094249774898922,
+          "sender_gain_from_deviation": 0.02429266019597187,
+          "receiver_gain_from_deviation": 0.010094249774898922
+        },
+        {
+          "step": 25,
+          "sender_return": 1.5020247970730116,
+          "receiver_return": 0.5008011769619725,
+          "sender_best_response": 1.529768792011438,
+          "receiver_best_response": 0.5214215868152281,
+          "reliance_gain": 0.0008011769619724607,
+          "value_of_information": 0.0214215868152281,
+          "interpretation_loss": 0.02062040985325564,
+          "sender_gain_from_deviation": 0.027743994938426386,
+          "receiver_gain_from_deviation": 0.02062040985325564
+        },
+        {
+          "step": 50,
+          "sender_return": 1.5047371375644243,
+          "receiver_return": 0.5018734859697572,
+          "sender_best_response": 1.5382976400896968,
+          "receiver_best_response": 0.5347454724294297,
+          "reliance_gain": 0.001873485969757227,
+          "value_of_information": 0.034745472429429713,
+          "interpretation_loss": 0.032871986459672486,
+          "sender_gain_from_deviation": 0.03356050252527254,
+          "receiver_gain_from_deviation": 0.032871986459672486
+        },
+        {
+          "step": 75,
+          "sender_return": 1.5103842495895565,
+          "receiver_return": 0.5043651038705635,
+          "sender_best_response": 1.5572895405310618,
+          "receiver_best_response": 0.5559174234532378,
+          "reliance_gain": 0.004365103870563547,
+          "value_of_information": 0.0559174234532378,
+          "interpretation_loss": 0.051552319582674255,
+          "sender_gain_from_deviation": 0.04690529094150531,
+          "receiver_gain_from_deviation": 0.051552319582674255
+        },
+        {
+          "step": 100,
+          "sender_return": 1.5221463228223966,
+          "receiver_return": 0.5096816196984081,
+          "sender_best_response": 1.5809133179089592,
+          "receiver_best_response": 0.5808018139449214,
+          "reliance_gain": 0.009681619698408084,
+          "value_of_information": 0.08080181394492136,
+          "interpretation_loss": 0.07112019424651328,
+          "sender_gain_from_deviation": 0.05876699508656258,
+          "receiver_gain_from_deviation": 0.07112019424651328
+        },
+        {
+          "step": 125,
+          "sender_return": 1.5441116557098755,
+          "receiver_return": 0.5196007694788914,
+          "sender_best_response": 1.6204690367573722,
+          "receiver_best_response": 0.6075017228009084,
+          "reliance_gain": 0.019600769478891444,
+          "value_of_information": 0.10750172280090842,
+          "interpretation_loss": 0.08790095332201697,
+          "sender_gain_from_deviation": 0.07635738104749668,
+          "receiver_gain_from_deviation": 0.08790095332201697
+        },
+        {
+          "step": 150,
+          "sender_return": 1.5785481086074753,
+          "receiver_return": 0.535240414721446,
+          "sender_best_response": 1.673598050450772,
+          "receiver_best_response": 0.6457291136534322,
+          "reliance_gain": 0.03524041472144601,
+          "value_of_information": 0.14572911365343222,
+          "interpretation_loss": 0.1104886989319862,
+          "sender_gain_from_deviation": 0.09504994184329663,
+          "receiver_gain_from_deviation": 0.1104886989319862
+        },
+        {
+          "step": 175,
+          "sender_return": 1.6269161576357152,
+          "receiver_return": 0.5562866353008864,
+          "sender_best_response": 1.7288924696823724,
+          "receiver_best_response": 0.6746478918389884,
+          "reliance_gain": 0.0562866353008864,
+          "value_of_information": 0.17464789183898843,
+          "interpretation_loss": 0.11836125653810203,
+          "sender_gain_from_deviation": 0.10197631204665725,
+          "receiver_gain_from_deviation": 0.11836125653810203
+        },
+        {
+          "step": 200,
+          "sender_return": 1.695969126105352,
+          "receiver_return": 0.5833015706667533,
+          "sender_best_response": 1.787887049042056,
+          "receiver_best_response": 0.6917032276477975,
+          "reliance_gain": 0.08330157066675326,
+          "value_of_information": 0.19170322764779746,
+          "interpretation_loss": 0.1084016569810442,
+          "sender_gain_from_deviation": 0.09191792293670398,
+          "receiver_gain_from_deviation": 0.1084016569810442
+        },
+        {
+          "step": 225,
+          "sender_return": 1.7749080483532498,
+          "receiver_return": 0.6156132998009495,
+          "sender_best_response": 1.878510692775898,
+          "receiver_best_response": 0.7083238500150864,
+          "reliance_gain": 0.11561329980094948,
+          "value_of_information": 0.20832385001508635,
+          "interpretation_loss": 0.09271055021413688,
+          "sender_gain_from_deviation": 0.10360264442264833,
+          "receiver_gain_from_deviation": 0.09271055021413688
+        },
+        {
+          "step": 250,
+          "sender_return": 1.8446241258916536,
+          "receiver_return": 0.6413102241858264,
+          "sender_best_response": 1.953522265724393,
+          "receiver_best_response": 0.722634126242445,
+          "reliance_gain": 0.1413102241858264,
+          "value_of_information": 0.22263412624244505,
+          "interpretation_loss": 0.08132390205661866,
+          "sender_gain_from_deviation": 0.10889813983273933,
+          "receiver_gain_from_deviation": 0.08132390205661866
+        },
+        {
+          "step": 275,
+          "sender_return": 1.9013920481014368,
+          "receiver_return": 0.6515075111095486,
+          "sender_best_response": 2.003234320866739,
+          "receiver_best_response": 0.7301837774191151,
+          "reliance_gain": 0.15150751110954863,
+          "value_of_information": 0.2301837774191151,
+          "interpretation_loss": 0.07867626630956648,
+          "sender_gain_from_deviation": 0.10184227276530211,
+          "receiver_gain_from_deviation": 0.07867626630956648
+        },
+        {
+          "step": 300,
+          "sender_return": 1.949367940037173,
+          "receiver_return": 0.6471321841718466,
+          "sender_best_response": 2.032881039142158,
+          "receiver_best_response": 0.7346396166605362,
+          "reliance_gain": 0.1471321841718466,
+          "value_of_information": 0.23463961666053623,
+          "interpretation_loss": 0.08750743248868964,
+          "sender_gain_from_deviation": 0.08351309910498506,
+          "receiver_gain_from_deviation": 0.08750743248868964
+        },
+        {
+          "step": 325,
+          "sender_return": 1.988126222137106,
+          "receiver_return": 0.6370620141563271,
+          "sender_best_response": 2.0503458877437675,
+          "receiver_best_response": 0.7375235946026053,
+          "reliance_gain": 0.13706201415632713,
+          "value_of_information": 0.2375235946026053,
+          "interpretation_loss": 0.10046158044627818,
+          "sender_gain_from_deviation": 0.06221966560666137,
+          "receiver_gain_from_deviation": 0.10046158044627818
+        },
+        {
+          "step": 350,
+          "sender_return": 2.0148518498106447,
+          "receiver_return": 0.6297545110770622,
+          "sender_best_response": 2.061052921400161,
+          "receiver_best_response": 0.7395229413728197,
+          "reliance_gain": 0.12975451107706215,
+          "value_of_information": 0.2395229413728197,
+          "interpretation_loss": 0.10976843029575756,
+          "sender_gain_from_deviation": 0.046201071589516474,
+          "receiver_gain_from_deviation": 0.10976843029575756
+        },
+        {
+          "step": 375,
+          "sender_return": 2.0320482515386575,
+          "receiver_return": 0.6261307903410002,
+          "sender_best_response": 2.067995898721114,
+          "receiver_best_response": 0.7409826400098672,
+          "reliance_gain": 0.12613079034100017,
+          "value_of_information": 0.24098264000986724,
+          "interpretation_loss": 0.11485184966886708,
+          "sender_gain_from_deviation": 0.035947647182456244,
+          "receiver_gain_from_deviation": 0.11485184966886708
+        },
+        {
+          "step": 400,
+          "sender_return": 2.0433635560422023,
+          "receiver_return": 0.6246366993940765,
+          "sender_best_response": 2.0726647999414864,
+          "receiver_best_response": 0.7420915110662509,
+          "reliance_gain": 0.12463669939407651,
+          "value_of_information": 0.24209151106625093,
+          "interpretation_loss": 0.11745481167217442,
+          "sender_gain_from_deviation": 0.029301243899284124,
+          "receiver_gain_from_deviation": 0.11745481167217442
+        },
+        {
+          "step": 425,
+          "sender_return": 2.0510637099825817,
+          "receiver_return": 0.6242358288255053,
+          "sender_best_response": 2.0758013106268027,
+          "receiver_best_response": 0.742960352890961,
+          "reliance_gain": 0.12423582882550532,
+          "value_of_information": 0.24296035289096096,
+          "interpretation_loss": 0.11872452406545564,
+          "sender_gain_from_deviation": 0.024737600644221036,
+          "receiver_gain_from_deviation": 0.11872452406545564
+        },
+        {
+          "step": 450,
+          "sender_return": 2.056349577654729,
+          "receiver_return": 0.6244504126327335,
+          "sender_best_response": 2.077777551985576,
+          "receiver_best_response": 0.7436580046081077,
+          "reliance_gain": 0.12445041263273349,
+          "value_of_information": 0.24365800460810771,
+          "interpretation_loss": 0.11920759197537423,
+          "sender_gain_from_deviation": 0.0214279743308472,
+          "receiver_gain_from_deviation": 0.11920759197537423
+        },
+        {
+          "step": 475,
+          "sender_return": 2.0598317439102574,
+          "receiver_return": 0.6251020424313232,
+          "sender_best_response": 2.0787536468983583,
+          "receiver_best_response": 0.7442292626896578,
+          "reliance_gain": 0.12510204243132317,
+          "value_of_information": 0.24422926268965783,
+          "interpretation_loss": 0.11912722025833467,
+          "sender_gain_from_deviation": 0.018921902988100925,
+          "receiver_gain_from_deviation": 0.11912722025833467
+        },
+        {
+          "step": 500,
+          "sender_return": 2.0617685830033436,
+          "receiver_return": 0.6261891813493601,
+          "sender_best_response": 2.0787307545472475,
+          "receiver_best_response": 0.7447043507268303,
+          "reliance_gain": 0.12618918134936008,
+          "value_of_information": 0.24470435072683028,
+          "interpretation_loss": 0.1185151693774702,
+          "sender_gain_from_deviation": 0.016962171543903892,
+          "receiver_gain_from_deviation": 0.1185151693774702
+        },
+        {
+          "step": 525,
+          "sender_return": 2.0621479715736313,
+          "receiver_return": 0.6278734632246399,
+          "sender_best_response": 2.077543162617405,
+          "receiver_best_response": 0.7451041721810097,
+          "reliance_gain": 0.12787346322463988,
+          "value_of_information": 0.24510417218100966,
+          "interpretation_loss": 0.11723070895636978,
+          "sender_gain_from_deviation": 0.015395191043773515,
+          "receiver_gain_from_deviation": 0.11723070895636978
+        },
+        {
+          "step": 550,
+          "sender_return": 2.060676886505029,
+          "receiver_return": 0.6305626552993298,
+          "sender_best_response": 2.074805034785851,
+          "receiver_best_response": 0.7454432922995259,
+          "reliance_gain": 0.13056265529932976,
+          "value_of_information": 0.24544329229952588,
+          "interpretation_loss": 0.11488063700019613,
+          "sender_gain_from_deviation": 0.014128148280822206,
+          "receiver_gain_from_deviation": 0.11488063700019613
+        },
+        {
+          "step": 575,
+          "sender_return": 2.056782448429621,
+          "receiver_return": 0.6350971163067413,
+          "sender_best_response": 2.069889832809785,
+          "receiver_best_response": 0.7457315947619754,
+          "reliance_gain": 0.13509711630674126,
+          "value_of_information": 0.24573159476197537,
+          "interpretation_loss": 0.11063447845523411,
+          "sender_gain_from_deviation": 0.0131073843801639,
+          "receiver_gain_from_deviation": 0.11063447845523411
+        },
+        {
+          "step": 600,
+          "sender_return": 2.050138796287605,
+          "receiver_return": 0.6427283353084765,
+          "sender_best_response": 2.0624326096134924,
+          "receiver_best_response": 0.7459753154520992,
+          "reliance_gain": 0.1427283353084765,
+          "value_of_information": 0.24597531545209916,
+          "interpretation_loss": 0.10324698014362266,
+          "sender_gain_from_deviation": 0.012293813325887193,
+          "receiver_gain_from_deviation": 0.10324698014362266
+        },
+        {
+          "step": 625,
+          "sender_return": 2.0425987895352242,
+          "receiver_return": 0.653343080189817,
+          "sender_best_response": 2.0541964873713474,
+          "receiver_best_response": 0.7461789775495541,
+          "reliance_gain": 0.15334308018981702,
+          "value_of_information": 0.2461789775495541,
+          "interpretation_loss": 0.09283589735973707,
+          "sender_gain_from_deviation": 0.011597697836123189,
+          "receiver_gain_from_deviation": 0.09283589735973707
+        },
+        {
+          "step": 650,
+          "sender_return": 2.0377932684636866,
+          "receiver_return": 0.6633178687421979,
+          "sender_best_response": 2.048671484979791,
+          "receiver_best_response": 0.7463492701770821,
+          "reliance_gain": 0.1633178687421979,
+          "value_of_information": 0.24634927017708208,
+          "interpretation_loss": 0.08303140143488419,
+          "sender_gain_from_deviation": 0.010878216516104544,
+          "receiver_gain_from_deviation": 0.08303140143488419
+        },
+        {
+          "step": 675,
+          "sender_return": 2.036119472618911,
+          "receiver_return": 0.6700911042805683,
+          "sender_best_response": 2.0462402457564006,
+          "receiver_best_response": 0.7464951625697531,
+          "reliance_gain": 0.17009110428056828,
+          "value_of_information": 0.24649516256975312,
+          "interpretation_loss": 0.07640405828918484,
+          "sender_gain_from_deviation": 0.010120773137489714,
+          "receiver_gain_from_deviation": 0.07640405828918484
+        },
+        {
+          "step": 700,
+          "sender_return": 2.0359440025255964,
+          "receiver_return": 0.6742805211396345,
+          "sender_best_response": 2.0453396237949915,
+          "receiver_best_response": 0.7466237234146501,
+          "reliance_gain": 0.17428052113963455,
+          "value_of_information": 0.2466237234146501,
+          "interpretation_loss": 0.07234320227501556,
+          "sender_gain_from_deviation": 0.009395621269395082,
+          "receiver_gain_from_deviation": 0.07234320227501556
+        },
+        {
+          "step": 725,
+          "sender_return": 2.036244543162639,
+          "receiver_return": 0.6769831808796755,
+          "sender_best_response": 2.044985617196831,
+          "receiver_best_response": 0.7467392098093548,
+          "reliance_gain": 0.17698318087967546,
+          "value_of_information": 0.24673920980935482,
+          "interpretation_loss": 0.06975602892967936,
+          "sender_gain_from_deviation": 0.00874107403419222,
+          "receiver_gain_from_deviation": 0.06975602892967936
+        },
+        {
+          "step": 750,
+          "sender_return": 2.0366095016289956,
+          "receiver_return": 0.678870968789708,
+          "sender_best_response": 2.0447722552536085,
+          "receiver_best_response": 0.7468441837674693,
+          "reliance_gain": 0.17887096878970798,
+          "value_of_information": 0.2468441837674693,
+          "interpretation_loss": 0.06797321497776132,
+          "sender_gain_from_deviation": 0.00816275362461294,
+          "receiver_gain_from_deviation": 0.06797321497776132
+        },
+        {
+          "step": 775,
+          "sender_return": 2.036879084673671,
+          "receiver_return": 0.6803047446126543,
+          "sender_best_response": 2.0445326693822494,
+          "receiver_best_response": 0.7469403272597834,
+          "reliance_gain": 0.18030474461265433,
+          "value_of_information": 0.24694032725978343,
+          "interpretation_loss": 0.0666355826471291,
+          "sender_gain_from_deviation": 0.007653584708578354,
+          "receiver_gain_from_deviation": 0.0666355826471291
+        },
+        {
+          "step": 800,
+          "sender_return": 2.036979890334039,
+          "receiver_return": 0.6814873531249985,
+          "sender_best_response": 2.0441833466426376,
+          "receiver_best_response": 0.7470288339184817,
+          "reliance_gain": 0.18148735312499853,
+          "value_of_information": 0.24702883391848174,
+          "interpretation_loss": 0.06554148079348321,
+          "sender_gain_from_deviation": 0.007203456308598533,
+          "receiver_gain_from_deviation": 0.06554148079348321
+        },
+        {
+          "step": 825,
+          "sender_return": 2.036861083084789,
+          "receiver_return": 0.6825473600729725,
+          "sender_best_response": 2.0436635892914254,
+          "receiver_best_response": 0.7471363929768684,
+          "reliance_gain": 0.18254736007297245,
+          "value_of_information": 0.2471363929768684,
+          "interpretation_loss": 0.06458903290389595,
+          "sender_gain_from_deviation": 0.006802506206636583,
+          "receiver_gain_from_deviation": 0.06458903290389595
+        },
+        {
+          "step": 850,
+          "sender_return": 2.0364654978644277,
+          "receiver_return": 0.6835834409944321,
+          "sender_best_response": 2.0429074170293413,
+          "receiver_best_response": 0.7472896603519064,
+          "reliance_gain": 0.18358344099443213,
+          "value_of_information": 0.24728966035190636,
+          "interpretation_loss": 0.06370621935747423,
+          "sender_gain_from_deviation": 0.0064419191649136565,
+          "receiver_gain_from_deviation": 0.06370621935747423
+        },
+        {
+          "step": 875,
+          "sender_return": 2.03570874955734,
+          "receiver_return": 0.684693754518521,
+          "sender_best_response": 2.0418225651046513,
+          "receiver_best_response": 0.7474265290320401,
+          "reliance_gain": 0.184693754518521,
+          "value_of_information": 0.2474265290320401,
+          "interpretation_loss": 0.06273277451351911,
+          "sender_gain_from_deviation": 0.006113815547311496,
+          "receiver_gain_from_deviation": 0.06273277451351911
+        },
+        {
+          "step": 900,
+          "sender_return": 2.0344526699083647,
+          "receiver_return": 0.6860062591801966,
+          "sender_best_response": 2.040263394080422,
+          "receiver_best_response": 0.7475496616797199,
+          "reliance_gain": 0.18600625918019664,
+          "value_of_information": 0.24754966167971992,
+          "interpretation_loss": 0.06154340249952328,
+          "sender_gain_from_deviation": 0.005810724172057302,
+          "receiver_gain_from_deviation": 0.06154340249952328
+        },
+        {
+          "step": 925,
+          "sender_return": 2.032459973338736,
+          "receiver_return": 0.6877274216284089,
+          "sender_best_response": 2.0379846204403202,
+          "receiver_best_response": 0.747661213596071,
+          "reliance_gain": 0.18772742162840894,
+          "value_of_information": 0.24766121359607096,
+          "interpretation_loss": 0.05993379196766202,
+          "sender_gain_from_deviation": 0.005524647101584179,
+          "receiver_gain_from_deviation": 0.05993379196766202
+        },
+        {
+          "step": 950,
+          "sender_return": 2.0293139606145782,
+          "receiver_return": 0.6902399920259624,
+          "sender_best_response": 2.034559353791815,
+          "receiver_best_response": 0.7477629841110685,
+          "reliance_gain": 0.19023999202596242,
+          "value_of_information": 0.24776298411106845,
+          "interpretation_loss": 0.05752299208510603,
+          "sender_gain_from_deviation": 0.0052453931772369344,
+          "receiver_gain_from_deviation": 0.05752299208510603
+        },
+        {
+          "step": 975,
+          "sender_return": 2.0243168443884265,
+          "receiver_return": 0.6942944714504785,
+          "sender_best_response": 2.0292746313131613,
+          "receiver_best_response": 0.7478565564959434,
+          "reliance_gain": 0.1942944714504785,
+          "value_of_information": 0.2478565564959434,
+          "interpretation_loss": 0.05356208504546489,
+          "sender_gain_from_deviation": 0.004957786924734808,
+          "receiver_gain_from_deviation": 0.05356208504546489
+        },
+        {
+          "step": 1000,
+          "sender_return": 2.016667013055422,
+          "receiver_return": 0.7011691468637087,
+          "sender_best_response": 2.0275420931721553,
+          "receiver_best_response": 0.747943433552519,
+          "reliance_gain": 0.20116914686370868,
+          "value_of_information": 0.24794343355251902,
+          "interpretation_loss": 0.04677428668881034,
+          "sender_gain_from_deviation": 0.010875080116733216,
+          "receiver_gain_from_deviation": 0.04677428668881034
+        }
+      ],
+      "sender_bit_probabilities": [
+        [
+          0.0030132527760537648,
+          0.9969867472239462
+        ],
+        [
+          0.003910544152291611,
+          0.9960894558477084
+        ],
+        [
+          0.00899544940639877,
+          0.9910045505936012
+        ],
+        [
+          0.9934536456530427,
+          0.0065463543469572475
+        ],
+        [
+          0.9969961534094773,
+          0.0030038465905225823
+        ],
+        [
+          0.9960797132969865,
+          0.0039202867030133925
+        ],
+        [
+          0.9910700539586326,
+          0.008929946041367327
+        ],
+        [
+          0.006493679224279387,
+          0.9935063207757207
+        ]
+      ],
+      "receiver_action_probabilities": [
+        [
+          0.005843045506355994,
+          0.004277967120824066,
+          0.0047888589217215125,
+          0.008050068849516845,
+          0.019519637557247536,
+          0.33176505215270996,
+          0.6152225207031599,
+          0.010532849188464317
+        ],
+        [
+          0.0037472941012465914,
+          0.9719377321037769,
+          0.01800808501544831,
+          0.001975411954957671,
+          0.0011072944725220317,
+          0.0008586647270916857,
+          0.000916292799165406,
+          0.0014492248257911777
+        ]
+      ]
+    }
+  ]
+}

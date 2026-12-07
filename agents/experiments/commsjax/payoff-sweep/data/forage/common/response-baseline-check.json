@@ -1,0 +1,139 @@
+{
+  "config": {
+    "total_steps": 524288,
+    "num_envs": 128,
+    "num_steps": 64,
+    "lr": 0.0003,
+    "update_epochs": 4,
+    "num_minibatches": 8,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "reward_scale": 0.1,
+    "height": 10,
+    "width": 10,
+    "apple_prob": 0.2,
+    "view_radius": 3,
+    "eat_radius": 1,
+    "max_steps": 50,
+    "no_comm": false,
+    "hide_other": false,
+    "num_agents": 2,
+    "vocab": 2,
+    "slow_every": 1,
+    "apple_spread": 0.0,
+    "no_wrap": true,
+    "hide_apples": false,
+    "pos_onehot": false,
+    "payoff_mode": "common",
+    "lstm": true,
+    "hidden": 128,
+    "separate": true,
+    "no_stagger": false,
+    "eval_episodes": 8,
+    "checkpoints": 0,
+    "print_every": 0
+  },
+  "restarts": 2,
+  "rows": [
+    {
+      "player": 0,
+      "seed_index": 0,
+      "env_steps": 0,
+      "observed": 12.3232421875,
+      "masked_checkpoint_payoff": 12.3232421875,
+      "mask_effect": 0.0
+    },
+    {
+      "player": 0,
+      "seed_index": 0,
+      "env_steps": 4194304,
+      "observed": 20.076171875,
+      "masked_checkpoint_payoff": 20.072265625,
+      "mask_effect": 0.00390625
+    },
+    {
+      "player": 0,
+      "seed_index": 0,
+      "env_steps": 8388608,
+      "observed": 19.9599609375,
+      "masked_checkpoint_payoff": 19.9580078125,
+      "mask_effect": 0.001953125
+    },
+    {
+      "player": 0,
+      "seed_index": 1,
+      "env_steps": 0,
+      "observed": 12.375,
+      "masked_checkpoint_payoff": 12.375,
+      "mask_effect": 0.0
+    },
+    {
+      "player": 0,
+      "seed_index": 1,
+      "env_steps": 4194304,
+      "observed": 19.958984375,
+      "masked_checkpoint_payoff": 19.962890625,
+      "mask_effect": -0.00390625
+    },
+    {
+      "player": 0,
+      "seed_index": 1,
+      "env_steps": 8388608,
+      "observed": 19.822265625,
+      "masked_checkpoint_payoff": 19.8193359375,
+      "mask_effect": 0.0029296875
+    },
+    {
+      "player": 1,
+      "seed_index": 0,
+      "env_steps": 0,
+      "observed": 12.3232421875,
+      "masked_checkpoint_payoff": 12.3251953125,
+      "mask_effect": -0.001953125
+    },
+    {
+      "player": 1,
+      "seed_index": 0,
+      "env_steps": 4194304,
+      "observed": 20.076171875,
+      "masked_checkpoint_payoff": 20.0703125,
+      "mask_effect": 0.005859375
+    },
+    {
+      "player": 1,
+      "seed_index": 0,
+      "env_steps": 8388608,
+      "observed": 19.9599609375,
+      "masked_checkpoint_payoff": 19.9560546875,
+      "mask_effect": 0.00390625
+    },
+    {
+      "player": 1,
+      "seed_index": 1,
+      "env_steps": 0,
+      "observed": 12.375,
+      "masked_checkpoint_payoff": 12.375,
+      "mask_effect": 0.0
+    },
+    {
+      "player": 1,
+      "seed_index": 1,
+      "env_steps": 4194304,
+      "observed": 19.958984375,
+      "masked_checkpoint_payoff": 19.962890625,
+      "mask_effect": -0.00390625
+    },
+    {
+      "player": 1,
+      "seed_index": 1,
+      "env_steps": 8388608,
+      "observed": 19.822265625,
+      "masked_checkpoint_payoff": 19.81640625,
+      "mask_effect": 0.005859375
+    }
+  ]
+}

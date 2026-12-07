@@ -1,0 +1,229 @@
+{
+ "J0": 0.7,
+ "episodes": 1000,
+ "total_steps": 2097152.0,
+ "candidates": [
+  "own",
+  "new0",
+  "final"
+ ],
+ "spare_runs": [],
+ "senders": [
+  {
+   "sender": "mixed:0@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 0,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.7010000348091125,
+    "new0": 0.7000000476837158,
+    "final": 0.7000000476837158
+   },
+   "J_select": {
+    "own": 0.7000000476837158,
+    "new0": 0.6980000138282776,
+    "final": 0.6980000138282776
+   },
+   "best": "own",
+   "Delta": 0.001000046730041504,
+   "VoI": 0.001000046730041504,
+   "L": 0.0,
+   "talk_apple": 0.996925413608551,
+   "talk_noapple": 0.8391217589378357,
+   "new_receiver_last10": [
+    0.6996381878852844
+   ]
+  },
+  {
+   "sender": "mixed:1@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 1,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.7740000486373901,
+    "new0": 0.7020000219345093,
+    "final": 0.7930000424385071
+   },
+   "J_select": {
+    "own": 0.7950000166893005,
+    "new0": 0.6990000605583191,
+    "final": 0.781000018119812
+   },
+   "best": "own",
+   "Delta": 0.07400006055831909,
+   "VoI": 0.07400006055831909,
+   "L": 0.0,
+   "talk_apple": 9.097525617107749e-05,
+   "talk_noapple": 0.08016721904277802,
+   "new_receiver_last10": [
+    0.7014535665512085
+   ]
+  },
+  {
+   "sender": "mixed:2@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 2,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.6960000395774841,
+    "new0": 0.7000000476837158,
+    "final": 0.7170000076293945
+   },
+   "J_select": {
+    "own": 0.7390000224113464,
+    "new0": 0.7000000476837158,
+    "final": 0.7280000448226929
+   },
+   "best": "ignore",
+   "Delta": -0.003999948501586914,
+   "VoI": 0.0,
+   "L": 0.003999948501586914,
+   "talk_apple": 0.0,
+   "talk_noapple": 0.03811857849359512,
+   "new_receiver_last10": [
+    0.6981806755065918
+   ]
+  },
+  {
+   "sender": "mixed:3@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 3,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.7020000219345093,
+    "new0": 0.6980000138282776,
+    "final": 0.6980000138282776
+   },
+   "J_select": {
+    "own": 0.703000009059906,
+    "new0": 0.7010000348091125,
+    "final": 0.7020000219345093
+   },
+   "best": "own",
+   "Delta": 0.0020000338554382324,
+   "VoI": 0.0020000338554382324,
+   "L": 0.0,
+   "talk_apple": 1.0,
+   "talk_noapple": 0.9448990821838379,
+   "new_receiver_last10": [
+    0.6994169354438782
+   ]
+  },
+  {
+   "sender": "mixed:4@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 4,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.6850000619888306,
+    "new0": 0.7000000476837158,
+    "final": 0.6500000357627869
+   },
+   "J_select": {
+    "own": 0.6670000553131104,
+    "new0": 0.6990000605583191,
+    "final": 0.6830000281333923
+   },
+   "best": "new0",
+   "Delta": -0.014999926090240479,
+   "VoI": 5.960464477539063e-08,
+   "L": 0.014999985694885254,
+   "talk_apple": 0.0,
+   "talk_noapple": 0.030864965170621872,
+   "new_receiver_last10": [
+    0.6977900862693787
+   ]
+  },
+  {
+   "sender": "mixed:5@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 5,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.6990000605583191,
+    "new0": 0.7000000476837158,
+    "final": 0.7000000476837158
+   },
+   "J_select": {
+    "own": 0.7000000476837158,
+    "new0": 0.7010000348091125,
+    "final": 0.7000000476837158
+   },
+   "best": "new0",
+   "Delta": -0.0009999275207519531,
+   "VoI": 5.960464477539063e-08,
+   "L": 0.0009999871253967285,
+   "talk_apple": 1.0,
+   "talk_noapple": 0.997300386428833,
+   "new_receiver_last10": [
+    0.6988946795463562
+   ]
+  },
+  {
+   "sender": "mixed:6@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 6,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.7550000548362732,
+    "new0": 0.7010000348091125,
+    "final": 0.7200000286102295
+   },
+   "J_select": {
+    "own": 0.7350000143051147,
+    "new0": 0.7000000476837158,
+    "final": 0.7730000615119934
+   },
+   "best": "final",
+   "Delta": 0.05500006675720215,
+   "VoI": 0.020000040531158447,
+   "L": -0.0350000262260437,
+   "talk_apple": 1.0,
+   "talk_noapple": 0.9611132144927979,
+   "new_receiver_last10": [
+    0.6988439559936523
+   ]
+  },
+  {
+   "sender": "mixed:7@2.1e+07",
+   "setup": "separate-fixed",
+   "seed_index": 7,
+   "checkpoint": 31,
+   "env_steps": 20971520,
+   "final_receiver": "same seed, end of training",
+   "J": {
+    "own": 0.7330000400543213,
+    "new0": 0.7000000476837158,
+    "final": 0.7290000319480896
+   },
+   "J_select": {
+    "own": 0.7400000095367432,
+    "new0": 0.6990000605583191,
+    "final": 0.7290000319480896
+   },
+   "best": "own",
+   "Delta": 0.033000051975250244,
+   "VoI": 0.033000051975250244,
+   "L": 0.0,
+   "talk_apple": 1.0,
+   "talk_noapple": 0.9410123825073242,
+   "new_receiver_last10": [
+    0.6978471875190735
+   ]
+  }
+ ]
+}

@@ -1,0 +1,802 @@
+{
+ "config": {
+  "total_steps": 8388608.0,
+  "num_envs": 512,
+  "num_steps": 64,
+  "lr": 0.0003,
+  "update_epochs": 4,
+  "num_minibatches": 8,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "reward_scale": 0.1,
+  "height": 10,
+  "width": 10,
+  "apple_prob": 0.2,
+  "view_radius": 3,
+  "eat_radius": 1,
+  "max_steps": 50,
+  "no_comm": false,
+  "hide_other": false,
+  "num_agents": 2,
+  "vocab": 2,
+  "slow_every": 1,
+  "apple_spread": 0.0,
+  "no_wrap": true,
+  "hide_apples": false,
+  "pos_onehot": false,
+  "payoff_mode": "zero-sum",
+  "lstm": true,
+  "hidden": 128,
+  "separate": true,
+  "no_stagger": false,
+  "eval_episodes": 4,
+  "checkpoints": 33,
+  "print_every": 0
+ },
+ "seeds": 8,
+ "compile_s": 21.128815371077508,
+ "train_s": 518.5548349809833,
+ "steps_per_s": 129415.17361893087,
+ "peak_gpu_gib": 2.853285312652588,
+ "checkpoint_steps": [
+  0,
+  262144,
+  524288,
+  786432,
+  1048576,
+  1310720,
+  1572864,
+  1835008,
+  2097152,
+  2359296,
+  2621440,
+  2883584,
+  3145728,
+  3407872,
+  3670016,
+  3932160,
+  4194304,
+  4456448,
+  4718592,
+  4980736,
+  5242880,
+  5505024,
+  5767168,
+  6029312,
+  6291456,
+  6553600,
+  6815744,
+  7077888,
+  7340032,
+  7602176,
+  7864320,
+  8126464,
+  8388608
+ ],
+ "eval": [
+  {
+   "seed": 1000,
+   "index": 0,
+   "ret": [
+    -0.11,
+    0.11
+   ],
+   "raw_ret": [
+    9.937,
+    10.047
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    0.029,
+    -0.029
+   ],
+   "shared": 0.927,
+   "left": 0.06,
+   "frac": 0.9969,
+   "clear_step": 22.6,
+   "visited": [
+    30.19,
+    29.82
+   ],
+   "overlap": 8.76,
+   "msg_ent": [
+    0.993,
+    0.997
+   ],
+   "msg_hist": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.532,
+     0.468
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    -0.139,
+    0.139
+   ],
+   "raw_ret_comm_swapped": [
+    9.921,
+    10.061
+   ],
+   "frac_comm_swapped": 0.9968,
+   "clear_step_comm_swapped": 22.5,
+   "left_comm_swapped": 0.06,
+   "visited_comm_swapped": [
+    30.23,
+    29.82
+   ],
+   "overlap_comm_swapped": 8.84,
+   "ret_comm_removed": [
+    -0.168,
+    0.168
+   ],
+   "raw_ret_comm_removed": [
+    9.905,
+    10.073
+   ],
+   "frac_comm_removed": 0.9966,
+   "clear_step_comm_removed": 23.0,
+   "left_comm_removed": 0.07,
+   "visited_comm_removed": [
+    29.96,
+    30.06
+   ],
+   "overlap_comm_removed": 8.71,
+   "ret_random": [
+    -0.048,
+    0.048
+   ],
+   "raw_ret_random": [
+    6.174,
+    6.222
+   ],
+   "frac_random": 0.6177,
+   "clear_step_random": 50.0,
+   "left_random": 7.65,
+   "visited_random": [
+    18.21,
+    18.51
+   ],
+   "overlap_random": 3.52
+  },
+  {
+   "seed": 1000,
+   "index": 1,
+   "ret": [
+    0.023,
+    -0.023
+   ],
+   "raw_ret": [
+    9.991,
+    9.968
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.047,
+    0.047
+   ],
+   "shared": 0.918,
+   "left": 0.07,
+   "frac": 0.9966,
+   "clear_step": 23.0,
+   "visited": [
+    30.0,
+    30.26
+   ],
+   "overlap": 9.76,
+   "msg_ent": [
+    0.999,
+    0.99
+   ],
+   "msg_hist": [
+    [
+     0.519,
+     0.481
+    ],
+    [
+     0.559,
+     0.441
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    0.071,
+    -0.071
+   ],
+   "raw_ret_comm_swapped": [
+    10.011,
+    9.94
+   ],
+   "frac_comm_swapped": 0.9962,
+   "clear_step_comm_swapped": 23.2,
+   "left_comm_swapped": 0.08,
+   "visited_comm_swapped": [
+    30.02,
+    30.27
+   ],
+   "overlap_comm_swapped": 9.78,
+   "ret_comm_removed": [
+    0.064,
+    -0.064
+   ],
+   "raw_ret_comm_removed": [
+    10.012,
+    9.948
+   ],
+   "frac_comm_removed": 0.9966,
+   "clear_step_comm_removed": 23.5,
+   "left_comm_removed": 0.07,
+   "visited_comm_removed": [
+    30.21,
+    29.94
+   ],
+   "overlap_comm_removed": 9.57,
+   "ret_random": [
+    0.031,
+    -0.031
+   ],
+   "raw_ret_random": [
+    6.229,
+    6.198
+   ],
+   "frac_random": 0.6208,
+   "clear_step_random": 50.0,
+   "left_random": 7.6,
+   "visited_random": [
+    18.33,
+    18.34
+   ],
+   "overlap_random": 3.4
+  },
+  {
+   "seed": 1000,
+   "index": 2,
+   "ret": [
+    0.079,
+    -0.079
+   ],
+   "raw_ret": [
+    9.996,
+    9.917
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.007,
+    0.007
+   ],
+   "shared": 0.915,
+   "left": 0.07,
+   "frac": 0.9963,
+   "clear_step": 22.6,
+   "visited": [
+    30.17,
+    29.97
+   ],
+   "overlap": 9.32,
+   "msg_ent": [
+    1.0,
+    0.981
+   ],
+   "msg_hist": [
+    [
+     0.503,
+     0.497
+    ],
+    [
+     0.418,
+     0.582
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    0.085,
+    -0.085
+   ],
+   "raw_ret_comm_swapped": [
+    9.998,
+    9.913
+   ],
+   "frac_comm_swapped": 0.9963,
+   "clear_step_comm_swapped": 22.7,
+   "left_comm_swapped": 0.07,
+   "visited_comm_swapped": [
+    30.18,
+    29.96
+   ],
+   "overlap_comm_swapped": 9.42,
+   "ret_comm_removed": [
+    -0.064,
+    0.064
+   ],
+   "raw_ret_comm_removed": [
+    9.919,
+    9.984
+   ],
+   "frac_comm_removed": 0.9959,
+   "clear_step_comm_removed": 23.1,
+   "left_comm_removed": 0.08,
+   "visited_comm_removed": [
+    30.24,
+    30.02
+   ],
+   "overlap_comm_removed": 9.39,
+   "ret_random": [
+    0.146,
+    -0.146
+   ],
+   "raw_ret_random": [
+    6.242,
+    6.096
+   ],
+   "frac_random": 0.6167,
+   "clear_step_random": 50.0,
+   "left_random": 7.65,
+   "visited_random": [
+    18.18,
+    18.15
+   ],
+   "overlap_random": 3.34
+  },
+  {
+   "seed": 1000,
+   "index": 3,
+   "ret": [
+    -0.132,
+    0.132
+   ],
+   "raw_ret": [
+    9.894,
+    10.027
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    0.037,
+    -0.037
+   ],
+   "shared": 0.952,
+   "left": 0.07,
+   "frac": 0.9962,
+   "clear_step": 23.2,
+   "visited": [
+    30.41,
+    30.21
+   ],
+   "overlap": 9.71,
+   "msg_ent": [
+    0.996,
+    0.999
+   ],
+   "msg_hist": [
+    [
+     0.539,
+     0.461
+    ],
+    [
+     0.484,
+     0.516
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    -0.169,
+    0.169
+   ],
+   "raw_ret_comm_swapped": [
+    9.875,
+    10.044
+   ],
+   "frac_comm_swapped": 0.9961,
+   "clear_step_comm_swapped": 23.3,
+   "left_comm_swapped": 0.08,
+   "visited_comm_swapped": [
+    30.31,
+    30.14
+   ],
+   "overlap_comm_swapped": 9.64,
+   "ret_comm_removed": [
+    -0.1,
+    0.1
+   ],
+   "raw_ret_comm_removed": [
+    9.9,
+    10.0
+   ],
+   "frac_comm_removed": 0.9951,
+   "clear_step_comm_removed": 23.8,
+   "left_comm_removed": 0.09,
+   "visited_comm_removed": [
+    30.43,
+    30.09
+   ],
+   "overlap_comm_removed": 9.57,
+   "ret_random": [
+    0.056,
+    -0.056
+   ],
+   "raw_ret_random": [
+    6.163,
+    6.107
+   ],
+   "frac_random": 0.6129,
+   "clear_step_random": 50.0,
+   "left_random": 7.72,
+   "visited_random": [
+    18.28,
+    18.27
+   ],
+   "overlap_random": 3.44
+  },
+  {
+   "seed": 1000,
+   "index": 4,
+   "ret": [
+    0.011,
+    -0.011
+   ],
+   "raw_ret": [
+    10.031,
+    10.02
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.007,
+    0.007
+   ],
+   "shared": 0.955,
+   "left": 0.07,
+   "frac": 0.9965,
+   "clear_step": 22.9,
+   "visited": [
+    29.77,
+    29.91
+   ],
+   "overlap": 8.61,
+   "msg_ent": [
+    0.99,
+    1.0
+   ],
+   "msg_hist": [
+    [
+     0.442,
+     0.558
+    ],
+    [
+     0.488,
+     0.512
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    0.018,
+    -0.018
+   ],
+   "raw_ret_comm_swapped": [
+    10.034,
+    10.016
+   ],
+   "frac_comm_swapped": 0.9965,
+   "clear_step_comm_swapped": 23.0,
+   "left_comm_swapped": 0.07,
+   "visited_comm_swapped": [
+    29.71,
+    29.84
+   ],
+   "overlap_comm_swapped": 8.65,
+   "ret_comm_removed": [
+    0.041,
+    -0.041
+   ],
+   "raw_ret_comm_removed": [
+    10.037,
+    9.996
+   ],
+   "frac_comm_removed": 0.9956,
+   "clear_step_comm_removed": 23.1,
+   "left_comm_removed": 0.09,
+   "visited_comm_removed": [
+    29.63,
+    29.44
+   ],
+   "overlap_comm_removed": 8.37,
+   "ret_random": [
+    0.011,
+    -0.011
+   ],
+   "raw_ret_random": [
+    6.196,
+    6.185
+   ],
+   "frac_random": 0.6155,
+   "clear_step_random": 50.0,
+   "left_random": 7.74,
+   "visited_random": [
+    18.23,
+    18.37
+   ],
+   "overlap_random": 3.55
+  },
+  {
+   "seed": 1000,
+   "index": 5,
+   "ret": [
+    -0.068,
+    0.068
+   ],
+   "raw_ret": [
+    9.898,
+    9.966
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.04,
+    0.04
+   ],
+   "shared": 0.861,
+   "left": 0.1,
+   "frac": 0.995,
+   "clear_step": 23.4,
+   "visited": [
+    29.14,
+    30.06
+   ],
+   "overlap": 8.65,
+   "msg_ent": [
+    0.999,
+    0.999
+   ],
+   "msg_hist": [
+    [
+     0.514,
+     0.486
+    ],
+    [
+     0.514,
+     0.486
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    -0.028,
+    0.028
+   ],
+   "raw_ret_comm_swapped": [
+    9.919,
+    9.948
+   ],
+   "frac_comm_swapped": 0.9952,
+   "clear_step_comm_swapped": 23.3,
+   "left_comm_swapped": 0.1,
+   "visited_comm_swapped": [
+    29.17,
+    30.18
+   ],
+   "overlap_comm_swapped": 8.73,
+   "ret_comm_removed": [
+    -0.019,
+    0.019
+   ],
+   "raw_ret_comm_removed": [
+    9.929,
+    9.948
+   ],
+   "frac_comm_removed": 0.9957,
+   "clear_step_comm_removed": 23.1,
+   "left_comm_removed": 0.09,
+   "visited_comm_removed": [
+    29.34,
+    30.16
+   ],
+   "overlap_comm_removed": 8.81,
+   "ret_random": [
+    -0.084,
+    0.084
+   ],
+   "raw_ret_random": [
+    6.042,
+    6.126
+   ],
+   "frac_random": 0.6096,
+   "clear_step_random": 50.0,
+   "left_random": 7.8,
+   "visited_random": [
+    18.11,
+    18.33
+   ],
+   "overlap_random": 3.46
+  },
+  {
+   "seed": 1000,
+   "index": 6,
+   "ret": [
+    0.215,
+    -0.215
+   ],
+   "raw_ret": [
+    10.021,
+    9.806
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.004,
+    0.004
+   ],
+   "shared": 1.0,
+   "left": 0.08,
+   "frac": 0.9959,
+   "clear_step": 23.3,
+   "visited": [
+    30.62,
+    28.55
+   ],
+   "overlap": 8.7,
+   "msg_ent": [
+    0.998,
+    0.994
+   ],
+   "msg_hist": [
+    [
+     0.526,
+     0.474
+    ],
+    [
+     0.454,
+     0.546
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    0.219,
+    -0.219
+   ],
+   "raw_ret_comm_swapped": [
+    10.023,
+    9.804
+   ],
+   "frac_comm_swapped": 0.9959,
+   "clear_step_comm_swapped": 23.4,
+   "left_comm_swapped": 0.08,
+   "visited_comm_swapped": [
+    30.71,
+    28.55
+   ],
+   "overlap_comm_swapped": 8.76,
+   "ret_comm_removed": [
+    0.326,
+    -0.326
+   ],
+   "raw_ret_comm_removed": [
+    10.065,
+    9.739
+   ],
+   "frac_comm_removed": 0.9946,
+   "clear_step_comm_removed": 23.8,
+   "left_comm_removed": 0.1,
+   "visited_comm_removed": [
+    30.56,
+    28.31
+   ],
+   "overlap_comm_removed": 8.64,
+   "ret_random": [
+    0.099,
+    -0.099
+   ],
+   "raw_ret_random": [
+    6.141,
+    6.042
+   ],
+   "frac_random": 0.612,
+   "clear_step_random": 50.0,
+   "left_random": 7.72,
+   "visited_random": [
+    18.39,
+    18.31
+   ],
+   "overlap_random": 3.53
+  },
+  {
+   "seed": 1000,
+   "index": 7,
+   "ret": [
+    -0.055,
+    0.055
+   ],
+   "raw_ret": [
+    9.935,
+    9.99
+   ],
+   "swap_drop": 0.0,
+   "swap_drop_per_agent": [
+    -0.025,
+    0.025
+   ],
+   "shared": 1.025,
+   "left": 0.05,
+   "frac": 0.9975,
+   "clear_step": 22.2,
+   "visited": [
+    30.35,
+    30.52
+   ],
+   "overlap": 9.74,
+   "msg_ent": [
+    1.0,
+    0.997
+   ],
+   "msg_hist": [
+    [
+     0.497,
+     0.503
+    ],
+    [
+     0.533,
+     0.467
+    ]
+   ],
+   "episodes": 2048,
+   "train_ret_last10": 0.0,
+   "ret_comm_swapped": [
+    -0.03,
+    0.03
+   ],
+   "raw_ret_comm_swapped": [
+    9.945,
+    9.975
+   ],
+   "frac_comm_swapped": 0.9971,
+   "clear_step_comm_swapped": 22.3,
+   "left_comm_swapped": 0.06,
+   "visited_comm_swapped": [
+    30.34,
+    30.59
+   ],
+   "overlap_comm_swapped": 9.81,
+   "ret_comm_removed": [
+    0.083,
+    -0.083
+   ],
+   "raw_ret_comm_removed": [
+    9.998,
+    9.915
+   ],
+   "frac_comm_removed": 0.9967,
+   "clear_step_comm_removed": 22.9,
+   "left_comm_removed": 0.06,
+   "visited_comm_removed": [
+    30.33,
+    30.44
+   ],
+   "overlap_comm_removed": 9.67,
+   "ret_random": [
+    -0.072,
+    0.072
+   ],
+   "raw_ret_random": [
+    6.096,
+    6.169
+   ],
+   "frac_random": 0.6133,
+   "clear_step_random": 50.0,
+   "left_random": 7.71,
+   "visited_random": [
+    18.34,
+    18.27
+   ],
+   "overlap_random": 3.56
+  }
+ ]
+}

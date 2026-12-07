@@ -1,0 +1,5551 @@
+{
+  "step": 10,
+  "episodes": 1024,
+  "receiver": 0,
+  "rows": [
+    {
+      "seed": 0,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.6036257622763515e-05,
+      "move_tv_if_changed": 2.6036257622763515e-05,
+      "receiver_payoff_natural": 2.93701171875,
+      "receiver_payoff_replaced": 2.93701171875,
+      "apples_natural": 12.17578125,
+      "apples_replaced": 12.17578125,
+      "overlap_natural": 3.4482421875,
+      "overlap_replaced": 3.4482421875,
+      "natural_message_counts": [
+        512,
+        512
+      ],
+      "natural_post_message_rewards": [
+        1493.0,
+        1514.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0012184494407847524,
+      "move_tv_if_changed": 0.0012184494407847524,
+      "receiver_payoff_natural": 3.34716796875,
+      "receiver_payoff_replaced": 3.34814453125,
+      "apples_natural": 18.916015625,
+      "apples_replaced": 18.9169921875,
+      "overlap_natural": 7.4130859375,
+      "overlap_replaced": 7.416015625,
+      "natural_message_counts": [
+        505,
+        519
+      ],
+      "natural_post_message_rewards": [
+        1693.5,
+        1734.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0055581447668373585,
+      "move_tv_if_changed": 0.0055581447668373585,
+      "receiver_payoff_natural": 3.02880859375,
+      "receiver_payoff_replaced": 3.03955078125,
+      "apples_natural": 19.611328125,
+      "apples_replaced": 19.6142578125,
+      "overlap_natural": 10.984375,
+      "overlap_replaced": 10.9619140625,
+      "natural_message_counts": [
+        538,
+        486
+      ],
+      "natural_post_message_rewards": [
+        1569.5,
+        1532.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005940331611782312,
+      "move_tv_if_changed": 0.005940331611782312,
+      "receiver_payoff_natural": 2.84521484375,
+      "receiver_payoff_replaced": 2.84423828125,
+      "apples_natural": 19.7255859375,
+      "apples_replaced": 19.7275390625,
+      "overlap_natural": 12.2001953125,
+      "overlap_replaced": 12.154296875,
+      "natural_message_counts": [
+        562,
+        462
+      ],
+      "natural_post_message_rewards": [
+        1635.0,
+        1278.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008690295740962029,
+      "move_tv_if_changed": 0.008690295740962029,
+      "receiver_payoff_natural": 2.81103515625,
+      "receiver_payoff_replaced": 2.82958984375,
+      "apples_natural": 19.7666015625,
+      "apples_replaced": 19.76953125,
+      "overlap_natural": 12.7548828125,
+      "overlap_replaced": 12.7470703125,
+      "natural_message_counts": [
+        465,
+        559
+      ],
+      "natural_post_message_rewards": [
+        1302.0,
+        1576.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007679034490138292,
+      "move_tv_if_changed": 0.007679034490138292,
+      "receiver_payoff_natural": 2.7197265625,
+      "receiver_payoff_replaced": 2.72021484375,
+      "apples_natural": 19.775390625,
+      "apples_replaced": 19.7685546875,
+      "overlap_natural": 11.890625,
+      "overlap_replaced": 11.9111328125,
+      "natural_message_counts": [
+        476,
+        548
+      ],
+      "natural_post_message_rewards": [
+        1292.0,
+        1493.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009470057673752308,
+      "move_tv_if_changed": 0.009470057673752308,
+      "receiver_payoff_natural": 2.67626953125,
+      "receiver_payoff_replaced": 2.67626953125,
+      "apples_natural": 19.7626953125,
+      "apples_replaced": 19.763671875,
+      "overlap_natural": 12.66015625,
+      "overlap_replaced": 12.701171875,
+      "natural_message_counts": [
+        525,
+        499
+      ],
+      "natural_post_message_rewards": [
+        1383.0,
+        1357.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010455861687660217,
+      "move_tv_if_changed": 0.010455861687660217,
+      "receiver_payoff_natural": 2.564453125,
+      "receiver_payoff_replaced": 2.5625,
+      "apples_natural": 19.7587890625,
+      "apples_replaced": 19.7626953125,
+      "overlap_natural": 11.0078125,
+      "overlap_replaced": 10.9375,
+      "natural_message_counts": [
+        542,
+        482
+      ],
+      "natural_post_message_rewards": [
+        1395.0,
+        1231.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008594317361712456,
+      "move_tv_if_changed": 0.008594317361712456,
+      "receiver_payoff_natural": 2.423828125,
+      "receiver_payoff_replaced": 2.42529296875,
+      "apples_natural": 19.7861328125,
+      "apples_replaced": 19.7861328125,
+      "overlap_natural": 10.46484375,
+      "overlap_replaced": 10.4775390625,
+      "natural_message_counts": [
+        502,
+        522
+      ],
+      "natural_post_message_rewards": [
+        1278.0,
+        1204.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006197565235197544,
+      "move_tv_if_changed": 0.006197565235197544,
+      "receiver_payoff_natural": 2.35107421875,
+      "receiver_payoff_replaced": 2.3515625,
+      "apples_natural": 19.796875,
+      "apples_replaced": 19.796875,
+      "overlap_natural": 10.8642578125,
+      "overlap_replaced": 10.8330078125,
+      "natural_message_counts": [
+        527,
+        497
+      ],
+      "natural_post_message_rewards": [
+        1216.5,
+        1191.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007864339277148247,
+      "move_tv_if_changed": 0.007864339277148247,
+      "receiver_payoff_natural": 2.3173828125,
+      "receiver_payoff_replaced": 2.31298828125,
+      "apples_natural": 19.7958984375,
+      "apples_replaced": 19.79296875,
+      "overlap_natural": 10.6181640625,
+      "overlap_replaced": 10.6181640625,
+      "natural_message_counts": [
+        604,
+        420
+      ],
+      "natural_post_message_rewards": [
+        1367.0,
+        1006.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005903270095586777,
+      "move_tv_if_changed": 0.005903270095586777,
+      "receiver_payoff_natural": 2.23046875,
+      "receiver_payoff_replaced": 2.234375,
+      "apples_natural": 19.771484375,
+      "apples_replaced": 19.7744140625,
+      "overlap_natural": 9.2568359375,
+      "overlap_replaced": 9.326171875,
+      "natural_message_counts": [
+        551,
+        473
+      ],
+      "natural_post_message_rewards": [
+        1242.5,
+        1041.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005133201368153095,
+      "move_tv_if_changed": 0.005133201368153095,
+      "receiver_payoff_natural": 2.224609375,
+      "receiver_payoff_replaced": 2.2236328125,
+      "apples_natural": 19.763671875,
+      "apples_replaced": 19.7607421875,
+      "overlap_natural": 9.0966796875,
+      "overlap_replaced": 9.0927734375,
+      "natural_message_counts": [
+        564,
+        460
+      ],
+      "natural_post_message_rewards": [
+        1268.5,
+        1009.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0028642110992223024,
+      "move_tv_if_changed": 0.0028642110992223024,
+      "receiver_payoff_natural": 2.23095703125,
+      "receiver_payoff_replaced": 2.224609375,
+      "apples_natural": 19.7744140625,
+      "apples_replaced": 19.7744140625,
+      "overlap_natural": 9.3486328125,
+      "overlap_replaced": 9.345703125,
+      "natural_message_counts": [
+        646,
+        378
+      ],
+      "natural_post_message_rewards": [
+        1459.5,
+        825.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004426090512424707,
+      "move_tv_if_changed": 0.004426090512424707,
+      "receiver_payoff_natural": 2.2041015625,
+      "receiver_payoff_replaced": 2.20361328125,
+      "apples_natural": 19.791015625,
+      "apples_replaced": 19.791015625,
+      "overlap_natural": 9.57421875,
+      "overlap_replaced": 9.5859375,
+      "natural_message_counts": [
+        622,
+        402
+      ],
+      "natural_post_message_rewards": [
+        1400.5,
+        856.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005462273955345154,
+      "move_tv_if_changed": 0.005462273955345154,
+      "receiver_payoff_natural": 2.06640625,
+      "receiver_payoff_replaced": 2.064453125,
+      "apples_natural": 19.7802734375,
+      "apples_replaced": 19.78125,
+      "overlap_natural": 8.958984375,
+      "overlap_replaced": 8.94921875,
+      "natural_message_counts": [
+        647,
+        377
+      ],
+      "natural_post_message_rewards": [
+        1349.0,
+        767.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0035705072805285454,
+      "move_tv_if_changed": 0.0035705072805285454,
+      "receiver_payoff_natural": 2.0712890625,
+      "receiver_payoff_replaced": 2.07373046875,
+      "apples_natural": 19.7822265625,
+      "apples_replaced": 19.78125,
+      "overlap_natural": 9.5927734375,
+      "overlap_replaced": 9.599609375,
+      "natural_message_counts": [
+        635,
+        389
+      ],
+      "natural_post_message_rewards": [
+        1313.5,
+        807.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00468495162203908,
+      "move_tv_if_changed": 0.00468495162203908,
+      "receiver_payoff_natural": 2.09619140625,
+      "receiver_payoff_replaced": 2.09033203125,
+      "apples_natural": 19.76953125,
+      "apples_replaced": 19.7705078125,
+      "overlap_natural": 8.9111328125,
+      "overlap_replaced": 8.919921875,
+      "natural_message_counts": [
+        657,
+        367
+      ],
+      "natural_post_message_rewards": [
+        1358.0,
+        788.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00471497280523181,
+      "move_tv_if_changed": 0.00471497280523181,
+      "receiver_payoff_natural": 2.1455078125,
+      "receiver_payoff_replaced": 2.15087890625,
+      "apples_natural": 19.80078125,
+      "apples_replaced": 19.8017578125,
+      "overlap_natural": 8.8740234375,
+      "overlap_replaced": 8.8359375,
+      "natural_message_counts": [
+        674,
+        350
+      ],
+      "natural_post_message_rewards": [
+        1459.0,
+        738.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006698863580822945,
+      "move_tv_if_changed": 0.006698863580822945,
+      "receiver_payoff_natural": 2.11181640625,
+      "receiver_payoff_replaced": 2.1103515625,
+      "apples_natural": 19.80859375,
+      "apples_replaced": 19.806640625,
+      "overlap_natural": 8.8564453125,
+      "overlap_replaced": 8.8662109375,
+      "natural_message_counts": [
+        661,
+        363
+      ],
+      "natural_post_message_rewards": [
+        1421.0,
+        741.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005099106580018997,
+      "move_tv_if_changed": 0.005099106580018997,
+      "receiver_payoff_natural": 2.12109375,
+      "receiver_payoff_replaced": 2.119140625,
+      "apples_natural": 19.79296875,
+      "apples_replaced": 19.7919921875,
+      "overlap_natural": 8.7392578125,
+      "overlap_replaced": 8.763671875,
+      "natural_message_counts": [
+        663,
+        361
+      ],
+      "natural_post_message_rewards": [
+        1446.0,
+        726.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003314877860248089,
+      "move_tv_if_changed": 0.003314877860248089,
+      "receiver_payoff_natural": 2.216796875,
+      "receiver_payoff_replaced": 2.21533203125,
+      "apples_natural": 19.7861328125,
+      "apples_replaced": 19.7861328125,
+      "overlap_natural": 8.3623046875,
+      "overlap_replaced": 8.357421875,
+      "natural_message_counts": [
+        642,
+        382
+      ],
+      "natural_post_message_rewards": [
+        1421.5,
+        848.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0033272369764745235,
+      "move_tv_if_changed": 0.0033272369764745235,
+      "receiver_payoff_natural": 2.2138671875,
+      "receiver_payoff_replaced": 2.21484375,
+      "apples_natural": 19.7783203125,
+      "apples_replaced": 19.78125,
+      "overlap_natural": 7.80078125,
+      "overlap_replaced": 7.78515625,
+      "natural_message_counts": [
+        605,
+        419
+      ],
+      "natural_post_message_rewards": [
+        1340.5,
+        926.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0028424570336937904,
+      "move_tv_if_changed": 0.0028424570336937904,
+      "receiver_payoff_natural": 2.1669921875,
+      "receiver_payoff_replaced": 2.16552734375,
+      "apples_natural": 19.7900390625,
+      "apples_replaced": 19.7861328125,
+      "overlap_natural": 7.9384765625,
+      "overlap_replaced": 7.9501953125,
+      "natural_message_counts": [
+        636,
+        388
+      ],
+      "natural_post_message_rewards": [
+        1375.5,
+        843.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006177613511681557,
+      "move_tv_if_changed": 0.006177613511681557,
+      "receiver_payoff_natural": 2.15966796875,
+      "receiver_payoff_replaced": 2.14501953125,
+      "apples_natural": 19.7890625,
+      "apples_replaced": 19.78515625,
+      "overlap_natural": 7.2470703125,
+      "overlap_replaced": 7.19921875,
+      "natural_message_counts": [
+        635,
+        389
+      ],
+      "natural_post_message_rewards": [
+        1392.5,
+        819.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004965523257851601,
+      "move_tv_if_changed": 0.004965523257851601,
+      "receiver_payoff_natural": 2.12060546875,
+      "receiver_payoff_replaced": 2.12060546875,
+      "apples_natural": 19.7939453125,
+      "apples_replaced": 19.7939453125,
+      "overlap_natural": 7.6552734375,
+      "overlap_replaced": 7.6455078125,
+      "natural_message_counts": [
+        597,
+        427
+      ],
+      "natural_post_message_rewards": [
+        1287.5,
+        884.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004077577497810125,
+      "move_tv_if_changed": 0.004077577497810125,
+      "receiver_payoff_natural": 2.064453125,
+      "receiver_payoff_replaced": 2.06103515625,
+      "apples_natural": 19.7890625,
+      "apples_replaced": 19.7890625,
+      "overlap_natural": 7.59375,
+      "overlap_replaced": 7.576171875,
+      "natural_message_counts": [
+        610,
+        414
+      ],
+      "natural_post_message_rewards": [
+        1268.5,
+        845.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0033117940183728933,
+      "move_tv_if_changed": 0.0033117940183728933,
+      "receiver_payoff_natural": 2.015625,
+      "receiver_payoff_replaced": 2.01416015625,
+      "apples_natural": 19.7841796875,
+      "apples_replaced": 19.7841796875,
+      "overlap_natural": 7.5400390625,
+      "overlap_replaced": 7.5048828125,
+      "natural_message_counts": [
+        620,
+        404
+      ],
+      "natural_post_message_rewards": [
+        1244.5,
+        819.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003615718800574541,
+      "move_tv_if_changed": 0.003615718800574541,
+      "receiver_payoff_natural": 2.1044921875,
+      "receiver_payoff_replaced": 2.099609375,
+      "apples_natural": 19.7880859375,
+      "apples_replaced": 19.7841796875,
+      "overlap_natural": 7.2294921875,
+      "overlap_replaced": 7.251953125,
+      "natural_message_counts": [
+        608,
+        416
+      ],
+      "natural_post_message_rewards": [
+        1253.0,
+        902.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0061095599085092545,
+      "move_tv_if_changed": 0.0061095599085092545,
+      "receiver_payoff_natural": 2.08447265625,
+      "receiver_payoff_replaced": 2.0830078125,
+      "apples_natural": 19.77734375,
+      "apples_replaced": 19.7783203125,
+      "overlap_natural": 7.4306640625,
+      "overlap_replaced": 7.375,
+      "natural_message_counts": [
+        632,
+        392
+      ],
+      "natural_post_message_rewards": [
+        1311.5,
+        823.0
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008283695206046104,
+      "move_tv_if_changed": 0.008283695206046104,
+      "receiver_payoff_natural": 2.08154296875,
+      "receiver_payoff_replaced": 2.0908203125,
+      "apples_natural": 19.76953125,
+      "apples_replaced": 19.7685546875,
+      "overlap_natural": 7.4111328125,
+      "overlap_replaced": 7.443359375,
+      "natural_message_counts": [
+        628,
+        396
+      ],
+      "natural_post_message_rewards": [
+        1347.0,
+        784.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012416697107255459,
+      "move_tv_if_changed": 0.012416697107255459,
+      "receiver_payoff_natural": 1.9970703125,
+      "receiver_payoff_replaced": 1.99755859375,
+      "apples_natural": 19.787109375,
+      "apples_replaced": 19.787109375,
+      "overlap_natural": 7.111328125,
+      "overlap_replaced": 7.1025390625,
+      "natural_message_counts": [
+        663,
+        361
+      ],
+      "natural_post_message_rewards": [
+        1321.5,
+        723.5
+      ]
+    },
+    {
+      "seed": 0,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010707413777709007,
+      "move_tv_if_changed": 0.010707413777709007,
+      "receiver_payoff_natural": 2.0244140625,
+      "receiver_payoff_replaced": 2.02490234375,
+      "apples_natural": 19.7958984375,
+      "apples_replaced": 19.80078125,
+      "overlap_natural": 7.1787109375,
+      "overlap_replaced": 7.1328125,
+      "natural_message_counts": [
+        623,
+        401
+      ],
+      "natural_post_message_rewards": [
+        1269.0,
+        804.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.1023959561716765e-05,
+      "move_tv_if_changed": 2.1023959561716765e-05,
+      "receiver_payoff_natural": 2.8818359375,
+      "receiver_payoff_replaced": 2.8818359375,
+      "apples_natural": 12.2861328125,
+      "apples_replaced": 12.2861328125,
+      "overlap_natural": 3.5322265625,
+      "overlap_replaced": 3.5322265625,
+      "natural_message_counts": [
+        511,
+        513
+      ],
+      "natural_post_message_rewards": [
+        1497.5,
+        1453.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003000404918566346,
+      "move_tv_if_changed": 0.003000404918566346,
+      "receiver_payoff_natural": 3.2626953125,
+      "receiver_payoff_replaced": 3.26708984375,
+      "apples_natural": 19.0302734375,
+      "apples_replaced": 19.0322265625,
+      "overlap_natural": 7.755859375,
+      "overlap_replaced": 7.7578125,
+      "natural_message_counts": [
+        515,
+        509
+      ],
+      "natural_post_message_rewards": [
+        1731.0,
+        1610.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00172489567194134,
+      "move_tv_if_changed": 0.00172489567194134,
+      "receiver_payoff_natural": 3.06103515625,
+      "receiver_payoff_replaced": 3.0673828125,
+      "apples_natural": 19.6728515625,
+      "apples_replaced": 19.6767578125,
+      "overlap_natural": 7.197265625,
+      "overlap_replaced": 7.1982421875,
+      "natural_message_counts": [
+        565,
+        459
+      ],
+      "natural_post_message_rewards": [
+        1740.0,
+        1394.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0034968291874974966,
+      "move_tv_if_changed": 0.0034968291874974966,
+      "receiver_payoff_natural": 2.60888671875,
+      "receiver_payoff_replaced": 2.60791015625,
+      "apples_natural": 19.7802734375,
+      "apples_replaced": 19.7802734375,
+      "overlap_natural": 11.318359375,
+      "overlap_replaced": 11.3173828125,
+      "natural_message_counts": [
+        565,
+        459
+      ],
+      "natural_post_message_rewards": [
+        1461.0,
+        1210.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0061148060485720634,
+      "move_tv_if_changed": 0.0061148060485720634,
+      "receiver_payoff_natural": 2.35791015625,
+      "receiver_payoff_replaced": 2.35498046875,
+      "apples_natural": 19.830078125,
+      "apples_replaced": 19.828125,
+      "overlap_natural": 12.4013671875,
+      "overlap_replaced": 12.4169921875,
+      "natural_message_counts": [
+        516,
+        508
+      ],
+      "natural_post_message_rewards": [
+        1228.0,
+        1186.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0068353209644556046,
+      "move_tv_if_changed": 0.0068353209644556046,
+      "receiver_payoff_natural": 2.248046875,
+      "receiver_payoff_replaced": 2.251953125,
+      "apples_natural": 19.837890625,
+      "apples_replaced": 19.83984375,
+      "overlap_natural": 10.9150390625,
+      "overlap_replaced": 10.9248046875,
+      "natural_message_counts": [
+        541,
+        483
+      ],
+      "natural_post_message_rewards": [
+        1195.0,
+        1107.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005705529823899269,
+      "move_tv_if_changed": 0.005705529823899269,
+      "receiver_payoff_natural": 2.2998046875,
+      "receiver_payoff_replaced": 2.296875,
+      "apples_natural": 19.8349609375,
+      "apples_replaced": 19.8359375,
+      "overlap_natural": 10.9814453125,
+      "overlap_replaced": 10.978515625,
+      "natural_message_counts": [
+        470,
+        554
+      ],
+      "natural_post_message_rewards": [
+        1094.0,
+        1261.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006056850776076317,
+      "move_tv_if_changed": 0.006056850776076317,
+      "receiver_payoff_natural": 2.24755859375,
+      "receiver_payoff_replaced": 2.248046875,
+      "apples_natural": 19.818359375,
+      "apples_replaced": 19.8173828125,
+      "overlap_natural": 10.4765625,
+      "overlap_replaced": 10.46484375,
+      "natural_message_counts": [
+        524,
+        500
+      ],
+      "natural_post_message_rewards": [
+        1150.5,
+        1151.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005745035596191883,
+      "move_tv_if_changed": 0.005745035596191883,
+      "receiver_payoff_natural": 2.24658203125,
+      "receiver_payoff_replaced": 2.2451171875,
+      "apples_natural": 19.82421875,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 10.408203125,
+      "overlap_replaced": 10.4150390625,
+      "natural_message_counts": [
+        479,
+        545
+      ],
+      "natural_post_message_rewards": [
+        1070.5,
+        1230.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003731959732249379,
+      "move_tv_if_changed": 0.003731959732249379,
+      "receiver_payoff_natural": 2.384765625,
+      "receiver_payoff_replaced": 2.38818359375,
+      "apples_natural": 19.85546875,
+      "apples_replaced": 19.8564453125,
+      "overlap_natural": 10.7109375,
+      "overlap_replaced": 10.685546875,
+      "natural_message_counts": [
+        492,
+        532
+      ],
+      "natural_post_message_rewards": [
+        1185.5,
+        1256.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00393267348408699,
+      "move_tv_if_changed": 0.00393267348408699,
+      "receiver_payoff_natural": 2.21630859375,
+      "receiver_payoff_replaced": 2.21533203125,
+      "apples_natural": 19.8427734375,
+      "apples_replaced": 19.84375,
+      "overlap_natural": 10.3037109375,
+      "overlap_replaced": 10.2978515625,
+      "natural_message_counts": [
+        469,
+        555
+      ],
+      "natural_post_message_rewards": [
+        1033.0,
+        1236.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004288840107619762,
+      "move_tv_if_changed": 0.004288840107619762,
+      "receiver_payoff_natural": 2.16064453125,
+      "receiver_payoff_replaced": 2.16064453125,
+      "apples_natural": 19.8349609375,
+      "apples_replaced": 19.8369140625,
+      "overlap_natural": 9.96484375,
+      "overlap_replaced": 9.96484375,
+      "natural_message_counts": [
+        472,
+        552
+      ],
+      "natural_post_message_rewards": [
+        1026.5,
+        1186.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003645947203040123,
+      "move_tv_if_changed": 0.003645947203040123,
+      "receiver_payoff_natural": 2.10546875,
+      "receiver_payoff_replaced": 2.1044921875,
+      "apples_natural": 19.806640625,
+      "apples_replaced": 19.806640625,
+      "overlap_natural": 9.2900390625,
+      "overlap_replaced": 9.2685546875,
+      "natural_message_counts": [
+        478,
+        546
+      ],
+      "natural_post_message_rewards": [
+        1002.5,
+        1153.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004404469393193722,
+      "move_tv_if_changed": 0.004404469393193722,
+      "receiver_payoff_natural": 2.11865234375,
+      "receiver_payoff_replaced": 2.11572265625,
+      "apples_natural": 19.841796875,
+      "apples_replaced": 19.8408203125,
+      "overlap_natural": 9.65625,
+      "overlap_replaced": 9.6923828125,
+      "natural_message_counts": [
+        490,
+        534
+      ],
+      "natural_post_message_rewards": [
+        1087.0,
+        1082.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007932834327220917,
+      "move_tv_if_changed": 0.007932834327220917,
+      "receiver_payoff_natural": 2.0322265625,
+      "receiver_payoff_replaced": 2.025390625,
+      "apples_natural": 19.8095703125,
+      "apples_replaced": 19.810546875,
+      "overlap_natural": 9.138671875,
+      "overlap_replaced": 9.1142578125,
+      "natural_message_counts": [
+        468,
+        556
+      ],
+      "natural_post_message_rewards": [
+        998.5,
+        1082.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009663445875048637,
+      "move_tv_if_changed": 0.009663445875048637,
+      "receiver_payoff_natural": 2.08935546875,
+      "receiver_payoff_replaced": 2.0888671875,
+      "apples_natural": 19.83203125,
+      "apples_replaced": 19.830078125,
+      "overlap_natural": 9.484375,
+      "overlap_replaced": 9.5458984375,
+      "natural_message_counts": [
+        475,
+        549
+      ],
+      "natural_post_message_rewards": [
+        1041.5,
+        1098.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011099712923169136,
+      "move_tv_if_changed": 0.011099712923169136,
+      "receiver_payoff_natural": 2.1025390625,
+      "receiver_payoff_replaced": 2.1015625,
+      "apples_natural": 19.8359375,
+      "apples_replaced": 19.8359375,
+      "overlap_natural": 9.4072265625,
+      "overlap_replaced": 9.3623046875,
+      "natural_message_counts": [
+        447,
+        577
+      ],
+      "natural_post_message_rewards": [
+        980.0,
+        1173.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0127604054287076,
+      "move_tv_if_changed": 0.0127604054287076,
+      "receiver_payoff_natural": 2.17431640625,
+      "receiver_payoff_replaced": 2.17333984375,
+      "apples_natural": 19.84375,
+      "apples_replaced": 19.8359375,
+      "overlap_natural": 8.9580078125,
+      "overlap_replaced": 8.982421875,
+      "natural_message_counts": [
+        433,
+        591
+      ],
+      "natural_post_message_rewards": [
+        952.0,
+        1274.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010868998244404793,
+      "move_tv_if_changed": 0.010868998244404793,
+      "receiver_payoff_natural": 2.04052734375,
+      "receiver_payoff_replaced": 2.04248046875,
+      "apples_natural": 19.8330078125,
+      "apples_replaced": 19.8310546875,
+      "overlap_natural": 8.6787109375,
+      "overlap_replaced": 8.708984375,
+      "natural_message_counts": [
+        478,
+        546
+      ],
+      "natural_post_message_rewards": [
+        976.5,
+        1113.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008828947320580482,
+      "move_tv_if_changed": 0.008828947320580482,
+      "receiver_payoff_natural": 2.0283203125,
+      "receiver_payoff_replaced": 2.03369140625,
+      "apples_natural": 19.8515625,
+      "apples_replaced": 19.8544921875,
+      "overlap_natural": 8.4453125,
+      "overlap_replaced": 8.400390625,
+      "natural_message_counts": [
+        497,
+        527
+      ],
+      "natural_post_message_rewards": [
+        1008.0,
+        1069.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008747635409235954,
+      "move_tv_if_changed": 0.008747635409235954,
+      "receiver_payoff_natural": 2.05810546875,
+      "receiver_payoff_replaced": 2.05029296875,
+      "apples_natural": 19.8486328125,
+      "apples_replaced": 19.84765625,
+      "overlap_natural": 8.7685546875,
+      "overlap_replaced": 8.76171875,
+      "natural_message_counts": [
+        437,
+        587
+      ],
+      "natural_post_message_rewards": [
+        886.5,
+        1221.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007398526184260845,
+      "move_tv_if_changed": 0.007398526184260845,
+      "receiver_payoff_natural": 2.072265625,
+      "receiver_payoff_replaced": 2.068359375,
+      "apples_natural": 19.833984375,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 8.677734375,
+      "overlap_replaced": 8.685546875,
+      "natural_message_counts": [
+        440,
+        584
+      ],
+      "natural_post_message_rewards": [
+        922.5,
+        1199.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006898568011820316,
+      "move_tv_if_changed": 0.006898568011820316,
+      "receiver_payoff_natural": 2.00439453125,
+      "receiver_payoff_replaced": 2.005859375,
+      "apples_natural": 19.845703125,
+      "apples_replaced": 19.845703125,
+      "overlap_natural": 8.8212890625,
+      "overlap_replaced": 8.818359375,
+      "natural_message_counts": [
+        441,
+        583
+      ],
+      "natural_post_message_rewards": [
+        903.5,
+        1149.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005961938761174679,
+      "move_tv_if_changed": 0.005961938761174679,
+      "receiver_payoff_natural": 1.986328125,
+      "receiver_payoff_replaced": 1.98388671875,
+      "apples_natural": 19.8408203125,
+      "apples_replaced": 19.83984375,
+      "overlap_natural": 8.306640625,
+      "overlap_replaced": 8.2900390625,
+      "natural_message_counts": [
+        448,
+        576
+      ],
+      "natural_post_message_rewards": [
+        915.0,
+        1119.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004338103346526623,
+      "move_tv_if_changed": 0.004338103346526623,
+      "receiver_payoff_natural": 1.95849609375,
+      "receiver_payoff_replaced": 1.9638671875,
+      "apples_natural": 19.8505859375,
+      "apples_replaced": 19.849609375,
+      "overlap_natural": 8.23828125,
+      "overlap_replaced": 8.2109375,
+      "natural_message_counts": [
+        455,
+        569
+      ],
+      "natural_post_message_rewards": [
+        876.5,
+        1129.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006144529674202204,
+      "move_tv_if_changed": 0.006144529674202204,
+      "receiver_payoff_natural": 1.99267578125,
+      "receiver_payoff_replaced": 1.99267578125,
+      "apples_natural": 19.8330078125,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 8.3681640625,
+      "overlap_replaced": 8.384765625,
+      "natural_message_counts": [
+        503,
+        521
+      ],
+      "natural_post_message_rewards": [
+        991.0,
+        1049.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0061439708806574345,
+      "move_tv_if_changed": 0.0061439708806574345,
+      "receiver_payoff_natural": 1.99951171875,
+      "receiver_payoff_replaced": 2.00390625,
+      "apples_natural": 19.8203125,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 8.484375,
+      "overlap_replaced": 8.47265625,
+      "natural_message_counts": [
+        529,
+        495
+      ],
+      "natural_post_message_rewards": [
+        1081.5,
+        966.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005390808917582035,
+      "move_tv_if_changed": 0.005390808917582035,
+      "receiver_payoff_natural": 2.02001953125,
+      "receiver_payoff_replaced": 2.0224609375,
+      "apples_natural": 19.8203125,
+      "apples_replaced": 19.818359375,
+      "overlap_natural": 8.345703125,
+      "overlap_replaced": 8.3271484375,
+      "natural_message_counts": [
+        474,
+        550
+      ],
+      "natural_post_message_rewards": [
+        978.5,
+        1090.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008225655183196068,
+      "move_tv_if_changed": 0.008225655183196068,
+      "receiver_payoff_natural": 2.04052734375,
+      "receiver_payoff_replaced": 2.0380859375,
+      "apples_natural": 19.828125,
+      "apples_replaced": 19.8271484375,
+      "overlap_natural": 7.51953125,
+      "overlap_replaced": 7.548828125,
+      "natural_message_counts": [
+        498,
+        526
+      ],
+      "natural_post_message_rewards": [
+        1009.5,
+        1080.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01282802689820528,
+      "move_tv_if_changed": 0.01282802689820528,
+      "receiver_payoff_natural": 2.0439453125,
+      "receiver_payoff_replaced": 2.0458984375,
+      "apples_natural": 19.8359375,
+      "apples_replaced": 19.8349609375,
+      "overlap_natural": 8.173828125,
+      "overlap_replaced": 8.1728515625,
+      "natural_message_counts": [
+        486,
+        538
+      ],
+      "natural_post_message_rewards": [
+        997.0,
+        1096.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014795435592532158,
+      "move_tv_if_changed": 0.014795435592532158,
+      "receiver_payoff_natural": 2.0078125,
+      "receiver_payoff_replaced": 2.00390625,
+      "apples_natural": 19.8310546875,
+      "apples_replaced": 19.8310546875,
+      "overlap_natural": 7.4912109375,
+      "overlap_replaced": 7.529296875,
+      "natural_message_counts": [
+        470,
+        554
+      ],
+      "natural_post_message_rewards": [
+        937.5,
+        1118.5
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012990409508347511,
+      "move_tv_if_changed": 0.012990409508347511,
+      "receiver_payoff_natural": 1.9267578125,
+      "receiver_payoff_replaced": 1.92236328125,
+      "apples_natural": 19.83203125,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 7.13671875,
+      "overlap_replaced": 7.1396484375,
+      "natural_message_counts": [
+        521,
+        503
+      ],
+      "natural_post_message_rewards": [
+        1019.0,
+        954.0
+      ]
+    },
+    {
+      "seed": 1,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014356153085827827,
+      "move_tv_if_changed": 0.014356153085827827,
+      "receiver_payoff_natural": 1.88134765625,
+      "receiver_payoff_replaced": 1.8828125,
+      "apples_natural": 19.8330078125,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 7.591796875,
+      "overlap_replaced": 7.572265625,
+      "natural_message_counts": [
+        540,
+        484
+      ],
+      "natural_post_message_rewards": [
+        1012.0,
+        914.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.046510053332895e-05,
+      "move_tv_if_changed": 2.046510053332895e-05,
+      "receiver_payoff_natural": 2.984375,
+      "receiver_payoff_replaced": 2.984375,
+      "apples_natural": 12.44140625,
+      "apples_replaced": 12.44140625,
+      "overlap_natural": 3.5732421875,
+      "overlap_replaced": 3.572265625,
+      "natural_message_counts": [
+        530,
+        494
+      ],
+      "natural_post_message_rewards": [
+        1646.5,
+        1409.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.002501831389963627,
+      "move_tv_if_changed": 0.002501831389963627,
+      "receiver_payoff_natural": 3.4072265625,
+      "receiver_payoff_replaced": 3.4013671875,
+      "apples_natural": 19.3037109375,
+      "apples_replaced": 19.3017578125,
+      "overlap_natural": 7.4501953125,
+      "overlap_replaced": 7.451171875,
+      "natural_message_counts": [
+        513,
+        511
+      ],
+      "natural_post_message_rewards": [
+        1749.5,
+        1739.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005114495754241943,
+      "move_tv_if_changed": 0.005114495754241943,
+      "receiver_payoff_natural": 2.98486328125,
+      "receiver_payoff_replaced": 2.98095703125,
+      "apples_natural": 20.0419921875,
+      "apples_replaced": 20.0419921875,
+      "overlap_natural": 9.78125,
+      "overlap_replaced": 9.7861328125,
+      "natural_message_counts": [
+        539,
+        485
+      ],
+      "natural_post_message_rewards": [
+        1632.0,
+        1424.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005164816975593567,
+      "move_tv_if_changed": 0.005164816975593567,
+      "receiver_payoff_natural": 2.74609375,
+      "receiver_payoff_replaced": 2.74951171875,
+      "apples_natural": 20.14453125,
+      "apples_replaced": 20.1474609375,
+      "overlap_natural": 11.5205078125,
+      "overlap_replaced": 11.52734375,
+      "natural_message_counts": [
+        516,
+        508
+      ],
+      "natural_post_message_rewards": [
+        1463.0,
+        1349.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006238569039851427,
+      "move_tv_if_changed": 0.006238569039851427,
+      "receiver_payoff_natural": 2.7412109375,
+      "receiver_payoff_replaced": 2.736328125,
+      "apples_natural": 20.16015625,
+      "apples_replaced": 20.1611328125,
+      "overlap_natural": 12.0478515625,
+      "overlap_replaced": 12.0400390625,
+      "natural_message_counts": [
+        557,
+        467
+      ],
+      "natural_post_message_rewards": [
+        1596.5,
+        1210.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008918561041355133,
+      "move_tv_if_changed": 0.008918561041355133,
+      "receiver_payoff_natural": 2.50146484375,
+      "receiver_payoff_replaced": 2.50732421875,
+      "apples_natural": 20.19140625,
+      "apples_replaced": 20.193359375,
+      "overlap_natural": 11.6640625,
+      "overlap_replaced": 11.6767578125,
+      "natural_message_counts": [
+        541,
+        483
+      ],
+      "natural_post_message_rewards": [
+        1396.0,
+        1165.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008686961606144905,
+      "move_tv_if_changed": 0.008686961606144905,
+      "receiver_payoff_natural": 2.4482421875,
+      "receiver_payoff_replaced": 2.45458984375,
+      "apples_natural": 20.181640625,
+      "apples_replaced": 20.181640625,
+      "overlap_natural": 10.7470703125,
+      "overlap_replaced": 10.755859375,
+      "natural_message_counts": [
+        539,
+        485
+      ],
+      "natural_post_message_rewards": [
+        1355.5,
+        1151.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010933100245893002,
+      "move_tv_if_changed": 0.010933100245893002,
+      "receiver_payoff_natural": 2.3330078125,
+      "receiver_payoff_replaced": 2.32958984375,
+      "apples_natural": 20.1728515625,
+      "apples_replaced": 20.1728515625,
+      "overlap_natural": 10.3037109375,
+      "overlap_replaced": 10.3212890625,
+      "natural_message_counts": [
+        506,
+        518
+      ],
+      "natural_post_message_rewards": [
+        1196.0,
+        1193.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011367203667759895,
+      "move_tv_if_changed": 0.011367203667759895,
+      "receiver_payoff_natural": 2.361328125,
+      "receiver_payoff_replaced": 2.3642578125,
+      "apples_natural": 20.16796875,
+      "apples_replaced": 20.166015625,
+      "overlap_natural": 11.314453125,
+      "overlap_replaced": 11.31640625,
+      "natural_message_counts": [
+        493,
+        531
+      ],
+      "natural_post_message_rewards": [
+        1108.5,
+        1309.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009683441370725632,
+      "move_tv_if_changed": 0.009683441370725632,
+      "receiver_payoff_natural": 2.283203125,
+      "receiver_payoff_replaced": 2.2783203125,
+      "apples_natural": 20.19140625,
+      "apples_replaced": 20.1904296875,
+      "overlap_natural": 10.7392578125,
+      "overlap_replaced": 10.7373046875,
+      "natural_message_counts": [
+        520,
+        504
+      ],
+      "natural_post_message_rewards": [
+        1174.5,
+        1163.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009117403998970985,
+      "move_tv_if_changed": 0.009117403998970985,
+      "receiver_payoff_natural": 2.31103515625,
+      "receiver_payoff_replaced": 2.3154296875,
+      "apples_natural": 20.18359375,
+      "apples_replaced": 20.1787109375,
+      "overlap_natural": 10.4052734375,
+      "overlap_replaced": 10.39453125,
+      "natural_message_counts": [
+        439,
+        585
+      ],
+      "natural_post_message_rewards": [
+        1019.0,
+        1347.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009013986214995384,
+      "move_tv_if_changed": 0.009013986214995384,
+      "receiver_payoff_natural": 2.2646484375,
+      "receiver_payoff_replaced": 2.2548828125,
+      "apples_natural": 20.1943359375,
+      "apples_replaced": 20.189453125,
+      "overlap_natural": 10.1650390625,
+      "overlap_replaced": 10.1982421875,
+      "natural_message_counts": [
+        467,
+        557
+      ],
+      "natural_post_message_rewards": [
+        1097.5,
+        1221.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010320945642888546,
+      "move_tv_if_changed": 0.010320945642888546,
+      "receiver_payoff_natural": 2.2177734375,
+      "receiver_payoff_replaced": 2.22265625,
+      "apples_natural": 20.177734375,
+      "apples_replaced": 20.1787109375,
+      "overlap_natural": 9.67578125,
+      "overlap_replaced": 9.6650390625,
+      "natural_message_counts": [
+        472,
+        552
+      ],
+      "natural_post_message_rewards": [
+        1046.0,
+        1225.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007043732330203056,
+      "move_tv_if_changed": 0.007043732330203056,
+      "receiver_payoff_natural": 2.16943359375,
+      "receiver_payoff_replaced": 2.169921875,
+      "apples_natural": 20.17578125,
+      "apples_replaced": 20.177734375,
+      "overlap_natural": 9.7958984375,
+      "overlap_replaced": 9.7734375,
+      "natural_message_counts": [
+        518,
+        506
+      ],
+      "natural_post_message_rewards": [
+        1129.0,
+        1092.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009281961247324944,
+      "move_tv_if_changed": 0.009281961247324944,
+      "receiver_payoff_natural": 2.1484375,
+      "receiver_payoff_replaced": 2.13916015625,
+      "apples_natural": 20.1728515625,
+      "apples_replaced": 20.171875,
+      "overlap_natural": 10.125,
+      "overlap_replaced": 10.1396484375,
+      "natural_message_counts": [
+        518,
+        506
+      ],
+      "natural_post_message_rewards": [
+        1125.5,
+        1074.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009994354099035263,
+      "move_tv_if_changed": 0.009994354099035263,
+      "receiver_payoff_natural": 2.1279296875,
+      "receiver_payoff_replaced": 2.1328125,
+      "apples_natural": 20.1806640625,
+      "apples_replaced": 20.18359375,
+      "overlap_natural": 9.744140625,
+      "overlap_replaced": 9.7607421875,
+      "natural_message_counts": [
+        571,
+        453
+      ],
+      "natural_post_message_rewards": [
+        1231.0,
+        948.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012460647150874138,
+      "move_tv_if_changed": 0.012460647150874138,
+      "receiver_payoff_natural": 2.10107421875,
+      "receiver_payoff_replaced": 2.0986328125,
+      "apples_natural": 20.1826171875,
+      "apples_replaced": 20.1826171875,
+      "overlap_natural": 9.6005859375,
+      "overlap_replaced": 9.58984375,
+      "natural_message_counts": [
+        618,
+        406
+      ],
+      "natural_post_message_rewards": [
+        1319.0,
+        832.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011652806773781776,
+      "move_tv_if_changed": 0.011652806773781776,
+      "receiver_payoff_natural": 2.1171875,
+      "receiver_payoff_replaced": 2.10595703125,
+      "apples_natural": 20.181640625,
+      "apples_replaced": 20.181640625,
+      "overlap_natural": 9.62890625,
+      "overlap_replaced": 9.6513671875,
+      "natural_message_counts": [
+        630,
+        394
+      ],
+      "natural_post_message_rewards": [
+        1351.0,
+        817.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010755750350654125,
+      "move_tv_if_changed": 0.010755750350654125,
+      "receiver_payoff_natural": 2.1513671875,
+      "receiver_payoff_replaced": 2.1533203125,
+      "apples_natural": 20.1943359375,
+      "apples_replaced": 20.1923828125,
+      "overlap_natural": 9.4345703125,
+      "overlap_replaced": 9.4228515625,
+      "natural_message_counts": [
+        666,
+        358
+      ],
+      "natural_post_message_rewards": [
+        1426.5,
+        776.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012382026761770248,
+      "move_tv_if_changed": 0.012382026761770248,
+      "receiver_payoff_natural": 2.0927734375,
+      "receiver_payoff_replaced": 2.095703125,
+      "apples_natural": 20.16015625,
+      "apples_replaced": 20.1611328125,
+      "overlap_natural": 9.017578125,
+      "overlap_replaced": 8.9716796875,
+      "natural_message_counts": [
+        640,
+        384
+      ],
+      "natural_post_message_rewards": [
+        1350.0,
+        793.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012393607757985592,
+      "move_tv_if_changed": 0.012393607757985592,
+      "receiver_payoff_natural": 2.0751953125,
+      "receiver_payoff_replaced": 2.068359375,
+      "apples_natural": 20.1533203125,
+      "apples_replaced": 20.1572265625,
+      "overlap_natural": 8.9951171875,
+      "overlap_replaced": 8.974609375,
+      "natural_message_counts": [
+        640,
+        384
+      ],
+      "natural_post_message_rewards": [
+        1343.5,
+        781.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013412975706160069,
+      "move_tv_if_changed": 0.013412975706160069,
+      "receiver_payoff_natural": 2.03662109375,
+      "receiver_payoff_replaced": 2.04296875,
+      "apples_natural": 20.1611328125,
+      "apples_replaced": 20.1611328125,
+      "overlap_natural": 8.888671875,
+      "overlap_replaced": 8.9208984375,
+      "natural_message_counts": [
+        569,
+        455
+      ],
+      "natural_post_message_rewards": [
+        1180.0,
+        905.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010956274345517159,
+      "move_tv_if_changed": 0.010956274345517159,
+      "receiver_payoff_natural": 2.05029296875,
+      "receiver_payoff_replaced": 2.05810546875,
+      "apples_natural": 20.1787109375,
+      "apples_replaced": 20.1806640625,
+      "overlap_natural": 9.23046875,
+      "overlap_replaced": 9.1650390625,
+      "natural_message_counts": [
+        562,
+        462
+      ],
+      "natural_post_message_rewards": [
+        1163.5,
+        936.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011733967810869217,
+      "move_tv_if_changed": 0.011733967810869217,
+      "receiver_payoff_natural": 2.04736328125,
+      "receiver_payoff_replaced": 2.04638671875,
+      "apples_natural": 20.1669921875,
+      "apples_replaced": 20.1689453125,
+      "overlap_natural": 8.3740234375,
+      "overlap_replaced": 8.404296875,
+      "natural_message_counts": [
+        540,
+        484
+      ],
+      "natural_post_message_rewards": [
+        1113.5,
+        983.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01189752109348774,
+      "move_tv_if_changed": 0.01189752109348774,
+      "receiver_payoff_natural": 2.06201171875,
+      "receiver_payoff_replaced": 2.0625,
+      "apples_natural": 20.1630859375,
+      "apples_replaced": 20.1640625,
+      "overlap_natural": 8.2080078125,
+      "overlap_replaced": 8.1708984375,
+      "natural_message_counts": [
+        548,
+        476
+      ],
+      "natural_post_message_rewards": [
+        1132.0,
+        979.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.017686843872070312,
+      "move_tv_if_changed": 0.017686843872070312,
+      "receiver_payoff_natural": 2.0478515625,
+      "receiver_payoff_replaced": 2.05078125,
+      "apples_natural": 20.1669921875,
+      "apples_replaced": 20.169921875,
+      "overlap_natural": 7.845703125,
+      "overlap_replaced": 7.876953125,
+      "natural_message_counts": [
+        521,
+        503
+      ],
+      "natural_post_message_rewards": [
+        1028.5,
+        1068.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01850070059299469,
+      "move_tv_if_changed": 0.01850070059299469,
+      "receiver_payoff_natural": 2.0302734375,
+      "receiver_payoff_replaced": 2.02783203125,
+      "apples_natural": 20.1630859375,
+      "apples_replaced": 20.1630859375,
+      "overlap_natural": 7.501953125,
+      "overlap_replaced": 7.46484375,
+      "natural_message_counts": [
+        513,
+        511
+      ],
+      "natural_post_message_rewards": [
+        1028.5,
+        1050.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01696779765188694,
+      "move_tv_if_changed": 0.01696779765188694,
+      "receiver_payoff_natural": 1.984375,
+      "receiver_payoff_replaced": 1.9775390625,
+      "apples_natural": 20.1533203125,
+      "apples_replaced": 20.15234375,
+      "overlap_natural": 7.046875,
+      "overlap_replaced": 7.0986328125,
+      "natural_message_counts": [
+        518,
+        506
+      ],
+      "natural_post_message_rewards": [
+        1063.0,
+        969.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.023261789232492447,
+      "move_tv_if_changed": 0.023261789232492447,
+      "receiver_payoff_natural": 1.97314453125,
+      "receiver_payoff_replaced": 1.97314453125,
+      "apples_natural": 20.15234375,
+      "apples_replaced": 20.150390625,
+      "overlap_natural": 7.60546875,
+      "overlap_replaced": 7.666015625,
+      "natural_message_counts": [
+        522,
+        502
+      ],
+      "natural_post_message_rewards": [
+        1034.0,
+        986.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0263269804418087,
+      "move_tv_if_changed": 0.0263269804418087,
+      "receiver_payoff_natural": 2.025390625,
+      "receiver_payoff_replaced": 2.02392578125,
+      "apples_natural": 20.1650390625,
+      "apples_replaced": 20.1689453125,
+      "overlap_natural": 7.5263671875,
+      "overlap_replaced": 7.5146484375,
+      "natural_message_counts": [
+        563,
+        461
+      ],
+      "natural_post_message_rewards": [
+        1147.0,
+        927.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.026492908596992493,
+      "move_tv_if_changed": 0.026492908596992493,
+      "receiver_payoff_natural": 2.0478515625,
+      "receiver_payoff_replaced": 2.0400390625,
+      "apples_natural": 20.1572265625,
+      "apples_replaced": 20.154296875,
+      "overlap_natural": 7.787109375,
+      "overlap_replaced": 7.7548828125,
+      "natural_message_counts": [
+        553,
+        471
+      ],
+      "natural_post_message_rewards": [
+        1150.5,
+        946.5
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02435273304581642,
+      "move_tv_if_changed": 0.02435273304581642,
+      "receiver_payoff_natural": 1.90576171875,
+      "receiver_payoff_replaced": 1.88623046875,
+      "apples_natural": 20.1767578125,
+      "apples_replaced": 20.1748046875,
+      "overlap_natural": 6.73046875,
+      "overlap_replaced": 6.8837890625,
+      "natural_message_counts": [
+        544,
+        480
+      ],
+      "natural_post_message_rewards": [
+        1058.5,
+        893.0
+      ]
+    },
+    {
+      "seed": 2,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02119465172290802,
+      "move_tv_if_changed": 0.02119465172290802,
+      "receiver_payoff_natural": 2.0,
+      "receiver_payoff_replaced": 1.99462890625,
+      "apples_natural": 20.173828125,
+      "apples_replaced": 20.1708984375,
+      "overlap_natural": 7.7685546875,
+      "overlap_replaced": 7.798828125,
+      "natural_message_counts": [
+        537,
+        487
+      ],
+      "natural_post_message_rewards": [
+        1070.0,
+        978.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.5013730919454247e-05,
+      "move_tv_if_changed": 2.5013730919454247e-05,
+      "receiver_payoff_natural": 2.87255859375,
+      "receiver_payoff_replaced": 2.87255859375,
+      "apples_natural": 12.1708984375,
+      "apples_replaced": 12.1708984375,
+      "overlap_natural": 3.3779296875,
+      "overlap_replaced": 3.3779296875,
+      "natural_message_counts": [
+        500,
+        524
+      ],
+      "natural_post_message_rewards": [
+        1383.0,
+        1558.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0044547924771904945,
+      "move_tv_if_changed": 0.0044547924771904945,
+      "receiver_payoff_natural": 3.50146484375,
+      "receiver_payoff_replaced": 3.5048828125,
+      "apples_natural": 18.849609375,
+      "apples_replaced": 18.8544921875,
+      "overlap_natural": 7.0009765625,
+      "overlap_replaced": 7.0107421875,
+      "natural_message_counts": [
+        506,
+        518
+      ],
+      "natural_post_message_rewards": [
+        1793.5,
+        1792.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007259295787662268,
+      "move_tv_if_changed": 0.007259295787662268,
+      "receiver_payoff_natural": 2.65380859375,
+      "receiver_payoff_replaced": 2.658203125,
+      "apples_natural": 19.5595703125,
+      "apples_replaced": 19.556640625,
+      "overlap_natural": 9.9052734375,
+      "overlap_replaced": 9.9169921875,
+      "natural_message_counts": [
+        493,
+        531
+      ],
+      "natural_post_message_rewards": [
+        1328.0,
+        1389.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006242654751986265,
+      "move_tv_if_changed": 0.006242654751986265,
+      "receiver_payoff_natural": 2.55908203125,
+      "receiver_payoff_replaced": 2.56005859375,
+      "apples_natural": 19.7099609375,
+      "apples_replaced": 19.71484375,
+      "overlap_natural": 11.30078125,
+      "overlap_replaced": 11.3564453125,
+      "natural_message_counts": [
+        452,
+        572
+      ],
+      "natural_post_message_rewards": [
+        1113.0,
+        1507.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007142774760723114,
+      "move_tv_if_changed": 0.007142774760723114,
+      "receiver_payoff_natural": 2.56201171875,
+      "receiver_payoff_replaced": 2.564453125,
+      "apples_natural": 19.744140625,
+      "apples_replaced": 19.74609375,
+      "overlap_natural": 11.109375,
+      "overlap_replaced": 11.0986328125,
+      "natural_message_counts": [
+        422,
+        602
+      ],
+      "natural_post_message_rewards": [
+        1057.5,
+        1566.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007377662695944309,
+      "move_tv_if_changed": 0.007377662695944309,
+      "receiver_payoff_natural": 2.48388671875,
+      "receiver_payoff_replaced": 2.486328125,
+      "apples_natural": 19.7255859375,
+      "apples_replaced": 19.7255859375,
+      "overlap_natural": 11.185546875,
+      "overlap_replaced": 11.1748046875,
+      "natural_message_counts": [
+        370,
+        654
+      ],
+      "natural_post_message_rewards": [
+        934.5,
+        1609.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004334192257374525,
+      "move_tv_if_changed": 0.004334192257374525,
+      "receiver_payoff_natural": 2.43701171875,
+      "receiver_payoff_replaced": 2.43798828125,
+      "apples_natural": 19.7490234375,
+      "apples_replaced": 19.7490234375,
+      "overlap_natural": 10.6572265625,
+      "overlap_replaced": 10.6279296875,
+      "natural_message_counts": [
+        334,
+        690
+      ],
+      "natural_post_message_rewards": [
+        790.0,
+        1705.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0036812382750213146,
+      "move_tv_if_changed": 0.0036812382750213146,
+      "receiver_payoff_natural": 2.4052734375,
+      "receiver_payoff_replaced": 2.404296875,
+      "apples_natural": 19.7529296875,
+      "apples_replaced": 19.7529296875,
+      "overlap_natural": 10.5146484375,
+      "overlap_replaced": 10.466796875,
+      "natural_message_counts": [
+        340,
+        684
+      ],
+      "natural_post_message_rewards": [
+        800.5,
+        1662.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00732227461412549,
+      "move_tv_if_changed": 0.00732227461412549,
+      "receiver_payoff_natural": 2.2265625,
+      "receiver_payoff_replaced": 2.2275390625,
+      "apples_natural": 19.7548828125,
+      "apples_replaced": 19.75390625,
+      "overlap_natural": 9.4912109375,
+      "overlap_replaced": 9.5078125,
+      "natural_message_counts": [
+        382,
+        642
+      ],
+      "natural_post_message_rewards": [
+        858.5,
+        1421.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008477742783725262,
+      "move_tv_if_changed": 0.008477742783725262,
+      "receiver_payoff_natural": 2.26171875,
+      "receiver_payoff_replaced": 2.2666015625,
+      "apples_natural": 19.7607421875,
+      "apples_replaced": 19.7626953125,
+      "overlap_natural": 8.783203125,
+      "overlap_replaced": 8.787109375,
+      "natural_message_counts": [
+        385,
+        639
+      ],
+      "natural_post_message_rewards": [
+        873.0,
+        1443.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009138545021414757,
+      "move_tv_if_changed": 0.009138545021414757,
+      "receiver_payoff_natural": 2.22607421875,
+      "receiver_payoff_replaced": 2.23388671875,
+      "apples_natural": 19.7509765625,
+      "apples_replaced": 19.7529296875,
+      "overlap_natural": 8.794921875,
+      "overlap_replaced": 8.7880859375,
+      "natural_message_counts": [
+        424,
+        600
+      ],
+      "natural_post_message_rewards": [
+        966.0,
+        1313.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013880601152777672,
+      "move_tv_if_changed": 0.013880601152777672,
+      "receiver_payoff_natural": 2.23681640625,
+      "receiver_payoff_replaced": 2.23291015625,
+      "apples_natural": 19.7412109375,
+      "apples_replaced": 19.7431640625,
+      "overlap_natural": 8.830078125,
+      "overlap_replaced": 8.794921875,
+      "natural_message_counts": [
+        514,
+        510
+      ],
+      "natural_post_message_rewards": [
+        1153.0,
+        1137.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012366460636258125,
+      "move_tv_if_changed": 0.012366460636258125,
+      "receiver_payoff_natural": 2.19873046875,
+      "receiver_payoff_replaced": 2.2021484375,
+      "apples_natural": 19.7509765625,
+      "apples_replaced": 19.75,
+      "overlap_natural": 8.7041015625,
+      "overlap_replaced": 8.7607421875,
+      "natural_message_counts": [
+        505,
+        519
+      ],
+      "natural_post_message_rewards": [
+        1135.5,
+        1116.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010295487008988857,
+      "move_tv_if_changed": 0.010295487008988857,
+      "receiver_payoff_natural": 2.16943359375,
+      "receiver_payoff_replaced": 2.169921875,
+      "apples_natural": 19.75390625,
+      "apples_replaced": 19.75390625,
+      "overlap_natural": 8.6533203125,
+      "overlap_replaced": 8.63671875,
+      "natural_message_counts": [
+        520,
+        504
+      ],
+      "natural_post_message_rewards": [
+        1144.0,
+        1077.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013191522099077702,
+      "move_tv_if_changed": 0.013191522099077702,
+      "receiver_payoff_natural": 2.150390625,
+      "receiver_payoff_replaced": 2.15234375,
+      "apples_natural": 19.7490234375,
+      "apples_replaced": 19.75,
+      "overlap_natural": 8.4287109375,
+      "overlap_replaced": 8.4140625,
+      "natural_message_counts": [
+        570,
+        454
+      ],
+      "natural_post_message_rewards": [
+        1216.5,
+        985.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007918036542832851,
+      "move_tv_if_changed": 0.007918036542832851,
+      "receiver_payoff_natural": 2.20361328125,
+      "receiver_payoff_replaced": 2.1982421875,
+      "apples_natural": 19.74609375,
+      "apples_replaced": 19.7451171875,
+      "overlap_natural": 8.4619140625,
+      "overlap_replaced": 8.55078125,
+      "natural_message_counts": [
+        593,
+        431
+      ],
+      "natural_post_message_rewards": [
+        1269.5,
+        987.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009648444131016731,
+      "move_tv_if_changed": 0.009648444131016731,
+      "receiver_payoff_natural": 2.20703125,
+      "receiver_payoff_replaced": 2.2041015625,
+      "apples_natural": 19.7568359375,
+      "apples_replaced": 19.7607421875,
+      "overlap_natural": 8.2177734375,
+      "overlap_replaced": 8.162109375,
+      "natural_message_counts": [
+        582,
+        442
+      ],
+      "natural_post_message_rewards": [
+        1301.0,
+        959.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007978004403412342,
+      "move_tv_if_changed": 0.007978004403412342,
+      "receiver_payoff_natural": 2.22998046875,
+      "receiver_payoff_replaced": 2.232421875,
+      "apples_natural": 19.7509765625,
+      "apples_replaced": 19.751953125,
+      "overlap_natural": 7.7353515625,
+      "overlap_replaced": 7.708984375,
+      "natural_message_counts": [
+        544,
+        480
+      ],
+      "natural_post_message_rewards": [
+        1234.0,
+        1049.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005425798241049051,
+      "move_tv_if_changed": 0.005425798241049051,
+      "receiver_payoff_natural": 2.17529296875,
+      "receiver_payoff_replaced": 2.166015625,
+      "apples_natural": 19.75390625,
+      "apples_replaced": 19.75390625,
+      "overlap_natural": 8.3642578125,
+      "overlap_replaced": 8.3974609375,
+      "natural_message_counts": [
+        516,
+        508
+      ],
+      "natural_post_message_rewards": [
+        1124.0,
+        1103.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005686820484697819,
+      "move_tv_if_changed": 0.005686820484697819,
+      "receiver_payoff_natural": 2.21728515625,
+      "receiver_payoff_replaced": 2.21337890625,
+      "apples_natural": 19.7529296875,
+      "apples_replaced": 19.7509765625,
+      "overlap_natural": 8.2822265625,
+      "overlap_replaced": 8.287109375,
+      "natural_message_counts": [
+        516,
+        508
+      ],
+      "natural_post_message_rewards": [
+        1114.0,
+        1156.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006989022716879845,
+      "move_tv_if_changed": 0.006989022716879845,
+      "receiver_payoff_natural": 2.23095703125,
+      "receiver_payoff_replaced": 2.2265625,
+      "apples_natural": 19.767578125,
+      "apples_replaced": 19.7646484375,
+      "overlap_natural": 8.3447265625,
+      "overlap_replaced": 8.3125,
+      "natural_message_counts": [
+        565,
+        459
+      ],
+      "natural_post_message_rewards": [
+        1218.5,
+        1066.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007597875781357288,
+      "move_tv_if_changed": 0.007597875781357288,
+      "receiver_payoff_natural": 2.1396484375,
+      "receiver_payoff_replaced": 2.140625,
+      "apples_natural": 19.7509765625,
+      "apples_replaced": 19.7470703125,
+      "overlap_natural": 7.2802734375,
+      "overlap_replaced": 7.283203125,
+      "natural_message_counts": [
+        607,
+        417
+      ],
+      "natural_post_message_rewards": [
+        1342.0,
+        849.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005279762204736471,
+      "move_tv_if_changed": 0.005279762204736471,
+      "receiver_payoff_natural": 2.12841796875,
+      "receiver_payoff_replaced": 2.12744140625,
+      "apples_natural": 19.75390625,
+      "apples_replaced": 19.7529296875,
+      "overlap_natural": 8.181640625,
+      "overlap_replaced": 8.146484375,
+      "natural_message_counts": [
+        588,
+        436
+      ],
+      "natural_post_message_rewards": [
+        1246.5,
+        933.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006429426372051239,
+      "move_tv_if_changed": 0.006429426372051239,
+      "receiver_payoff_natural": 2.14013671875,
+      "receiver_payoff_replaced": 2.1435546875,
+      "apples_natural": 19.7548828125,
+      "apples_replaced": 19.7568359375,
+      "overlap_natural": 8.1455078125,
+      "overlap_replaced": 8.1455078125,
+      "natural_message_counts": [
+        657,
+        367
+      ],
+      "natural_post_message_rewards": [
+        1458.0,
+        733.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007022848818451166,
+      "move_tv_if_changed": 0.007022848818451166,
+      "receiver_payoff_natural": 2.08056640625,
+      "receiver_payoff_replaced": 2.078125,
+      "apples_natural": 19.7705078125,
+      "apples_replaced": 19.7705078125,
+      "overlap_natural": 8.3701171875,
+      "overlap_replaced": 8.4130859375,
+      "natural_message_counts": [
+        622,
+        402
+      ],
+      "natural_post_message_rewards": [
+        1291.5,
+        839.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009290157817304134,
+      "move_tv_if_changed": 0.009290157817304134,
+      "receiver_payoff_natural": 2.0712890625,
+      "receiver_payoff_replaced": 2.0703125,
+      "apples_natural": 19.7568359375,
+      "apples_replaced": 19.751953125,
+      "overlap_natural": 8.080078125,
+      "overlap_replaced": 8.068359375,
+      "natural_message_counts": [
+        585,
+        439
+      ],
+      "natural_post_message_rewards": [
+        1167.0,
+        954.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008626282215118408,
+      "move_tv_if_changed": 0.008626282215118408,
+      "receiver_payoff_natural": 2.12451171875,
+      "receiver_payoff_replaced": 2.12451171875,
+      "apples_natural": 19.759765625,
+      "apples_replaced": 19.7607421875,
+      "overlap_natural": 7.515625,
+      "overlap_replaced": 7.509765625,
+      "natural_message_counts": [
+        565,
+        459
+      ],
+      "natural_post_message_rewards": [
+        1164.5,
+        1011.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01157398335635662,
+      "move_tv_if_changed": 0.01157398335635662,
+      "receiver_payoff_natural": 2.19384765625,
+      "receiver_payoff_replaced": 2.19287109375,
+      "apples_natural": 19.73828125,
+      "apples_replaced": 19.734375,
+      "overlap_natural": 7.046875,
+      "overlap_replaced": 7.01171875,
+      "natural_message_counts": [
+        558,
+        466
+      ],
+      "natural_post_message_rewards": [
+        1184.5,
+        1062.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011152414605021477,
+      "move_tv_if_changed": 0.011152414605021477,
+      "receiver_payoff_natural": 2.09521484375,
+      "receiver_payoff_replaced": 2.09228515625,
+      "apples_natural": 19.7421875,
+      "apples_replaced": 19.7431640625,
+      "overlap_natural": 7.1826171875,
+      "overlap_replaced": 7.20703125,
+      "natural_message_counts": [
+        580,
+        444
+      ],
+      "natural_post_message_rewards": [
+        1195.0,
+        950.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01526685431599617,
+      "move_tv_if_changed": 0.01526685431599617,
+      "receiver_payoff_natural": 2.0625,
+      "receiver_payoff_replaced": 2.06298828125,
+      "apples_natural": 19.75,
+      "apples_replaced": 19.7490234375,
+      "overlap_natural": 6.875,
+      "overlap_replaced": 6.8662109375,
+      "natural_message_counts": [
+        588,
+        436
+      ],
+      "natural_post_message_rewards": [
+        1145.5,
+        966.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01109896507114172,
+      "move_tv_if_changed": 0.01109896507114172,
+      "receiver_payoff_natural": 2.1064453125,
+      "receiver_payoff_replaced": 2.11474609375,
+      "apples_natural": 19.75390625,
+      "apples_replaced": 19.7529296875,
+      "overlap_natural": 7.2529296875,
+      "overlap_replaced": 7.2802734375,
+      "natural_message_counts": [
+        605,
+        419
+      ],
+      "natural_post_message_rewards": [
+        1245.0,
+        912.0
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011468066833913326,
+      "move_tv_if_changed": 0.011468066833913326,
+      "receiver_payoff_natural": 2.05859375,
+      "receiver_payoff_replaced": 2.056640625,
+      "apples_natural": 19.7333984375,
+      "apples_replaced": 19.7353515625,
+      "overlap_natural": 7.5263671875,
+      "overlap_replaced": 7.5390625,
+      "natural_message_counts": [
+        634,
+        390
+      ],
+      "natural_post_message_rewards": [
+        1251.5,
+        856.5
+      ]
+    },
+    {
+      "seed": 3,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012916258536279202,
+      "move_tv_if_changed": 0.012916258536279202,
+      "receiver_payoff_natural": 2.0830078125,
+      "receiver_payoff_replaced": 2.0859375,
+      "apples_natural": 19.736328125,
+      "apples_replaced": 19.7353515625,
+      "overlap_natural": 7.1181640625,
+      "overlap_replaced": 7.126953125,
+      "natural_message_counts": [
+        656,
+        368
+      ],
+      "natural_post_message_rewards": [
+        1340.5,
+        792.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 1.971347228391096e-05,
+      "move_tv_if_changed": 1.971347228391096e-05,
+      "receiver_payoff_natural": 2.82373046875,
+      "receiver_payoff_replaced": 2.82373046875,
+      "apples_natural": 12.265625,
+      "apples_replaced": 12.265625,
+      "overlap_natural": 3.5107421875,
+      "overlap_replaced": 3.5107421875,
+      "natural_message_counts": [
+        498,
+        526
+      ],
+      "natural_post_message_rewards": [
+        1373.5,
+        1518.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.001477068173699081,
+      "move_tv_if_changed": 0.001477068173699081,
+      "receiver_payoff_natural": 3.5458984375,
+      "receiver_payoff_replaced": 3.546875,
+      "apples_natural": 19.21484375,
+      "apples_replaced": 19.2177734375,
+      "overlap_natural": 7.2998046875,
+      "overlap_replaced": 7.294921875,
+      "natural_message_counts": [
+        509,
+        515
+      ],
+      "natural_post_message_rewards": [
+        1835.5,
+        1795.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006829398684203625,
+      "move_tv_if_changed": 0.006829398684203625,
+      "receiver_payoff_natural": 3.06591796875,
+      "receiver_payoff_replaced": 3.064453125,
+      "apples_natural": 19.9677734375,
+      "apples_replaced": 19.974609375,
+      "overlap_natural": 8.1923828125,
+      "overlap_replaced": 8.177734375,
+      "natural_message_counts": [
+        512,
+        512
+      ],
+      "natural_post_message_rewards": [
+        1631.5,
+        1508.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005978659726679325,
+      "move_tv_if_changed": 0.005978659726679325,
+      "receiver_payoff_natural": 2.81640625,
+      "receiver_payoff_replaced": 2.8173828125,
+      "apples_natural": 20.08203125,
+      "apples_replaced": 20.08203125,
+      "overlap_natural": 10.2626953125,
+      "overlap_replaced": 10.2578125,
+      "natural_message_counts": [
+        552,
+        472
+      ],
+      "natural_post_message_rewards": [
+        1539.5,
+        1344.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0015322802355512977,
+      "move_tv_if_changed": 0.0015322802355512977,
+      "receiver_payoff_natural": 2.71240234375,
+      "receiver_payoff_replaced": 2.71240234375,
+      "apples_natural": 20.0771484375,
+      "apples_replaced": 20.076171875,
+      "overlap_natural": 10.029296875,
+      "overlap_replaced": 10.0341796875,
+      "natural_message_counts": [
+        532,
+        492
+      ],
+      "natural_post_message_rewards": [
+        1420.5,
+        1357.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0037185908295214176,
+      "move_tv_if_changed": 0.0037185908295214176,
+      "receiver_payoff_natural": 2.53564453125,
+      "receiver_payoff_replaced": 2.54296875,
+      "apples_natural": 20.064453125,
+      "apples_replaced": 20.068359375,
+      "overlap_natural": 10.2451171875,
+      "overlap_replaced": 10.2548828125,
+      "natural_message_counts": [
+        553,
+        471
+      ],
+      "natural_post_message_rewards": [
+        1360.0,
+        1236.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007101910188794136,
+      "move_tv_if_changed": 0.007101910188794136,
+      "receiver_payoff_natural": 2.51416015625,
+      "receiver_payoff_replaced": 2.5146484375,
+      "apples_natural": 20.0810546875,
+      "apples_replaced": 20.0830078125,
+      "overlap_natural": 10.0712890625,
+      "overlap_replaced": 10.041015625,
+      "natural_message_counts": [
+        554,
+        470
+      ],
+      "natural_post_message_rewards": [
+        1423.5,
+        1151.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00438022380694747,
+      "move_tv_if_changed": 0.00438022380694747,
+      "receiver_payoff_natural": 2.4326171875,
+      "receiver_payoff_replaced": 2.4287109375,
+      "apples_natural": 20.0927734375,
+      "apples_replaced": 20.0888671875,
+      "overlap_natural": 9.8759765625,
+      "overlap_replaced": 9.8740234375,
+      "natural_message_counts": [
+        574,
+        450
+      ],
+      "natural_post_message_rewards": [
+        1413.5,
+        1077.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0046680765226483345,
+      "move_tv_if_changed": 0.0046680765226483345,
+      "receiver_payoff_natural": 2.4453125,
+      "receiver_payoff_replaced": 2.447265625,
+      "apples_natural": 20.1025390625,
+      "apples_replaced": 20.1025390625,
+      "overlap_natural": 9.892578125,
+      "overlap_replaced": 9.92578125,
+      "natural_message_counts": [
+        491,
+        533
+      ],
+      "natural_post_message_rewards": [
+        1180.0,
+        1324.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004433445166796446,
+      "move_tv_if_changed": 0.004433445166796446,
+      "receiver_payoff_natural": 2.345703125,
+      "receiver_payoff_replaced": 2.35205078125,
+      "apples_natural": 20.0908203125,
+      "apples_replaced": 20.09375,
+      "overlap_natural": 9.919921875,
+      "overlap_replaced": 9.9150390625,
+      "natural_message_counts": [
+        545,
+        479
+      ],
+      "natural_post_message_rewards": [
+        1243.5,
+        1158.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008408727124333382,
+      "move_tv_if_changed": 0.008408727124333382,
+      "receiver_payoff_natural": 2.3515625,
+      "receiver_payoff_replaced": 2.35009765625,
+      "apples_natural": 20.0888671875,
+      "apples_replaced": 20.08984375,
+      "overlap_natural": 9.666015625,
+      "overlap_replaced": 9.6884765625,
+      "natural_message_counts": [
+        497,
+        527
+      ],
+      "natural_post_message_rewards": [
+        1167.0,
+        1241.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010182240977883339,
+      "move_tv_if_changed": 0.010182240977883339,
+      "receiver_payoff_natural": 2.27685546875,
+      "receiver_payoff_replaced": 2.28369140625,
+      "apples_natural": 20.08984375,
+      "apples_replaced": 20.0966796875,
+      "overlap_natural": 9.4892578125,
+      "overlap_replaced": 9.478515625,
+      "natural_message_counts": [
+        431,
+        593
+      ],
+      "natural_post_message_rewards": [
+        1011.5,
+        1320.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01496888417750597,
+      "move_tv_if_changed": 0.01496888417750597,
+      "receiver_payoff_natural": 2.20751953125,
+      "receiver_payoff_replaced": 2.20654296875,
+      "apples_natural": 20.0966796875,
+      "apples_replaced": 20.0947265625,
+      "overlap_natural": 9.5048828125,
+      "overlap_replaced": 9.4921875,
+      "natural_message_counts": [
+        449,
+        575
+      ],
+      "natural_post_message_rewards": [
+        989.5,
+        1271.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014174317941069603,
+      "move_tv_if_changed": 0.014174317941069603,
+      "receiver_payoff_natural": 2.2763671875,
+      "receiver_payoff_replaced": 2.27685546875,
+      "apples_natural": 20.0966796875,
+      "apples_replaced": 20.0986328125,
+      "overlap_natural": 9.86328125,
+      "overlap_replaced": 9.8623046875,
+      "natural_message_counts": [
+        480,
+        544
+      ],
+      "natural_post_message_rewards": [
+        1140.5,
+        1190.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013792756013572216,
+      "move_tv_if_changed": 0.013792756013572216,
+      "receiver_payoff_natural": 2.2109375,
+      "receiver_payoff_replaced": 2.21533203125,
+      "apples_natural": 20.1025390625,
+      "apples_replaced": 20.103515625,
+      "overlap_natural": 8.7607421875,
+      "overlap_replaced": 8.79296875,
+      "natural_message_counts": [
+        507,
+        517
+      ],
+      "natural_post_message_rewards": [
+        1102.0,
+        1162.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01318429596722126,
+      "move_tv_if_changed": 0.01318429596722126,
+      "receiver_payoff_natural": 2.19775390625,
+      "receiver_payoff_replaced": 2.193359375,
+      "apples_natural": 20.091796875,
+      "apples_replaced": 20.08984375,
+      "overlap_natural": 8.1767578125,
+      "overlap_replaced": 8.2099609375,
+      "natural_message_counts": [
+        500,
+        524
+      ],
+      "natural_post_message_rewards": [
+        1105.5,
+        1145.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011468646116554737,
+      "move_tv_if_changed": 0.011468646116554737,
+      "receiver_payoff_natural": 2.16162109375,
+      "receiver_payoff_replaced": 2.1640625,
+      "apples_natural": 20.080078125,
+      "apples_replaced": 20.080078125,
+      "overlap_natural": 7.876953125,
+      "overlap_replaced": 7.9453125,
+      "natural_message_counts": [
+        508,
+        516
+      ],
+      "natural_post_message_rewards": [
+        1111.0,
+        1102.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013925625942647457,
+      "move_tv_if_changed": 0.013925625942647457,
+      "receiver_payoff_natural": 2.19970703125,
+      "receiver_payoff_replaced": 2.203125,
+      "apples_natural": 20.0732421875,
+      "apples_replaced": 20.0732421875,
+      "overlap_natural": 8.1474609375,
+      "overlap_replaced": 8.1552734375,
+      "natural_message_counts": [
+        537,
+        487
+      ],
+      "natural_post_message_rewards": [
+        1190.5,
+        1062.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013849221169948578,
+      "move_tv_if_changed": 0.013849221169948578,
+      "receiver_payoff_natural": 2.2275390625,
+      "receiver_payoff_replaced": 2.228515625,
+      "apples_natural": 20.0732421875,
+      "apples_replaced": 20.068359375,
+      "overlap_natural": 8.1396484375,
+      "overlap_replaced": 8.16015625,
+      "natural_message_counts": [
+        574,
+        450
+      ],
+      "natural_post_message_rewards": [
+        1293.0,
+        988.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01508491300046444,
+      "move_tv_if_changed": 0.01508491300046444,
+      "receiver_payoff_natural": 2.1669921875,
+      "receiver_payoff_replaced": 2.17041015625,
+      "apples_natural": 20.08984375,
+      "apples_replaced": 20.0908203125,
+      "overlap_natural": 8.3310546875,
+      "overlap_replaced": 8.3056640625,
+      "natural_message_counts": [
+        596,
+        428
+      ],
+      "natural_post_message_rewards": [
+        1324.5,
+        894.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012453388422727585,
+      "move_tv_if_changed": 0.012453388422727585,
+      "receiver_payoff_natural": 2.14208984375,
+      "receiver_payoff_replaced": 2.142578125,
+      "apples_natural": 20.0869140625,
+      "apples_replaced": 20.0869140625,
+      "overlap_natural": 6.8232421875,
+      "overlap_replaced": 6.830078125,
+      "natural_message_counts": [
+        591,
+        433
+      ],
+      "natural_post_message_rewards": [
+        1256.5,
+        937.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010912083089351654,
+      "move_tv_if_changed": 0.010912083089351654,
+      "receiver_payoff_natural": 2.1416015625,
+      "receiver_payoff_replaced": 2.138671875,
+      "apples_natural": 20.1015625,
+      "apples_replaced": 20.1015625,
+      "overlap_natural": 7.4912109375,
+      "overlap_replaced": 7.4833984375,
+      "natural_message_counts": [
+        580,
+        444
+      ],
+      "natural_post_message_rewards": [
+        1255.5,
+        937.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013375910930335522,
+      "move_tv_if_changed": 0.013375910930335522,
+      "receiver_payoff_natural": 2.1767578125,
+      "receiver_payoff_replaced": 2.17529296875,
+      "apples_natural": 20.0859375,
+      "apples_replaced": 20.0888671875,
+      "overlap_natural": 7.087890625,
+      "overlap_replaced": 7.0458984375,
+      "natural_message_counts": [
+        550,
+        474
+      ],
+      "natural_post_message_rewards": [
+        1214.5,
+        1014.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.018021196126937866,
+      "move_tv_if_changed": 0.018021196126937866,
+      "receiver_payoff_natural": 2.123046875,
+      "receiver_payoff_replaced": 2.1259765625,
+      "apples_natural": 20.109375,
+      "apples_replaced": 20.1044921875,
+      "overlap_natural": 7.6728515625,
+      "overlap_replaced": 7.6962890625,
+      "natural_message_counts": [
+        558,
+        466
+      ],
+      "natural_post_message_rewards": [
+        1187.0,
+        987.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014073082245886326,
+      "move_tv_if_changed": 0.014073082245886326,
+      "receiver_payoff_natural": 2.08349609375,
+      "receiver_payoff_replaced": 2.08349609375,
+      "apples_natural": 20.099609375,
+      "apples_replaced": 20.1005859375,
+      "overlap_natural": 7.5166015625,
+      "overlap_replaced": 7.5205078125,
+      "natural_message_counts": [
+        551,
+        473
+      ],
+      "natural_post_message_rewards": [
+        1154.0,
+        979.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0138032715767622,
+      "move_tv_if_changed": 0.0138032715767622,
+      "receiver_payoff_natural": 2.0537109375,
+      "receiver_payoff_replaced": 2.0439453125,
+      "apples_natural": 20.1025390625,
+      "apples_replaced": 20.0966796875,
+      "overlap_natural": 7.5458984375,
+      "overlap_replaced": 7.5498046875,
+      "natural_message_counts": [
+        540,
+        484
+      ],
+      "natural_post_message_rewards": [
+        1072.0,
+        1031.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014506254345178604,
+      "move_tv_if_changed": 0.014506254345178604,
+      "receiver_payoff_natural": 2.0927734375,
+      "receiver_payoff_replaced": 2.09521484375,
+      "apples_natural": 20.0947265625,
+      "apples_replaced": 20.095703125,
+      "overlap_natural": 7.783203125,
+      "overlap_replaced": 7.7744140625,
+      "natural_message_counts": [
+        494,
+        530
+      ],
+      "natural_post_message_rewards": [
+        1018.0,
+        1125.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.018480747938156128,
+      "move_tv_if_changed": 0.018480747938156128,
+      "receiver_payoff_natural": 2.14501953125,
+      "receiver_payoff_replaced": 2.1455078125,
+      "apples_natural": 20.0966796875,
+      "apples_replaced": 20.0927734375,
+      "overlap_natural": 7.771484375,
+      "overlap_replaced": 7.7841796875,
+      "natural_message_counts": [
+        483,
+        541
+      ],
+      "natural_post_message_rewards": [
+        1005.5,
+        1191.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.017640892416238785,
+      "move_tv_if_changed": 0.017640892416238785,
+      "receiver_payoff_natural": 2.1162109375,
+      "receiver_payoff_replaced": 2.119140625,
+      "apples_natural": 20.099609375,
+      "apples_replaced": 20.0966796875,
+      "overlap_natural": 7.8798828125,
+      "overlap_replaced": 7.83203125,
+      "natural_message_counts": [
+        489,
+        535
+      ],
+      "natural_post_message_rewards": [
+        1000.0,
+        1167.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.023272933438420296,
+      "move_tv_if_changed": 0.023272933438420296,
+      "receiver_payoff_natural": 2.08642578125,
+      "receiver_payoff_replaced": 2.08056640625,
+      "apples_natural": 20.10546875,
+      "apples_replaced": 20.1083984375,
+      "overlap_natural": 8.1318359375,
+      "overlap_replaced": 8.115234375,
+      "natural_message_counts": [
+        449,
+        575
+      ],
+      "natural_post_message_rewards": [
+        915.0,
+        1221.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02015182375907898,
+      "move_tv_if_changed": 0.02015182375907898,
+      "receiver_payoff_natural": 2.09765625,
+      "receiver_payoff_replaced": 2.10009765625,
+      "apples_natural": 20.1005859375,
+      "apples_replaced": 20.099609375,
+      "overlap_natural": 7.9833984375,
+      "overlap_replaced": 8.0126953125,
+      "natural_message_counts": [
+        429,
+        595
+      ],
+      "natural_post_message_rewards": [
+        877.5,
+        1270.5
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01989975944161415,
+      "move_tv_if_changed": 0.01989975944161415,
+      "receiver_payoff_natural": 2.072265625,
+      "receiver_payoff_replaced": 2.06591796875,
+      "apples_natural": 20.08984375,
+      "apples_replaced": 20.0927734375,
+      "overlap_natural": 7.640625,
+      "overlap_replaced": 7.6552734375,
+      "natural_message_counts": [
+        451,
+        573
+      ],
+      "natural_post_message_rewards": [
+        891.0,
+        1231.0
+      ]
+    },
+    {
+      "seed": 4,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02400832623243332,
+      "move_tv_if_changed": 0.02400832623243332,
+      "receiver_payoff_natural": 2.07421875,
+      "receiver_payoff_replaced": 2.07080078125,
+      "apples_natural": 20.083984375,
+      "apples_replaced": 20.0810546875,
+      "overlap_natural": 7.501953125,
+      "overlap_replaced": 7.5068359375,
+      "natural_message_counts": [
+        522,
+        502
+      ],
+      "natural_post_message_rewards": [
+        1122.5,
+        1001.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 1.9151724700350314e-05,
+      "move_tv_if_changed": 1.9151724700350314e-05,
+      "receiver_payoff_natural": 2.8623046875,
+      "receiver_payoff_replaced": 2.8623046875,
+      "apples_natural": 12.2890625,
+      "apples_replaced": 12.2890625,
+      "overlap_natural": 3.642578125,
+      "overlap_replaced": 3.642578125,
+      "natural_message_counts": [
+        513,
+        511
+      ],
+      "natural_post_message_rewards": [
+        1463.0,
+        1468.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0019834856502711773,
+      "move_tv_if_changed": 0.0019834856502711773,
+      "receiver_payoff_natural": 3.357421875,
+      "receiver_payoff_replaced": 3.3544921875,
+      "apples_natural": 19.0478515625,
+      "apples_replaced": 19.044921875,
+      "overlap_natural": 7.787109375,
+      "overlap_replaced": 7.775390625,
+      "natural_message_counts": [
+        525,
+        499
+      ],
+      "natural_post_message_rewards": [
+        1755.5,
+        1682.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004688276909291744,
+      "move_tv_if_changed": 0.004688276909291744,
+      "receiver_payoff_natural": 2.873046875,
+      "receiver_payoff_replaced": 2.8818359375,
+      "apples_natural": 19.5625,
+      "apples_replaced": 19.5654296875,
+      "overlap_natural": 9.841796875,
+      "overlap_replaced": 9.8408203125,
+      "natural_message_counts": [
+        515,
+        509
+      ],
+      "natural_post_message_rewards": [
+        1454.5,
+        1487.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0030229459516704082,
+      "move_tv_if_changed": 0.0030229459516704082,
+      "receiver_payoff_natural": 2.7431640625,
+      "receiver_payoff_replaced": 2.7421875,
+      "apples_natural": 19.794921875,
+      "apples_replaced": 19.7919921875,
+      "overlap_natural": 11.3896484375,
+      "overlap_replaced": 11.3974609375,
+      "natural_message_counts": [
+        571,
+        453
+      ],
+      "natural_post_message_rewards": [
+        1523.5,
+        1285.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005260726436972618,
+      "move_tv_if_changed": 0.005260726436972618,
+      "receiver_payoff_natural": 2.609375,
+      "receiver_payoff_replaced": 2.60986328125,
+      "apples_natural": 19.8271484375,
+      "apples_replaced": 19.8271484375,
+      "overlap_natural": 12.046875,
+      "overlap_replaced": 12.03125,
+      "natural_message_counts": [
+        630,
+        394
+      ],
+      "natural_post_message_rewards": [
+        1636.5,
+        1035.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007885705679655075,
+      "move_tv_if_changed": 0.007885705679655075,
+      "receiver_payoff_natural": 2.5078125,
+      "receiver_payoff_replaced": 2.49462890625,
+      "apples_natural": 19.822265625,
+      "apples_replaced": 19.8173828125,
+      "overlap_natural": 11.5322265625,
+      "overlap_replaced": 11.51171875,
+      "natural_message_counts": [
+        633,
+        391
+      ],
+      "natural_post_message_rewards": [
+        1600.0,
+        968.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006961314473301172,
+      "move_tv_if_changed": 0.006961314473301172,
+      "receiver_payoff_natural": 2.3876953125,
+      "receiver_payoff_replaced": 2.38427734375,
+      "apples_natural": 19.8134765625,
+      "apples_replaced": 19.8115234375,
+      "overlap_natural": 9.8671875,
+      "overlap_replaced": 9.861328125,
+      "natural_message_counts": [
+        608,
+        416
+      ],
+      "natural_post_message_rewards": [
+        1443.5,
+        1001.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009695744141936302,
+      "move_tv_if_changed": 0.009695744141936302,
+      "receiver_payoff_natural": 2.3701171875,
+      "receiver_payoff_replaced": 2.3671875,
+      "apples_natural": 19.8134765625,
+      "apples_replaced": 19.8173828125,
+      "overlap_natural": 9.169921875,
+      "overlap_replaced": 9.1357421875,
+      "natural_message_counts": [
+        613,
+        411
+      ],
+      "natural_post_message_rewards": [
+        1456.0,
+        971.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010907785035669804,
+      "move_tv_if_changed": 0.010907785035669804,
+      "receiver_payoff_natural": 2.30712890625,
+      "receiver_payoff_replaced": 2.3076171875,
+      "apples_natural": 19.81640625,
+      "apples_replaced": 19.818359375,
+      "overlap_natural": 9.8720703125,
+      "overlap_replaced": 9.89453125,
+      "natural_message_counts": [
+        614,
+        410
+      ],
+      "natural_post_message_rewards": [
+        1413.5,
+        949.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011786675080657005,
+      "move_tv_if_changed": 0.011786675080657005,
+      "receiver_payoff_natural": 2.21923828125,
+      "receiver_payoff_replaced": 2.22119140625,
+      "apples_natural": 19.826171875,
+      "apples_replaced": 19.82421875,
+      "overlap_natural": 9.6708984375,
+      "overlap_replaced": 9.6552734375,
+      "natural_message_counts": [
+        663,
+        361
+      ],
+      "natural_post_message_rewards": [
+        1482.5,
+        790.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010141702368855476,
+      "move_tv_if_changed": 0.010141702368855476,
+      "receiver_payoff_natural": 2.2724609375,
+      "receiver_payoff_replaced": 2.279296875,
+      "apples_natural": 19.83203125,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 9.578125,
+      "overlap_replaced": 9.5908203125,
+      "natural_message_counts": [
+        578,
+        446
+      ],
+      "natural_post_message_rewards": [
+        1347.0,
+        980.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008609101176261902,
+      "move_tv_if_changed": 0.008609101176261902,
+      "receiver_payoff_natural": 2.08349609375,
+      "receiver_payoff_replaced": 2.08154296875,
+      "apples_natural": 19.8291015625,
+      "apples_replaced": 19.830078125,
+      "overlap_natural": 9.3154296875,
+      "overlap_replaced": 9.31640625,
+      "natural_message_counts": [
+        645,
+        379
+      ],
+      "natural_post_message_rewards": [
+        1332.0,
+        801.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009352868422865868,
+      "move_tv_if_changed": 0.009352868422865868,
+      "receiver_payoff_natural": 2.1796875,
+      "receiver_payoff_replaced": 2.17578125,
+      "apples_natural": 19.8115234375,
+      "apples_replaced": 19.810546875,
+      "overlap_natural": 8.9697265625,
+      "overlap_replaced": 8.935546875,
+      "natural_message_counts": [
+        592,
+        432
+      ],
+      "natural_post_message_rewards": [
+        1298.5,
+        933.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007713166065514088,
+      "move_tv_if_changed": 0.007713166065514088,
+      "receiver_payoff_natural": 2.224609375,
+      "receiver_payoff_replaced": 2.224609375,
+      "apples_natural": 19.80859375,
+      "apples_replaced": 19.8115234375,
+      "overlap_natural": 9.064453125,
+      "overlap_replaced": 9.125,
+      "natural_message_counts": [
+        624,
+        400
+      ],
+      "natural_post_message_rewards": [
+        1417.0,
+        861.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0069771115668118,
+      "move_tv_if_changed": 0.0069771115668118,
+      "receiver_payoff_natural": 2.19580078125,
+      "receiver_payoff_replaced": 2.20166015625,
+      "apples_natural": 19.791015625,
+      "apples_replaced": 19.791015625,
+      "overlap_natural": 8.8544921875,
+      "overlap_replaced": 8.810546875,
+      "natural_message_counts": [
+        652,
+        372
+      ],
+      "natural_post_message_rewards": [
+        1475.0,
+        773.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008824735879898071,
+      "move_tv_if_changed": 0.008824735879898071,
+      "receiver_payoff_natural": 2.0751953125,
+      "receiver_payoff_replaced": 2.07275390625,
+      "apples_natural": 19.8076171875,
+      "apples_replaced": 19.810546875,
+      "overlap_natural": 8.427734375,
+      "overlap_replaced": 8.41015625,
+      "natural_message_counts": [
+        629,
+        395
+      ],
+      "natural_post_message_rewards": [
+        1326.0,
+        799.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00823867879807949,
+      "move_tv_if_changed": 0.00823867879807949,
+      "receiver_payoff_natural": 2.12451171875,
+      "receiver_payoff_replaced": 2.11767578125,
+      "apples_natural": 19.82421875,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 7.82421875,
+      "overlap_replaced": 7.830078125,
+      "natural_message_counts": [
+        633,
+        391
+      ],
+      "natural_post_message_rewards": [
+        1388.0,
+        787.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009705876931548119,
+      "move_tv_if_changed": 0.009705876931548119,
+      "receiver_payoff_natural": 2.15966796875,
+      "receiver_payoff_replaced": 2.154296875,
+      "apples_natural": 19.82421875,
+      "apples_replaced": 19.82421875,
+      "overlap_natural": 8.2060546875,
+      "overlap_replaced": 8.181640625,
+      "natural_message_counts": [
+        681,
+        343
+      ],
+      "natural_post_message_rewards": [
+        1467.0,
+        744.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.015361372381448746,
+      "move_tv_if_changed": 0.015361372381448746,
+      "receiver_payoff_natural": 2.12451171875,
+      "receiver_payoff_replaced": 2.12939453125,
+      "apples_natural": 19.8271484375,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 7.8857421875,
+      "overlap_replaced": 7.9306640625,
+      "natural_message_counts": [
+        607,
+        417
+      ],
+      "natural_post_message_rewards": [
+        1256.0,
+        919.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.015699051320552826,
+      "move_tv_if_changed": 0.015699051320552826,
+      "receiver_payoff_natural": 2.18603515625,
+      "receiver_payoff_replaced": 2.18798828125,
+      "apples_natural": 19.818359375,
+      "apples_replaced": 19.82421875,
+      "overlap_natural": 7.763671875,
+      "overlap_replaced": 7.751953125,
+      "natural_message_counts": [
+        539,
+        485
+      ],
+      "natural_post_message_rewards": [
+        1149.5,
+        1089.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014789038337767124,
+      "move_tv_if_changed": 0.014789038337767124,
+      "receiver_payoff_natural": 2.1474609375,
+      "receiver_payoff_replaced": 2.13916015625,
+      "apples_natural": 19.830078125,
+      "apples_replaced": 19.828125,
+      "overlap_natural": 7.666015625,
+      "overlap_replaced": 7.65234375,
+      "natural_message_counts": [
+        584,
+        440
+      ],
+      "natural_post_message_rewards": [
+        1246.5,
+        952.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013435421511530876,
+      "move_tv_if_changed": 0.013435421511530876,
+      "receiver_payoff_natural": 2.169921875,
+      "receiver_payoff_replaced": 2.1669921875,
+      "apples_natural": 19.8125,
+      "apples_replaced": 19.8095703125,
+      "overlap_natural": 7.24609375,
+      "overlap_replaced": 7.2998046875,
+      "natural_message_counts": [
+        623,
+        401
+      ],
+      "natural_post_message_rewards": [
+        1377.0,
+        845.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008520662784576416,
+      "move_tv_if_changed": 0.008520662784576416,
+      "receiver_payoff_natural": 2.15673828125,
+      "receiver_payoff_replaced": 2.1572265625,
+      "apples_natural": 19.8330078125,
+      "apples_replaced": 19.833984375,
+      "overlap_natural": 7.748046875,
+      "overlap_replaced": 7.7685546875,
+      "natural_message_counts": [
+        655,
+        369
+      ],
+      "natural_post_message_rewards": [
+        1422.0,
+        786.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00828541163355112,
+      "move_tv_if_changed": 0.00828541163355112,
+      "receiver_payoff_natural": 2.12158203125,
+      "receiver_payoff_replaced": 2.1220703125,
+      "apples_natural": 19.828125,
+      "apples_replaced": 19.830078125,
+      "overlap_natural": 7.4892578125,
+      "overlap_replaced": 7.4951171875,
+      "natural_message_counts": [
+        696,
+        328
+      ],
+      "natural_post_message_rewards": [
+        1507.5,
+        665.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007555822376161814,
+      "move_tv_if_changed": 0.007555822376161814,
+      "receiver_payoff_natural": 2.1123046875,
+      "receiver_payoff_replaced": 2.109375,
+      "apples_natural": 19.8173828125,
+      "apples_replaced": 19.8134765625,
+      "overlap_natural": 7.1923828125,
+      "overlap_replaced": 7.201171875,
+      "natural_message_counts": [
+        681,
+        343
+      ],
+      "natural_post_message_rewards": [
+        1476.5,
+        686.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004879118874669075,
+      "move_tv_if_changed": 0.004879118874669075,
+      "receiver_payoff_natural": 2.1240234375,
+      "receiver_payoff_replaced": 2.13134765625,
+      "apples_natural": 19.8212890625,
+      "apples_replaced": 19.8212890625,
+      "overlap_natural": 7.3369140625,
+      "overlap_replaced": 7.3232421875,
+      "natural_message_counts": [
+        678,
+        346
+      ],
+      "natural_post_message_rewards": [
+        1471.5,
+        703.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0048270877450704575,
+      "move_tv_if_changed": 0.0048270877450704575,
+      "receiver_payoff_natural": 2.060546875,
+      "receiver_payoff_replaced": 2.05859375,
+      "apples_natural": 19.818359375,
+      "apples_replaced": 19.8232421875,
+      "overlap_natural": 7.2216796875,
+      "overlap_replaced": 7.1875,
+      "natural_message_counts": [
+        683,
+        341
+      ],
+      "natural_post_message_rewards": [
+        1438.5,
+        671.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0075998008251190186,
+      "move_tv_if_changed": 0.0075998008251190186,
+      "receiver_payoff_natural": 2.0556640625,
+      "receiver_payoff_replaced": 2.05810546875,
+      "apples_natural": 19.8125,
+      "apples_replaced": 19.8134765625,
+      "overlap_natural": 6.8408203125,
+      "overlap_replaced": 6.8330078125,
+      "natural_message_counts": [
+        706,
+        318
+      ],
+      "natural_post_message_rewards": [
+        1472.0,
+        633.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007800474297255278,
+      "move_tv_if_changed": 0.007800474297255278,
+      "receiver_payoff_natural": 2.025390625,
+      "receiver_payoff_replaced": 2.017578125,
+      "apples_natural": 19.8125,
+      "apples_replaced": 19.8125,
+      "overlap_natural": 6.77734375,
+      "overlap_replaced": 6.794921875,
+      "natural_message_counts": [
+        656,
+        368
+      ],
+      "natural_post_message_rewards": [
+        1345.0,
+        729.0
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004921087063848972,
+      "move_tv_if_changed": 0.004921087063848972,
+      "receiver_payoff_natural": 2.02734375,
+      "receiver_payoff_replaced": 2.02685546875,
+      "apples_natural": 19.82421875,
+      "apples_replaced": 19.822265625,
+      "overlap_natural": 6.6494140625,
+      "overlap_replaced": 6.65625,
+      "natural_message_counts": [
+        632,
+        392
+      ],
+      "natural_post_message_rewards": [
+        1271.5,
+        804.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009650797583162785,
+      "move_tv_if_changed": 0.009650797583162785,
+      "receiver_payoff_natural": 1.97216796875,
+      "receiver_payoff_replaced": 1.97216796875,
+      "apples_natural": 19.82421875,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 6.5546875,
+      "overlap_replaced": 6.5654296875,
+      "natural_message_counts": [
+        640,
+        384
+      ],
+      "natural_post_message_rewards": [
+        1281.0,
+        738.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007769082672894001,
+      "move_tv_if_changed": 0.007769082672894001,
+      "receiver_payoff_natural": 2.01318359375,
+      "receiver_payoff_replaced": 2.00390625,
+      "apples_natural": 19.826171875,
+      "apples_replaced": 19.8251953125,
+      "overlap_natural": 7.1630859375,
+      "overlap_replaced": 7.11328125,
+      "natural_message_counts": [
+        638,
+        386
+      ],
+      "natural_post_message_rewards": [
+        1287.0,
+        774.5
+      ]
+    },
+    {
+      "seed": 5,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006891160272061825,
+      "move_tv_if_changed": 0.006891160272061825,
+      "receiver_payoff_natural": 2.04833984375,
+      "receiver_payoff_replaced": 2.04638671875,
+      "apples_natural": 19.8203125,
+      "apples_replaced": 19.8203125,
+      "overlap_natural": 6.5224609375,
+      "overlap_replaced": 6.5615234375,
+      "natural_message_counts": [
+        676,
+        348
+      ],
+      "natural_post_message_rewards": [
+        1444.0,
+        653.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.0151281205471605e-05,
+      "move_tv_if_changed": 2.0151281205471605e-05,
+      "receiver_payoff_natural": 2.9140625,
+      "receiver_payoff_replaced": 2.9140625,
+      "apples_natural": 12.3935546875,
+      "apples_replaced": 12.3935546875,
+      "overlap_natural": 3.396484375,
+      "overlap_replaced": 3.396484375,
+      "natural_message_counts": [
+        525,
+        499
+      ],
+      "natural_post_message_rewards": [
+        1559.0,
+        1425.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0026070461608469486,
+      "move_tv_if_changed": 0.0026070461608469486,
+      "receiver_payoff_natural": 3.59130859375,
+      "receiver_payoff_replaced": 3.587890625,
+      "apples_natural": 19.353515625,
+      "apples_replaced": 19.3427734375,
+      "overlap_natural": 7.673828125,
+      "overlap_replaced": 7.6748046875,
+      "natural_message_counts": [
+        515,
+        509
+      ],
+      "natural_post_message_rewards": [
+        1880.0,
+        1797.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0034023760817945004,
+      "move_tv_if_changed": 0.0034023760817945004,
+      "receiver_payoff_natural": 3.15283203125,
+      "receiver_payoff_replaced": 3.15185546875,
+      "apples_natural": 19.9814453125,
+      "apples_replaced": 19.978515625,
+      "overlap_natural": 9.5078125,
+      "overlap_replaced": 9.4873046875,
+      "natural_message_counts": [
+        531,
+        493
+      ],
+      "natural_post_message_rewards": [
+        1657.0,
+        1571.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004184402991086245,
+      "move_tv_if_changed": 0.004184402991086245,
+      "receiver_payoff_natural": 2.90283203125,
+      "receiver_payoff_replaced": 2.89892578125,
+      "apples_natural": 20.1015625,
+      "apples_replaced": 20.1005859375,
+      "overlap_natural": 10.421875,
+      "overlap_replaced": 10.3828125,
+      "natural_message_counts": [
+        495,
+        529
+      ],
+      "natural_post_message_rewards": [
+        1425.5,
+        1547.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008440311998128891,
+      "move_tv_if_changed": 0.008440311998128891,
+      "receiver_payoff_natural": 2.76806640625,
+      "receiver_payoff_replaced": 2.7646484375,
+      "apples_natural": 20.10546875,
+      "apples_replaced": 20.1044921875,
+      "overlap_natural": 12.591796875,
+      "overlap_replaced": 12.5673828125,
+      "natural_message_counts": [
+        493,
+        531
+      ],
+      "natural_post_message_rewards": [
+        1381.0,
+        1453.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008683748543262482,
+      "move_tv_if_changed": 0.008683748543262482,
+      "receiver_payoff_natural": 2.64794921875,
+      "receiver_payoff_replaced": 2.6494140625,
+      "apples_natural": 20.1376953125,
+      "apples_replaced": 20.13671875,
+      "overlap_natural": 11.7890625,
+      "overlap_replaced": 11.7919921875,
+      "natural_message_counts": [
+        541,
+        483
+      ],
+      "natural_post_message_rewards": [
+        1451.5,
+        1260.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00777351763099432,
+      "move_tv_if_changed": 0.00777351763099432,
+      "receiver_payoff_natural": 2.51318359375,
+      "receiver_payoff_replaced": 2.51611328125,
+      "apples_natural": 20.150390625,
+      "apples_replaced": 20.1513671875,
+      "overlap_natural": 11.2294921875,
+      "overlap_replaced": 11.1669921875,
+      "natural_message_counts": [
+        606,
+        418
+      ],
+      "natural_post_message_rewards": [
+        1528.0,
+        1045.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0055337888188660145,
+      "move_tv_if_changed": 0.0055337888188660145,
+      "receiver_payoff_natural": 2.39453125,
+      "receiver_payoff_replaced": 2.390625,
+      "apples_natural": 20.1298828125,
+      "apples_replaced": 20.130859375,
+      "overlap_natural": 9.9052734375,
+      "overlap_replaced": 9.9462890625,
+      "natural_message_counts": [
+        620,
+        404
+      ],
+      "natural_post_message_rewards": [
+        1444.5,
+        1007.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.007016836199909449,
+      "move_tv_if_changed": 0.007016836199909449,
+      "receiver_payoff_natural": 2.416015625,
+      "receiver_payoff_replaced": 2.427734375,
+      "apples_natural": 20.13671875,
+      "apples_replaced": 20.138671875,
+      "overlap_natural": 11.009765625,
+      "overlap_replaced": 10.9833984375,
+      "natural_message_counts": [
+        670,
+        354
+      ],
+      "natural_post_message_rewards": [
+        1613.5,
+        860.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008266599848866463,
+      "move_tv_if_changed": 0.008266599848866463,
+      "receiver_payoff_natural": 2.36328125,
+      "receiver_payoff_replaced": 2.36279296875,
+      "apples_natural": 20.140625,
+      "apples_replaced": 20.1396484375,
+      "overlap_natural": 10.5400390625,
+      "overlap_replaced": 10.5703125,
+      "natural_message_counts": [
+        669,
+        355
+      ],
+      "natural_post_message_rewards": [
+        1564.0,
+        856.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008450912311673164,
+      "move_tv_if_changed": 0.008450912311673164,
+      "receiver_payoff_natural": 2.3232421875,
+      "receiver_payoff_replaced": 2.328125,
+      "apples_natural": 20.1376953125,
+      "apples_replaced": 20.13671875,
+      "overlap_natural": 10.693359375,
+      "overlap_replaced": 10.7216796875,
+      "natural_message_counts": [
+        612,
+        412
+      ],
+      "natural_post_message_rewards": [
+        1392.5,
+        986.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010470575653016567,
+      "move_tv_if_changed": 0.010470575653016567,
+      "receiver_payoff_natural": 2.26025390625,
+      "receiver_payoff_replaced": 2.26171875,
+      "apples_natural": 20.1474609375,
+      "apples_replaced": 20.146484375,
+      "overlap_natural": 11.0947265625,
+      "overlap_replaced": 11.029296875,
+      "natural_message_counts": [
+        646,
+        378
+      ],
+      "natural_post_message_rewards": [
+        1449.5,
+        865.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.012016494758427143,
+      "move_tv_if_changed": 0.012016494758427143,
+      "receiver_payoff_natural": 2.27685546875,
+      "receiver_payoff_replaced": 2.27783203125,
+      "apples_natural": 20.1572265625,
+      "apples_replaced": 20.1572265625,
+      "overlap_natural": 10.3203125,
+      "overlap_replaced": 10.3310546875,
+      "natural_message_counts": [
+        630,
+        394
+      ],
+      "natural_post_message_rewards": [
+        1423.0,
+        908.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.013232288882136345,
+      "move_tv_if_changed": 0.013232288882136345,
+      "receiver_payoff_natural": 2.1767578125,
+      "receiver_payoff_replaced": 2.173828125,
+      "apples_natural": 20.130859375,
+      "apples_replaced": 20.130859375,
+      "overlap_natural": 9.4765625,
+      "overlap_replaced": 9.4658203125,
+      "natural_message_counts": [
+        650,
+        374
+      ],
+      "natural_post_message_rewards": [
+        1398.0,
+        831.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.014756396412849426,
+      "move_tv_if_changed": 0.014756396412849426,
+      "receiver_payoff_natural": 2.18994140625,
+      "receiver_payoff_replaced": 2.189453125,
+      "apples_natural": 20.15234375,
+      "apples_replaced": 20.1484375,
+      "overlap_natural": 10.0166015625,
+      "overlap_replaced": 10.0302734375,
+      "natural_message_counts": [
+        630,
+        394
+      ],
+      "natural_post_message_rewards": [
+        1385.5,
+        857.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.016430415213108063,
+      "move_tv_if_changed": 0.016430415213108063,
+      "receiver_payoff_natural": 2.2099609375,
+      "receiver_payoff_replaced": 2.20703125,
+      "apples_natural": 20.138671875,
+      "apples_replaced": 20.1396484375,
+      "overlap_natural": 9.5576171875,
+      "overlap_replaced": 9.5283203125,
+      "natural_message_counts": [
+        555,
+        469
+      ],
+      "natural_post_message_rewards": [
+        1281.0,
+        982.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02226288616657257,
+      "move_tv_if_changed": 0.02226288616657257,
+      "receiver_payoff_natural": 2.35888671875,
+      "receiver_payoff_replaced": 2.35400390625,
+      "apples_natural": 20.158203125,
+      "apples_replaced": 20.1591796875,
+      "overlap_natural": 8.943359375,
+      "overlap_replaced": 8.951171875,
+      "natural_message_counts": [
+        561,
+        463
+      ],
+      "natural_post_message_rewards": [
+        1337.0,
+        1078.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.020159371197223663,
+      "move_tv_if_changed": 0.020159371197223663,
+      "receiver_payoff_natural": 2.37939453125,
+      "receiver_payoff_replaced": 2.37109375,
+      "apples_natural": 20.1533203125,
+      "apples_replaced": 20.1513671875,
+      "overlap_natural": 8.5068359375,
+      "overlap_replaced": 8.5126953125,
+      "natural_message_counts": [
+        524,
+        500
+      ],
+      "natural_post_message_rewards": [
+        1236.0,
+        1200.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.016626466065645218,
+      "move_tv_if_changed": 0.016626466065645218,
+      "receiver_payoff_natural": 2.265625,
+      "receiver_payoff_replaced": 2.25634765625,
+      "apples_natural": 20.15234375,
+      "apples_replaced": 20.150390625,
+      "overlap_natural": 8.8447265625,
+      "overlap_replaced": 8.8115234375,
+      "natural_message_counts": [
+        565,
+        459
+      ],
+      "natural_post_message_rewards": [
+        1333.5,
+        986.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.017658617347478867,
+      "move_tv_if_changed": 0.017658617347478867,
+      "receiver_payoff_natural": 2.31103515625,
+      "receiver_payoff_replaced": 2.3095703125,
+      "apples_natural": 20.146484375,
+      "apples_replaced": 20.146484375,
+      "overlap_natural": 8.8330078125,
+      "overlap_replaced": 8.8193359375,
+      "natural_message_counts": [
+        532,
+        492
+      ],
+      "natural_post_message_rewards": [
+        1272.0,
+        1094.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.019595541059970856,
+      "move_tv_if_changed": 0.019595541059970856,
+      "receiver_payoff_natural": 2.36328125,
+      "receiver_payoff_replaced": 2.36572265625,
+      "apples_natural": 20.13671875,
+      "apples_replaced": 20.1357421875,
+      "overlap_natural": 8.7783203125,
+      "overlap_replaced": 8.783203125,
+      "natural_message_counts": [
+        528,
+        496
+      ],
+      "natural_post_message_rewards": [
+        1254.5,
+        1165.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.023631956428289413,
+      "move_tv_if_changed": 0.023631956428289413,
+      "receiver_payoff_natural": 2.283203125,
+      "receiver_payoff_replaced": 2.27587890625,
+      "apples_natural": 20.134765625,
+      "apples_replaced": 20.12890625,
+      "overlap_natural": 8.4091796875,
+      "overlap_replaced": 8.4169921875,
+      "natural_message_counts": [
+        550,
+        474
+      ],
+      "natural_post_message_rewards": [
+        1292.0,
+        1046.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.019243502989411354,
+      "move_tv_if_changed": 0.019243502989411354,
+      "receiver_payoff_natural": 2.26708984375,
+      "receiver_payoff_replaced": 2.2744140625,
+      "apples_natural": 20.146484375,
+      "apples_replaced": 20.146484375,
+      "overlap_natural": 9.0703125,
+      "overlap_replaced": 9.005859375,
+      "natural_message_counts": [
+        547,
+        477
+      ],
+      "natural_post_message_rewards": [
+        1246.0,
+        1075.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.022905249148607254,
+      "move_tv_if_changed": 0.022905249148607254,
+      "receiver_payoff_natural": 2.33349609375,
+      "receiver_payoff_replaced": 2.3359375,
+      "apples_natural": 20.1591796875,
+      "apples_replaced": 20.1630859375,
+      "overlap_natural": 8.875,
+      "overlap_replaced": 8.8583984375,
+      "natural_message_counts": [
+        516,
+        508
+      ],
+      "natural_post_message_rewards": [
+        1232.0,
+        1157.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0214042030274868,
+      "move_tv_if_changed": 0.0214042030274868,
+      "receiver_payoff_natural": 2.26171875,
+      "receiver_payoff_replaced": 2.263671875,
+      "apples_natural": 20.14453125,
+      "apples_replaced": 20.1484375,
+      "overlap_natural": 8.84765625,
+      "overlap_replaced": 8.8310546875,
+      "natural_message_counts": [
+        518,
+        506
+      ],
+      "natural_post_message_rewards": [
+        1149.0,
+        1167.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.025161929428577423,
+      "move_tv_if_changed": 0.025161929428577423,
+      "receiver_payoff_natural": 2.1962890625,
+      "receiver_payoff_replaced": 2.1943359375,
+      "apples_natural": 20.14453125,
+      "apples_replaced": 20.1435546875,
+      "overlap_natural": 8.498046875,
+      "overlap_replaced": 8.48828125,
+      "natural_message_counts": [
+        514,
+        510
+      ],
+      "natural_post_message_rewards": [
+        1135.5,
+        1113.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02343115583062172,
+      "move_tv_if_changed": 0.02343115583062172,
+      "receiver_payoff_natural": 2.21435546875,
+      "receiver_payoff_replaced": 2.21728515625,
+      "apples_natural": 20.1416015625,
+      "apples_replaced": 20.140625,
+      "overlap_natural": 8.09765625,
+      "overlap_replaced": 8.0478515625,
+      "natural_message_counts": [
+        538,
+        486
+      ],
+      "natural_post_message_rewards": [
+        1181.0,
+        1086.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0214415080845356,
+      "move_tv_if_changed": 0.0214415080845356,
+      "receiver_payoff_natural": 2.16259765625,
+      "receiver_payoff_replaced": 2.1484375,
+      "apples_natural": 20.1337890625,
+      "apples_replaced": 20.1328125,
+      "overlap_natural": 7.583984375,
+      "overlap_replaced": 7.6435546875,
+      "natural_message_counts": [
+        500,
+        524
+      ],
+      "natural_post_message_rewards": [
+        1073.0,
+        1141.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.018927372992038727,
+      "move_tv_if_changed": 0.018927372992038727,
+      "receiver_payoff_natural": 2.13232421875,
+      "receiver_payoff_replaced": 2.1376953125,
+      "apples_natural": 20.140625,
+      "apples_replaced": 20.134765625,
+      "overlap_natural": 7.478515625,
+      "overlap_replaced": 7.51171875,
+      "natural_message_counts": [
+        488,
+        536
+      ],
+      "natural_post_message_rewards": [
+        1027.0,
+        1156.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.020658135414123535,
+      "move_tv_if_changed": 0.020658135414123535,
+      "receiver_payoff_natural": 2.142578125,
+      "receiver_payoff_replaced": 2.14599609375,
+      "apples_natural": 20.1376953125,
+      "apples_replaced": 20.1396484375,
+      "overlap_natural": 8.234375,
+      "overlap_replaced": 8.220703125,
+      "natural_message_counts": [
+        461,
+        563
+      ],
+      "natural_post_message_rewards": [
+        982.0,
+        1212.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.020104166120290756,
+      "move_tv_if_changed": 0.020104166120290756,
+      "receiver_payoff_natural": 2.18212890625,
+      "receiver_payoff_replaced": 2.18212890625,
+      "apples_natural": 20.140625,
+      "apples_replaced": 20.140625,
+      "overlap_natural": 7.6318359375,
+      "overlap_replaced": 7.6279296875,
+      "natural_message_counts": [
+        509,
+        515
+      ],
+      "natural_post_message_rewards": [
+        1093.5,
+        1141.0
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.016248706728219986,
+      "move_tv_if_changed": 0.016248706728219986,
+      "receiver_payoff_natural": 2.2021484375,
+      "receiver_payoff_replaced": 2.20068359375,
+      "apples_natural": 20.1416015625,
+      "apples_replaced": 20.1396484375,
+      "overlap_natural": 7.7802734375,
+      "overlap_replaced": 7.845703125,
+      "natural_message_counts": [
+        500,
+        524
+      ],
+      "natural_post_message_rewards": [
+        1092.5,
+        1162.5
+      ]
+    },
+    {
+      "seed": 6,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.015096662566065788,
+      "move_tv_if_changed": 0.015096662566065788,
+      "receiver_payoff_natural": 2.1357421875,
+      "receiver_payoff_replaced": 2.13720703125,
+      "apples_natural": 20.1533203125,
+      "apples_replaced": 20.1533203125,
+      "overlap_natural": 7.3837890625,
+      "overlap_replaced": 7.390625,
+      "natural_message_counts": [
+        477,
+        547
+      ],
+      "natural_post_message_rewards": [
+        1009.5,
+        1177.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 0,
+      "changed_fraction": 1.0,
+      "move_tv": 2.0545223378576338e-05,
+      "move_tv_if_changed": 2.0545223378576338e-05,
+      "receiver_payoff_natural": 2.88330078125,
+      "receiver_payoff_replaced": 2.88330078125,
+      "apples_natural": 12.1259765625,
+      "apples_replaced": 12.1259765625,
+      "overlap_natural": 3.5537109375,
+      "overlap_replaced": 3.5537109375,
+      "natural_message_counts": [
+        521,
+        503
+      ],
+      "natural_post_message_rewards": [
+        1485.5,
+        1467.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 262144,
+      "changed_fraction": 1.0,
+      "move_tv": 0.003341273870319128,
+      "move_tv_if_changed": 0.003341273870319128,
+      "receiver_payoff_natural": 3.6044921875,
+      "receiver_payoff_replaced": 3.6083984375,
+      "apples_natural": 19.111328125,
+      "apples_replaced": 19.111328125,
+      "overlap_natural": 7.91015625,
+      "overlap_replaced": 7.91015625,
+      "natural_message_counts": [
+        530,
+        494
+      ],
+      "natural_post_message_rewards": [
+        1935.5,
+        1755.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 524288,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006396366283297539,
+      "move_tv_if_changed": 0.006396366283297539,
+      "receiver_payoff_natural": 3.19970703125,
+      "receiver_payoff_replaced": 3.203125,
+      "apples_natural": 19.751953125,
+      "apples_replaced": 19.7509765625,
+      "overlap_natural": 10.6875,
+      "overlap_replaced": 10.662109375,
+      "natural_message_counts": [
+        479,
+        545
+      ],
+      "natural_post_message_rewards": [
+        1565.5,
+        1711.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 786432,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006664200685918331,
+      "move_tv_if_changed": 0.006664200685918331,
+      "receiver_payoff_natural": 2.87744140625,
+      "receiver_payoff_replaced": 2.8779296875,
+      "apples_natural": 19.857421875,
+      "apples_replaced": 19.85546875,
+      "overlap_natural": 12.3837890625,
+      "overlap_replaced": 12.302734375,
+      "natural_message_counts": [
+        434,
+        590
+      ],
+      "natural_post_message_rewards": [
+        1292.0,
+        1654.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 1048576,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011825287714600563,
+      "move_tv_if_changed": 0.011825287714600563,
+      "receiver_payoff_natural": 2.73486328125,
+      "receiver_payoff_replaced": 2.73291015625,
+      "apples_natural": 19.8505859375,
+      "apples_replaced": 19.849609375,
+      "overlap_natural": 11.6259765625,
+      "overlap_replaced": 11.6533203125,
+      "natural_message_counts": [
+        484,
+        540
+      ],
+      "natural_post_message_rewards": [
+        1339.0,
+        1461.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 1310720,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01173541322350502,
+      "move_tv_if_changed": 0.01173541322350502,
+      "receiver_payoff_natural": 2.625,
+      "receiver_payoff_replaced": 2.63037109375,
+      "apples_natural": 19.880859375,
+      "apples_replaced": 19.8818359375,
+      "overlap_natural": 11.69140625,
+      "overlap_replaced": 11.72265625,
+      "natural_message_counts": [
+        513,
+        511
+      ],
+      "natural_post_message_rewards": [
+        1355.5,
+        1332.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 1572864,
+      "changed_fraction": 1.0,
+      "move_tv": 0.011972319334745407,
+      "move_tv_if_changed": 0.011972319334745407,
+      "receiver_payoff_natural": 2.59765625,
+      "receiver_payoff_replaced": 2.60205078125,
+      "apples_natural": 19.875,
+      "apples_replaced": 19.875,
+      "overlap_natural": 11.357421875,
+      "overlap_replaced": 11.333984375,
+      "natural_message_counts": [
+        548,
+        476
+      ],
+      "natural_post_message_rewards": [
+        1438.5,
+        1221.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 1835008,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01216321811079979,
+      "move_tv_if_changed": 0.01216321811079979,
+      "receiver_payoff_natural": 2.48388671875,
+      "receiver_payoff_replaced": 2.47705078125,
+      "apples_natural": 19.861328125,
+      "apples_replaced": 19.861328125,
+      "overlap_natural": 10.4111328125,
+      "overlap_replaced": 10.3623046875,
+      "natural_message_counts": [
+        604,
+        420
+      ],
+      "natural_post_message_rewards": [
+        1468.0,
+        1075.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 2097152,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010825896635651588,
+      "move_tv_if_changed": 0.010825896635651588,
+      "receiver_payoff_natural": 2.41943359375,
+      "receiver_payoff_replaced": 2.41064453125,
+      "apples_natural": 19.87890625,
+      "apples_replaced": 19.8740234375,
+      "overlap_natural": 10.6552734375,
+      "overlap_replaced": 10.697265625,
+      "natural_message_counts": [
+        589,
+        435
+      ],
+      "natural_post_message_rewards": [
+        1387.0,
+        1090.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 2359296,
+      "changed_fraction": 1.0,
+      "move_tv": 0.010054645128548145,
+      "move_tv_if_changed": 0.010054645128548145,
+      "receiver_payoff_natural": 2.31005859375,
+      "receiver_payoff_replaced": 2.3125,
+      "apples_natural": 19.8544921875,
+      "apples_replaced": 19.8564453125,
+      "overlap_natural": 10.2138671875,
+      "overlap_replaced": 10.205078125,
+      "natural_message_counts": [
+        588,
+        436
+      ],
+      "natural_post_message_rewards": [
+        1350.0,
+        1015.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 2621440,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01303999312222004,
+      "move_tv_if_changed": 0.01303999312222004,
+      "receiver_payoff_natural": 2.259765625,
+      "receiver_payoff_replaced": 2.2578125,
+      "apples_natural": 19.873046875,
+      "apples_replaced": 19.8740234375,
+      "overlap_natural": 10.66015625,
+      "overlap_replaced": 10.66796875,
+      "natural_message_counts": [
+        563,
+        461
+      ],
+      "natural_post_message_rewards": [
+        1249.0,
+        1065.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 2883584,
+      "changed_fraction": 1.0,
+      "move_tv": 0.009534018114209175,
+      "move_tv_if_changed": 0.009534018114209175,
+      "receiver_payoff_natural": 2.162109375,
+      "receiver_payoff_replaced": 2.16357421875,
+      "apples_natural": 19.8720703125,
+      "apples_replaced": 19.8701171875,
+      "overlap_natural": 10.416015625,
+      "overlap_replaced": 10.3837890625,
+      "natural_message_counts": [
+        560,
+        464
+      ],
+      "natural_post_message_rewards": [
+        1210.0,
+        1004.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 3145728,
+      "changed_fraction": 1.0,
+      "move_tv": 0.006898057647049427,
+      "move_tv_if_changed": 0.006898057647049427,
+      "receiver_payoff_natural": 2.19189453125,
+      "receiver_payoff_replaced": 2.17919921875,
+      "apples_natural": 19.8701171875,
+      "apples_replaced": 19.8671875,
+      "overlap_natural": 10.64453125,
+      "overlap_replaced": 10.6357421875,
+      "natural_message_counts": [
+        529,
+        495
+      ],
+      "natural_post_message_rewards": [
+        1184.0,
+        1060.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 3407872,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00447653466835618,
+      "move_tv_if_changed": 0.00447653466835618,
+      "receiver_payoff_natural": 2.13525390625,
+      "receiver_payoff_replaced": 2.14013671875,
+      "apples_natural": 19.859375,
+      "apples_replaced": 19.86328125,
+      "overlap_natural": 10.119140625,
+      "overlap_replaced": 10.158203125,
+      "natural_message_counts": [
+        512,
+        512
+      ],
+      "natural_post_message_rewards": [
+        1051.0,
+        1135.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 3670016,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004017198458313942,
+      "move_tv_if_changed": 0.004017198458313942,
+      "receiver_payoff_natural": 2.05908203125,
+      "receiver_payoff_replaced": 2.05419921875,
+      "apples_natural": 19.880859375,
+      "apples_replaced": 19.8759765625,
+      "overlap_natural": 9.63671875,
+      "overlap_replaced": 9.630859375,
+      "natural_message_counts": [
+        553,
+        471
+      ],
+      "natural_post_message_rewards": [
+        1137.5,
+        971.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 3932160,
+      "changed_fraction": 1.0,
+      "move_tv": 0.005420431029051542,
+      "move_tv_if_changed": 0.005420431029051542,
+      "receiver_payoff_natural": 2.1259765625,
+      "receiver_payoff_replaced": 2.1181640625,
+      "apples_natural": 19.8779296875,
+      "apples_replaced": 19.8779296875,
+      "overlap_natural": 9.51953125,
+      "overlap_replaced": 9.568359375,
+      "natural_message_counts": [
+        514,
+        510
+      ],
+      "natural_post_message_rewards": [
+        1091.0,
+        1086.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 4194304,
+      "changed_fraction": 1.0,
+      "move_tv": 0.004347558598965406,
+      "move_tv_if_changed": 0.004347558598965406,
+      "receiver_payoff_natural": 2.12060546875,
+      "receiver_payoff_replaced": 2.11279296875,
+      "apples_natural": 19.8662109375,
+      "apples_replaced": 19.8662109375,
+      "overlap_natural": 8.9580078125,
+      "overlap_replaced": 8.9765625,
+      "natural_message_counts": [
+        472,
+        552
+      ],
+      "natural_post_message_rewards": [
+        962.5,
+        1209.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 4456448,
+      "changed_fraction": 1.0,
+      "move_tv": 0.008788150735199451,
+      "move_tv_if_changed": 0.008788150735199451,
+      "receiver_payoff_natural": 2.09619140625,
+      "receiver_payoff_replaced": 2.09912109375,
+      "apples_natural": 19.875,
+      "apples_replaced": 19.8759765625,
+      "overlap_natural": 8.8720703125,
+      "overlap_replaced": 8.8505859375,
+      "natural_message_counts": [
+        483,
+        541
+      ],
+      "natural_post_message_rewards": [
+        1007.0,
+        1139.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 4718592,
+      "changed_fraction": 1.0,
+      "move_tv": 0.00926891528069973,
+      "move_tv_if_changed": 0.00926891528069973,
+      "receiver_payoff_natural": 2.0693359375,
+      "receiver_payoff_replaced": 2.06298828125,
+      "apples_natural": 19.87109375,
+      "apples_replaced": 19.865234375,
+      "overlap_natural": 8.89453125,
+      "overlap_replaced": 8.8515625,
+      "natural_message_counts": [
+        470,
+        554
+      ],
+      "natural_post_message_rewards": [
+        950.0,
+        1169.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 4980736,
+      "changed_fraction": 1.0,
+      "move_tv": 0.0132725415751338,
+      "move_tv_if_changed": 0.0132725415751338,
+      "receiver_payoff_natural": 2.03955078125,
+      "receiver_payoff_replaced": 2.03759765625,
+      "apples_natural": 19.8837890625,
+      "apples_replaced": 19.880859375,
+      "overlap_natural": 9.064453125,
+      "overlap_replaced": 9.06640625,
+      "natural_message_counts": [
+        452,
+        572
+      ],
+      "natural_post_message_rewards": [
+        930.0,
+        1158.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 5242880,
+      "changed_fraction": 1.0,
+      "move_tv": 0.017574217170476913,
+      "move_tv_if_changed": 0.017574217170476913,
+      "receiver_payoff_natural": 2.1083984375,
+      "receiver_payoff_replaced": 2.1162109375,
+      "apples_natural": 19.869140625,
+      "apples_replaced": 19.873046875,
+      "overlap_natural": 8.525390625,
+      "overlap_replaced": 8.5595703125,
+      "natural_message_counts": [
+        534,
+        490
+      ],
+      "natural_post_message_rewards": [
+        1089.0,
+        1070.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 5505024,
+      "changed_fraction": 1.0,
+      "move_tv": 0.020310673862695694,
+      "move_tv_if_changed": 0.020310673862695694,
+      "receiver_payoff_natural": 1.99951171875,
+      "receiver_payoff_replaced": 2.00341796875,
+      "apples_natural": 19.8603515625,
+      "apples_replaced": 19.8603515625,
+      "overlap_natural": 8.59375,
+      "overlap_replaced": 8.5810546875,
+      "natural_message_counts": [
+        584,
+        440
+      ],
+      "natural_post_message_rewards": [
+        1123.0,
+        924.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 5767168,
+      "changed_fraction": 1.0,
+      "move_tv": 0.01844720169901848,
+      "move_tv_if_changed": 0.01844720169901848,
+      "receiver_payoff_natural": 2.06884765625,
+      "receiver_payoff_replaced": 2.080078125,
+      "apples_natural": 19.8798828125,
+      "apples_replaced": 19.880859375,
+      "overlap_natural": 8.98828125,
+      "overlap_replaced": 8.990234375,
+      "natural_message_counts": [
+        525,
+        499
+      ],
+      "natural_post_message_rewards": [
+        1034.5,
+        1084.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 6029312,
+      "changed_fraction": 1.0,
+      "move_tv": 0.021354297176003456,
+      "move_tv_if_changed": 0.021354297176003456,
+      "receiver_payoff_natural": 2.02783203125,
+      "receiver_payoff_replaced": 2.03466796875,
+      "apples_natural": 19.876953125,
+      "apples_replaced": 19.8701171875,
+      "overlap_natural": 8.880859375,
+      "overlap_replaced": 8.869140625,
+      "natural_message_counts": [
+        556,
+        468
+      ],
+      "natural_post_message_rewards": [
+        1085.5,
+        991.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 6291456,
+      "changed_fraction": 1.0,
+      "move_tv": 0.019529998302459717,
+      "move_tv_if_changed": 0.019529998302459717,
+      "receiver_payoff_natural": 2.0751953125,
+      "receiver_payoff_replaced": 2.06640625,
+      "apples_natural": 19.8740234375,
+      "apples_replaced": 19.8720703125,
+      "overlap_natural": 8.2265625,
+      "overlap_replaced": 8.267578125,
+      "natural_message_counts": [
+        580,
+        444
+      ],
+      "natural_post_message_rewards": [
+        1179.0,
+        946.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 6553600,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02126673236489296,
+      "move_tv_if_changed": 0.02126673236489296,
+      "receiver_payoff_natural": 2.12060546875,
+      "receiver_payoff_replaced": 2.126953125,
+      "apples_natural": 19.8759765625,
+      "apples_replaced": 19.8759765625,
+      "overlap_natural": 8.361328125,
+      "overlap_replaced": 8.3193359375,
+      "natural_message_counts": [
+        631,
+        393
+      ],
+      "natural_post_message_rewards": [
+        1320.5,
+        851.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 6815744,
+      "changed_fraction": 1.0,
+      "move_tv": 0.018501831218600273,
+      "move_tv_if_changed": 0.018501831218600273,
+      "receiver_payoff_natural": 2.1484375,
+      "receiver_payoff_replaced": 2.14306640625,
+      "apples_natural": 19.873046875,
+      "apples_replaced": 19.8740234375,
+      "overlap_natural": 8.0322265625,
+      "overlap_replaced": 8.03515625,
+      "natural_message_counts": [
+        624,
+        400
+      ],
+      "natural_post_message_rewards": [
+        1368.0,
+        832.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 7077888,
+      "changed_fraction": 1.0,
+      "move_tv": 0.019992191344499588,
+      "move_tv_if_changed": 0.019992191344499588,
+      "receiver_payoff_natural": 2.1298828125,
+      "receiver_payoff_replaced": 2.123046875,
+      "apples_natural": 19.87109375,
+      "apples_replaced": 19.869140625,
+      "overlap_natural": 8.126953125,
+      "overlap_replaced": 8.0888671875,
+      "natural_message_counts": [
+        636,
+        388
+      ],
+      "natural_post_message_rewards": [
+        1377.5,
+        803.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 7340032,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02009027823805809,
+      "move_tv_if_changed": 0.02009027823805809,
+      "receiver_payoff_natural": 2.1171875,
+      "receiver_payoff_replaced": 2.11376953125,
+      "apples_natural": 19.853515625,
+      "apples_replaced": 19.8544921875,
+      "overlap_natural": 7.8779296875,
+      "overlap_replaced": 7.8662109375,
+      "natural_message_counts": [
+        624,
+        400
+      ],
+      "natural_post_message_rewards": [
+        1331.0,
+        837.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 7602176,
+      "changed_fraction": 1.0,
+      "move_tv": 0.022826196625828743,
+      "move_tv_if_changed": 0.022826196625828743,
+      "receiver_payoff_natural": 2.11474609375,
+      "receiver_payoff_replaced": 2.10986328125,
+      "apples_natural": 19.8740234375,
+      "apples_replaced": 19.8740234375,
+      "overlap_natural": 8.0830078125,
+      "overlap_replaced": 8.091796875,
+      "natural_message_counts": [
+        635,
+        389
+      ],
+      "natural_post_message_rewards": [
+        1317.5,
+        848.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 7864320,
+      "changed_fraction": 1.0,
+      "move_tv": 0.022393662482500076,
+      "move_tv_if_changed": 0.022393662482500076,
+      "receiver_payoff_natural": 2.05078125,
+      "receiver_payoff_replaced": 2.046875,
+      "apples_natural": 19.837890625,
+      "apples_replaced": 19.83984375,
+      "overlap_natural": 7.5498046875,
+      "overlap_replaced": 7.583984375,
+      "natural_message_counts": [
+        609,
+        415
+      ],
+      "natural_post_message_rewards": [
+        1220.0,
+        880.0
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 8126464,
+      "changed_fraction": 1.0,
+      "move_tv": 0.024404119700193405,
+      "move_tv_if_changed": 0.024404119700193405,
+      "receiver_payoff_natural": 2.0478515625,
+      "receiver_payoff_replaced": 2.04833984375,
+      "apples_natural": 19.8642578125,
+      "apples_replaced": 19.8623046875,
+      "overlap_natural": 7.7685546875,
+      "overlap_replaced": 7.787109375,
+      "natural_message_counts": [
+        593,
+        431
+      ],
+      "natural_post_message_rewards": [
+        1205.5,
+        891.5
+      ]
+    },
+    {
+      "seed": 7,
+      "env_steps": 8388608,
+      "changed_fraction": 1.0,
+      "move_tv": 0.02083894982933998,
+      "move_tv_if_changed": 0.02083894982933998,
+      "receiver_payoff_natural": 2.16650390625,
+      "receiver_payoff_replaced": 2.1630859375,
+      "apples_natural": 19.8623046875,
+      "apples_replaced": 19.8603515625,
+      "overlap_natural": 7.771484375,
+      "overlap_replaced": 7.759765625,
+      "natural_message_counts": [
+        657,
+        367
+      ],
+      "natural_post_message_rewards": [
+        1424.0,
+        794.5
+      ]
+    }
+  ]
+}
