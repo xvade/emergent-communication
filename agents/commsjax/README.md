@@ -1164,9 +1164,51 @@ never listening.
     step", which differs from the bit the receiver acts on and which one
     sender exploited. They do not count. Later runs use `--message last`.
 
+* **A fourth arm: the same rule on the receiver's critic** (`fin-critic-*`
+  and `g99-critic-*` runs, added later on 2026-12-07). The critic is a
+  network trained on the receiver's reward to predict the gain of the next
+  episode it listens to. It sees the same counts of the sender's messages
+  as the sender model, and not the receiver's own successes.
+
+  | Sender's discount | Critic | Critic minus no history | Critic minus measured gain |
+  |---|---|---|---|
+  | 0.999 | +0.246 | +0.160 (+0.116 to +0.210) | +0.004 (-0.029 to +0.038) |
+  | 0.99 | +0.074 | +0.061 (+0.013 to +0.134) | -0.089 (-0.141 to -0.037) |
+
+  * What missed. At discount 0.99 the critic does worse than the measured
+    gain and no better than the sender model (critic minus credibility
+    rule -0.026, interval -0.062 to +0.002). Its receivers listen in 37% of
+    episodes late in training, against 85% under the measured gain.
+    Against a scripted sender that lies at 0.20, which the rule should
+    keep, the three critic receivers listen in 74%, 93% and 70% of
+    episodes; the measured-gain receiver listens in 100%. A sender at 0.20
+    is 0.03 above the rule's floor, and the critic's largest error against
+    the true gain is 0.04 to 0.06.
+  * Not settled. At 0.99 the critic receivers gain +0.074 over the last 20%
+    of training but +0.159 in the matches played after training. Some
+    pairs were still moving between a sender that lies at about 0.5 and is
+    dropped early in each match, and one that stays near 0.2 and is
+    listened to.
+  * What held. The critic beats the receiver without history at both
+    discounts, and at 0.999 the three rules cannot be told apart.
+* **Names in the figures.** The four-arm figures label the arms "predicted
+  credibility" (the credibility rule above), "cheap-talk baseline" (no
+  history), "observed credibility" (the rule on the measured gain) and
+  "critic's credibility". Gain axes are labelled with the theory's symbol
+  for the receiver's gain from listening.
+* **Training curves.** `figures/learning_sender_curves_mean.png` (discount
+  0.999) and `figures/learning_sender_curves_g99_mean.png` (0.99) show the
+  receiver's listening rate and the sender's lie rate over training,
+  averaged over the 24 cases of each arm, with a band for the middle half
+  of the cases. `learning_sender_curves[_g99].png` show one starting pair
+  per arm, the one closest to the arm medians, and `..._all.png` every
+  pair of seed 0. The lie rate there counts all no-apple episodes,
+  listened to or not.
+
 ### Reproduce
 
 ```bash
 python -m commsjax.figures credibility_estimate credibility_gain
+python -m commsjax.figures learning_sender_curves learning_sender_curves_g99 learning_sender_curves_mean learning_sender_curves_g99_mean
 python -m commsjax.figures rule_gain learning_sender_gain learning_sender_gain_g99   # also prints the paired differences
 ```

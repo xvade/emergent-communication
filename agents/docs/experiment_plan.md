@@ -66,7 +66,7 @@ tables and in the theory notes.
 | E3b | Can a receiver's threshold rule keep a lying sender in check? | Done: four thresholds, three seeds, four match lengths, six bonuses | Mostly yes. With the rule off, senders learn to lie in every no-apple episode. Against the rule they lie only as much as it tolerates (about 0.52, 0.39, 0.24, 0.10 at thresholds 0, 0.1, 0.2, 0.3). But one or two senders per threshold are still dropped in over 10% of matches, which misses the bar set beforehand. Follow-up runs confirm the lie rate across seeds, match lengths (500 to 8,000 episodes) and bonuses; drops persist and grow with match length. |
 | E3c | Can a receiver learn when to stop listening? | Done against senders that do not learn | Partly. Trained receivers drop liars 10 to 100 times sooner than the hand-written rule, and stop at a gain of about 0, the best a receiver can do against senders that do not respond. But they give up on useful senders after one or two early failures: only 1 of 8 (4 of 8 in the shorter run) met the bar for listening to senders with a lie rate of 0.3 or less. |
 | E3d | Sender and receiver both learn; the receiver models the sender | First runs done; not settled at 1.25e8 steps | Senders were still raising their lie rates when training ended. No receiver demanded more than its break-even. Without scripted senders in training, some receivers stopped ignoring liars. |
-| E3e | Does the receiver do better with the credibility its model gives it? | Done | Against senders that lie at fixed rates, a receiver that sees only its credibility gains +0.068 per episode, the same as one that sees the raw counts and 0.001 below the best possible; a receiver without history gains 0. The credibility is within 0.01 of the true gain on average, but missed the accuracy bar (5 of 8 receivers, not 7). Against senders that learn, a receiver that stops listening when its credibility falls below 0.2 gains +0.16 more per episode than a receiver without history (+0.09 when the sender's discount is 0.99); the same rule on the directly measured gain does as well or better, so the learned model is not what helps. |
+| E3e | Does the receiver do better with the credibility its model gives it? | Done | Against senders that lie at fixed rates, a receiver that sees only its credibility gains +0.068 per episode, the same as one that sees the raw counts and 0.001 below the best possible; a receiver without history gains 0. The credibility is within 0.01 of the true gain on average, but missed the accuracy bar (5 of 8 receivers, not 7). Against senders that learn, a receiver that stops listening when its credibility falls below 0.2 gains +0.16 more per episode than a receiver without history (+0.09 when the sender's discount is 0.99); the same rule on the directly measured gain does as well or better, so the learned model is not what helps. The same rule on the receiver's critic does no better than the model. |
 | E4 | Partially honest messages with more than two states | Not started; optional | — |
 | E5 | Track the gain from listening during play | Not started; the estimator itself is proven and checked | — |
 | E6 | Compare receivers with and without that estimate | Not started | — |
@@ -1262,6 +1262,36 @@ have to persist across the episodes of a match.
       ignores the sender for the rest of one match and listens again in
       the next.
       No further runs follow (stop rule).
+    * *A fourth arm, run after the stop rule at a teammate's request:
+      the same rule on the receiver's critic* (`--rule-on critic
+      --choice-inputs counts`; runs `fin-critic-s{0,1,2}` and
+      `g99-critic-s{0,1,2}`). The theory calls credibility the receiver's
+      estimate of its gain from listening; the arms above take that
+      estimate from a separate model of the sender, trained to predict
+      messages. This arm takes it from a critic trained on the receiver's
+      own reward: a network from the same message counts to the gain of
+      the next listened episode (squared error, listened episodes only).
+      No bar was set beforehand, so read it as exploratory.
+      With the sender's discount at 0.999 the critic receivers gain
+      +0.246, which is +0.160 above the receiver without history (95%
+      interval +0.116 to +0.210) and level with the measured gain (+0.004,
+      -0.029 to +0.038). At 0.99 they gain +0.074: +0.061 above the
+      receiver without history (+0.013 to +0.134), 0.089 below the
+      measured gain (0.037 to 0.141) and 0.026 below the credibility rule
+      (interval -0.062 to +0.002). So the critic behaves like the sender
+      model, not like the measured gain. The critic's training error is
+      flat from 40% of training on, so it is fitted; but against a
+      scripted sender lying at 0.20, which is 0.03 above the rule's floor,
+      the critic receivers listen in 70% to 93% of episodes where the
+      measured-gain receiver listens in all of them, and the critic's
+      largest error against the true gain is 0.04 to 0.06. The rule's
+      margin covers the sampling error of an average over the match, not
+      the extra error of a fitted network, and stopping is final for the
+      match. The 0.99 figure is not settled: the gain in the matches
+      after training is +0.159, twice the late-training figure, because
+      some pairs were still moving between two states. Untested: whether
+      a critic that also sees the receiver's own success counts matches
+      the measured gain.
     * *Earlier runs that do not count* (`rule-k{0,0.1,0.2,0.3}-{final,resume}`):
       they recorded the message as "COMMUNICATE pressed at any step",
       which a sender can exploit. In them 5 or 6 of 8 senders ended

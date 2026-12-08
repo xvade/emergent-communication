@@ -139,7 +139,7 @@ def match_runs(results):
 def save(fig, out, name):
   os.makedirs(out, exist_ok=True)
   fig.tight_layout()
-  legends = [ax.get_legend() for ax in fig.axes if ax.get_legend() is not None]     # some sit above the axes
+  legends = [ax.get_legend() for ax in fig.axes if ax.get_legend() is not None] + list(fig.legends)     # some sit above the axes
   for ext in ("png", "pdf"):
     fig.savefig(os.path.join(out, f"{name}.{ext}"), dpi=200, bbox_inches="tight", bbox_extra_artists=legends)
   plt.close(fig)
@@ -182,7 +182,7 @@ def threshold_lie_rate(results, out):
 
 
 def threshold_gain(results, out):
-  _threshold(results, out, "threshold_gain", "kept_gain", "receiver's gain from listening",
+  _threshold(results, out, "threshold_gain", "kept_gain", "Receiver's gain from listening (Δ)",
              lambda k, P, B, w: k - w, "lower right")
 
 
@@ -224,7 +224,7 @@ def length_lie_rate(results, out):
 
 
 def length_gain(results, out):
-  _length(results, out, "length_gain", "kept_gain", "receiver's gain from listening", lambda k, P, B, w: k - w, "upper left")
+  _length(results, out, "length_gain", "kept_gain", "Receiver's gain from listening (Δ)", lambda k, P, B, w: k - w, "upper left")
 
 
 def bonus_lie_rate(results, out):
@@ -431,7 +431,7 @@ def credibility_gain(results, out):
   ax.plot(rates, g.mean(0), color=BLUE, label="uses its credibility")
   ax.set_xlim(0, 1)
   ax.set_xlabel("sender's lie rate")
-  ax.set_ylabel("receiver's gain per episode")
+  ax.set_ylabel("Receiver's gain per episode (Δ)")
   ax.legend(loc="lower left")
   save(fig, out, "credibility_gain")
   print(f"  credibility_gain: mean over lie rates: credibility {g.mean():+.4f} (receivers {g.mean(1).min():+.4f} to "
@@ -439,11 +439,14 @@ def credibility_gain(results, out):
         f"best possible {np.maximum(P - (1 - P) * rates, 0).mean():+.4f}")
 
 GREEN = "#3a9a5c"
+PURPLE = "#8a5cc7"
+PER_UPDATE = 512 * 128                             # environment steps per training update in joint.py's default setting
 RULE_ARMS = (("credibility rule", BLUE, ("rule-k0-final-lastbit", "cmp-cred-s1", "cmp-cred-s2")),
              ("measured-gain rule", ORANGE, ("cmp-meas-s0", "cmp-meas-s1", "cmp-meas-s2")))
 FINAL_ARMS = (("predicted\ncredibility", BLUE, ("fin-cred-s0", "fin-cred-s1", "fin-cred-s2")),
               ("cheap-talk\nbaseline", ORANGE, ("fin-none-s0", "fin-none-s1", "fin-none-s2")),
-              ("observed\ncredibility", GREEN, ("fin-meas-s0", "fin-meas-s1", "fin-meas-s2")))
+              ("observed\ncredibility", GREEN, ("fin-meas-s0", "fin-meas-s1", "fin-meas-s2")),
+              ("critic's\ncredibility", PURPLE, ("fin-critic-s0", "fin-critic-s1", "fin-critic-s2")))
 
 
 def _late_gain(results, name, share=0.2):
@@ -466,7 +469,7 @@ def _arms(results, out, name, arms, floor, style="box"):
   """The receiver's gain against a learning sender, one box per arm.
   Prints the first arm minus each other arm, paired by (pair, seed)."""
   rng = np.random.RandomState(0)
-  fig, ax = plt.subplots(figsize=SIZE)
+  fig, ax = plt.subplots(figsize=(SIZE[0] * max(1.0, len(arms) / 3.2), SIZE[1]))
   late = {}
   for x, (label, color, names) in enumerate(arms):
     flat_label = label.replace("\n", " ")
@@ -502,22 +505,23 @@ def _arms(results, out, name, arms, floor, style="box"):
   ax.set_xticklabels([a[0] for a in arms])
   ax.set_xlim(-0.6, len(arms) - 0.4)
   ax.set_ylim(-0.12, 0.39)
-  ax.set_ylabel("receiver's gain per episode")
+  ax.set_ylabel("Receiver's gain per episode (Δ)")
   ax.xaxis.grid(False)
   ax.legend(loc="upper right")
   save(fig, out, name)
   # paired by (pair, seed): the k-th run of each arm has the same seed and the same 8 starting pairs
-  a = late[arms[0][0]]
-  for label, _, _ in arms[1:]:
-    b = late[label]
-    k = min(len(a), len(b))
-    d = np.stack(a[:k]) - np.stack(b[:k])                                           # [seed, pair]
-    boot = [d[:, rng.randint(0, d.shape[1], d.shape[1])].mean() for _ in range(10000)]   # resample the 8 pairs
-    flat = d.ravel()
-    print((f"  {name}: {arms[0][0]} minus {label}, paired by (pair, seed), {k} seeds: mean {d.mean():+.3f}; 95% interval "
-          f"resampling the 8 pairs {np.percentile(boot, 2.5):+.3f} to {np.percentile(boot, 97.5):+.3f}; per seed " +
-          " ".join(f"{x:+.3f}" for x in d.mean(1)) + f"; per pair " + " ".join(f"{x:+.3f}" for x in d.mean(0)) +
-          f"; higher in {(flat > 0.01).sum()}, lower in {(flat < -0.01).sum()} of {len(flat)} cases").replace("\n", " "))
+  labels = [a[0] for a in arms]
+  for i, la in enumerate(labels):
+    for lb in labels[i + 1:]:
+      a, b = late[la], late[lb]
+      k = min(len(a), len(b))
+      d = np.stack(a[:k]) - np.stack(b[:k])                                         # [seed, pair]
+      boot = [d[:, rng.randint(0, d.shape[1], d.shape[1])].mean() for _ in range(10000)]   # resample the 8 pairs
+      flat = d.ravel()
+      print((f"  {name}: {la} minus {lb}, paired by (pair, seed), {k} seeds: mean {d.mean():+.3f}; 95% interval "
+             f"resampling the 8 pairs {np.percentile(boot, 2.5):+.3f} to {np.percentile(boot, 97.5):+.3f}; per seed " +
+             " ".join(f"{x:+.3f}" for x in d.mean(1)) + f"; per pair " + " ".join(f"{x:+.3f}" for x in d.mean(0)) +
+             f"; higher in {(flat > 0.01).sum()}, lower in {(flat < -0.01).sum()} of {len(flat)} cases").replace("\n", " "))
 
 
 def rule_gain(results, out):
@@ -548,7 +552,130 @@ def learning_sender_gain_g99_violin(results, out):
   _arms(results, out, "learning_sender_gain_g99_violin", G99_ARMS, 0.130, style="violin")
 
 
-FIGURES = dict(learning_sender_gain_g99=learning_sender_gain_g99, learning_sender_gain_violin=learning_sender_gain_violin,
+def _panels(n):
+  """A row of up to three panels, or a 2 x 2 grid for four; returns the figure and the flat list of axes."""
+  rows, cols = (2, 2) if n == 4 else (1, n)
+  fig, axs = plt.subplots(rows, cols, figsize=(SIZE[0] * (1.9 if rows == 1 else 1.45), SIZE[1] * (0.85 if rows == 1 else 1.6)),
+                          sharex=True, sharey=True, squeeze=False)
+  for ax in axs[-1]:
+    ax.set_xlabel("training steps (millions)")
+  for ax in axs[:, 0]:
+    ax.set_ylabel("rate")
+  return fig, list(axs.ravel())
+
+
+def _legend_above(fig, ax):
+  """One legend for all panels, above them and outside the plots."""
+  fig.legend(*ax.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+
+
+def _curves(results, out, name, arms, seed=0, window=15):
+  """Training curves of one starting pair in each arm: the share of episodes
+  the receiver listens to and the sender's lie rate (over all no-apple
+  episodes, listened to or not). The pair shown is the one whose late gain is
+  closest to its arm's median, summed over the arms, so it is typical and not
+  picked by eye; the printed output names it. Also saves NAME_all with every
+  pair of that seed."""
+  runs = []
+  for label, _, names in arms:
+    f = os.path.join(results, names[seed], "metrics.npz")
+    if not os.path.exists(f):
+      return print(f"{name}: {names[seed]} not found; skipped")
+    runs.append((label.replace("\n", " "), np.load(f)))
+  smooth = lambda a: np.convolve(np.nan_to_num(a), np.ones(window) / window, mode="valid")
+  late = np.stack([m["gain"][:, -int(0.2 * m["gain"].shape[1]):].mean(1) for _, m in runs])   # [arm, pair]
+  pick = int(np.abs(late - np.median(late, 1, keepdims=True)).sum(0).argmin())
+  print(f"  {name}: seed {seed}, starting pair {pick} (late gain per arm " + " ".join(f"{g:+.3f}" for g in late[:, pick]) +
+        "; arm medians " + " ".join(f"{g:+.3f}" for g in np.median(late, 1)) + ")")
+
+  def draw(ax, m, i, first):
+    warm = int(m["warm"][0].sum())
+    steps = m["episodes"].shape[1]
+    # the sender's 'apple' message is 1 for most pairs and 0 for pairs with the opposite convention
+    conv = m["msg1_apple"][i, warm:warm + 60].mean() > 0.5
+    lie = m["msg1_noapple"][i] if conv else 1 - m["msg1_noapple"][i]
+    # smoothed over `window` updates, using only updates after the warm-up (x = 0 is its end)
+    x = (np.arange(steps - warm)[window // 2: steps - warm - (window - 1) + window // 2]) * PER_UPDATE / 1e6
+    ax.plot(x, smooth(m["listen"][i, warm:]), color=BLUE, lw=1.6, label="receiver's listening rate" if first else None)
+    ax.plot(x, smooth(lie[warm:]), color=ORANGE, lw=1.6, label="sender's lie rate" if first else None)
+    ax.set_ylim(-0.03, 1.03)
+    ax.set_xlim(0, x[-1])
+
+  fig, axs = _panels(len(runs))
+  for k, (ax, (label, m)) in enumerate(zip(axs, runs)):
+    draw(ax, m, pick, k == 1)
+    ax.set_title(label, fontsize=10, color=MUTED)
+  _legend_above(fig, axs[1])
+  save(fig, out, name)
+
+  n = late.shape[1]
+  fig, axs = plt.subplots(len(runs), n, figsize=(1.75 * n, 1.5 * len(runs)), sharex=True, sharey=True)
+  for r, (label, m) in enumerate(runs):
+    for i in range(n):
+      draw(axs[r, i], m, i, r == 0 and i == n - 1)
+      axs[r, i].tick_params(labelsize=7)
+    axs[r, 0].set_ylabel(label.replace(" ", "\n"), fontsize=8)
+  for i in range(n):
+    axs[-1, i].set_xlabel("steps (millions)", fontsize=8)
+  axs[0, -1].legend(loc="lower right", bbox_to_anchor=(1.0, 1.02), ncol=2, fontsize=8).set_in_layout(False)
+  save(fig, out, name + "_all")
+
+
+def _mean_curves(results, out, name, arms, window=15):
+  """As _curves, averaged over every pair of every seed of an arm (24 cases).
+  Line: the mean. Band: the middle half of the cases (25th to 75th
+  percentile). The mean hides that single pairs sit near 0 or 1."""
+  smooth = lambda a: np.convolve(np.nan_to_num(a), np.ones(window) / window, mode="valid")
+  fig, axs = _panels(len(arms))
+  for k, (ax, (label, _, names)) in enumerate(zip(axs, arms)):
+    listen, lies = [], []
+    for n in names:
+      f = os.path.join(results, n, "metrics.npz")
+      if not os.path.exists(f):
+        return print(f"{name}: {n} not found; skipped")
+      m = np.load(f)
+      warm = int(m["warm"][0].sum())
+      for i in range(m["listen"].shape[0]):
+        conv = m["msg1_apple"][i, warm:warm + 60].mean() > 0.5
+        lie = m["msg1_noapple"][i] if conv else 1 - m["msg1_noapple"][i]
+        listen.append(smooth(m["listen"][i, warm:]))
+        lies.append(smooth(lie[warm:]))
+    x = (np.arange(len(listen[0])) + window // 2) * PER_UPDATE / 1e6
+    for v, color, lab in ((np.stack(listen), BLUE, "receiver's listening rate"), (np.stack(lies), ORANGE, "sender's lie rate")):
+      ax.fill_between(x, np.percentile(v, 25, 0), np.percentile(v, 75, 0), color=color, alpha=0.18, lw=0)
+      ax.plot(x, v.mean(0), color=color, lw=1.8, label=lab if k == 1 else None)
+      late = v[:, -int(0.2 * v.shape[1]):].mean()
+      print(f"  {name}: {label.replace(chr(10), ' ')}: {lab}, mean over the last 20% of training {late:.3f} ({len(v)} cases)")
+    ax.set_ylim(-0.03, 1.03)
+    ax.set_xlim(0, x[-1])
+    ax.set_title(label.replace("\n", " "), fontsize=10, color=MUTED)
+  _legend_above(fig, axs[1])
+  save(fig, out, name)
+
+
+def learning_sender_curves_mean(results, out):
+  """Listening and lying over training, averaged over the 24 cases per arm; sender's discount 0.999."""
+  _mean_curves(results, out, "learning_sender_curves_mean", FINAL_ARMS)
+
+
+def learning_sender_curves_g99_mean(results, out):
+  """The same with the sender's discount at 0.99."""
+  _mean_curves(results, out, "learning_sender_curves_g99_mean", G99_ARMS)
+
+
+def learning_sender_curves(results, out):
+  """Listening and lying over training at threshold 0.2, sender's discount 0.999 (plan E3e)."""
+  _curves(results, out, "learning_sender_curves", FINAL_ARMS)
+
+
+def learning_sender_curves_g99(results, out):
+  """The same with the sender's discount at 0.99."""
+  _curves(results, out, "learning_sender_curves_g99", G99_ARMS)
+
+
+FIGURES = dict(learning_sender_curves=learning_sender_curves, learning_sender_curves_mean=learning_sender_curves_mean, learning_sender_curves_g99_mean=learning_sender_curves_g99_mean,
+               learning_sender_curves_g99=learning_sender_curves_g99,
+               learning_sender_gain_g99=learning_sender_gain_g99, learning_sender_gain_violin=learning_sender_gain_violin,
                learning_sender_gain_g99_violin=learning_sender_gain_g99_violin, threshold_lie_rate=threshold_lie_rate, threshold_gain=threshold_gain, threshold_reward=threshold_reward,
                length_lie_rate=length_lie_rate, length_gain=length_gain, bonus_lie_rate=bonus_lie_rate,
                flip_delay=flip_delay, flip_vs_retraining=flip_vs_retraining,

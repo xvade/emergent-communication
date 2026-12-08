@@ -141,6 +141,11 @@ def build(p, b, match_len, blind=False, choice_inputs="both", rule=None, rule_on
   model's estimate. "measured": the receiver's success rate in the episodes
   of this match it listened to, minus its success rate without messages,
   with the margin counted over those episodes; this is the rule of match.py.
+  "critic": the output of the receiver's critic, a network trained on the
+  receiver's reward to predict its gain in an episode it listens to
+  (success minus the success rate without messages) from its inputs; no
+  discount, no sender model. Use it with choice_inputs="counts", so that
+  the critic sees the same counts as the sender model and nothing else.
   message: how an episode's message is recorded. "any": 1 if the sender
   pressed COMMUNICATE at any step. "last": 1 if it pressed COMMUNICATE in the
   step before the episode ended, which is the bit the receiver saw when it
@@ -215,6 +220,8 @@ def build(p, b, match_len, blind=False, choice_inputs="both", rule=None, rule_on
         hn, hs = (jnp.zeros_like(n), jnp.zeros_like(n)) if heard is None else heard
         m_n = jnp.maximum(hn, 1.0)
         slack = jnp.where(hn > 0, hs / m_n - J0 + jnp.sqrt(jnp.log(jnp.pi ** 2 * m_n ** 2 / (3 * 0.05)) / (2 * m_n)) - kappa, 1.0)
+      if rule_on == "critic":
+        slack = v + margin - kappa
       off = (off | (slack < 0)) if final else slack < 0
       return dict(listen=~off, logp=jnp.zeros_like(v), v=v, f=f, pl=(~off).astype(f32),
                   lg=8.0 * jnp.clip(slack, -1.0, 1.0), off=off)
@@ -328,6 +335,13 @@ def make_train(cfg, p, blind, choice_inputs="both", rule=None, rule_on="credibil
     ls = jax.nn.log_softmax(logits)
     return jnp.take_along_axis(ls, a[..., None], -1)[..., 0], v, -(jnp.exp(ls) * ls).sum(-1)
 
+  def critic_loss(params, b):
+    """Squared error of the critic against the gain of each listened episode."""
+    f, target, w = b
+    _, v = G.gate.apply(params, f * G.mask)
+    l = 0.5 * wmean((v - target) ** 2, w)
+    return l, (l,)
+
   def model_loss(params, b):
     z, apple, msg, mk, upper, heard = b
     lg = G.model.apply(params, z)
@@ -399,6 +413,10 @@ def make_train(cfg, p, blind, choice_inputs="both", rule=None, rule_on="credibil
       gp_new, opt_g, ls_g = fit(tx_g, ppo_loss(gate_apply), gp, opts[1], batch, k2, cfg["update_epochs"])
       if G.rule is not None:                                    # the rule decides; the choice network is not used
         gp_new, opt_g = gp, opts[1]
+      if G.rule is not None and rule_on == "critic":            # except its value output, trained as the critic
+        cbatch = tuple(flat(x) for x in (tr["f"], tr["success"] - G.J0, mk * tr["act"].astype(jnp.float32)))
+        gp_new, opt_g, ls_c = fit(tx_g, critic_loss, gp, opts[1], cbatch, k2, cfg["update_epochs"])
+        ls_g = ls_g.at[2].set(ls_c[0])                          # reported as gate_v_loss
 
       # sender model: predict the message of each episode from the counts before it
       batch = tuple(flat(x) for x in (tr["f"][..., :G.ZDIM], tr["apple"], tr["msg"], mk, tr["upper"],
@@ -655,8 +673,8 @@ def report(s, name):
   if s.get("rule"):
     k, final = s["rule"]
     w = float(match.radius(c["match_len"]))
-    what = ("gain measured in the listened episodes (the rule of match.py)" if s.get("rule_on") == "measured"
-            else "credibility")
+    what = {"measured": "gain measured in the listened episodes (the rule of match.py)",
+            "critic": "critic's estimate of the gain in a listened episode"}.get(s.get("rule_on"), "credibility")
     if s.get("freeze_model"):
       print("the sender model is not trained after the warm-up")
     print(f"message recorded as: COMMUNICATE pressed {'in the step before the episode ended' if s.get('message') == 'last' else 'at any step of the episode'}")
@@ -724,9 +742,10 @@ def main():
   ap.add_argument("--threshold", type=float, default=None,
                   help="replace the learned choice by the credibility rule: listen while the model's estimate of the "
                        "gain from listening, plus its margin, is at least this (experiment E3e, part 2)")
-  ap.add_argument("--rule-on", choices=("credibility", "measured"), default="credibility",
+  ap.add_argument("--rule-on", choices=("credibility", "measured", "critic"), default="credibility",
                   help="with --threshold: compare the model's credibility with the threshold, or the gain measured in the "
-                       "listened episodes of the match (the rule of match.py)")
+                       "listened episodes of the match (the rule of match.py), or the output of the receiver's critic "
+                       "(trained on reward; use with --choice-inputs counts)")
   ap.add_argument("--message", choices=("any", "last"), default="any",
                   help="an episode's message: COMMUNICATE pressed at any step, or in the step before the episode ended "
                        "(the bit the receiver saw when it made its final move)")

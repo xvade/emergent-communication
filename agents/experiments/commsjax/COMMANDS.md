@@ -372,3 +372,21 @@ Repeat of the last round with the sender's discount at 0.99 (plan E3e, 2026-12-0
 | 43915055 | `--threshold 0.2 --rule-on measured --seed 2 --out $R/g99-meas-s2` (sewoong gpu-a40) | Completed, 01:42:58 |
 
 | 43916016 | `sbatch --time=00:30:00 agents/experiments/commsjax/joint.sbatch --test --init $H` (the script's checks, rerun after `--rule-on`, `--message` and `--freeze-model` were added; the checks use the default options) | Completed, 00:01:02, both checks ok |
+
+A fourth arm: the stop rule on the receiver's critic (plan E3e, 2026-12-07), added after a teammate asked whether credibility should come from the receiver's own critic and not from a separate sender model. All with `agents/experiments/commsjax/joint.sbatch --init $H --message last --threshold 0.2 --rule-on critic --choice-inputs counts` and `sbatch --time=02:00:00`; `$H` and `$R` as above.
+
+| Job | Arguments | Status |
+|---|---|---|
+| 43917487 | `--total-steps 4e6 --eval-matches 8 --match-len 500 --gamma-s 0.99 --out $R/critic-smoke` (short test that the new option runs; sewoong gpu-l40s) | Completed, 00:06:31 |
+| 43917523 | `--gamma-s 0.99 --seed 0 --out $R/g99-critic-s0` (sewoong gpu-l40s) | Completed, 01:07:15 |
+| 43917524 | `--gamma-s 0.99 --seed 1 --out $R/g99-critic-s1` (sewoong gpu-l40s) | Completed, 01:05:51 |
+| 43917525 | `--gamma-s 0.99 --seed 2 --out $R/g99-critic-s2` (sewoong gpu-l40s) | Completed, 01:07:01 |
+| 43917526 | `--seed 0 --out $R/fin-critic-s0` (sewoong gpu-l40s) | Completed, 01:07:04 |
+| 43917527 | `--seed 1 --out $R/fin-critic-s1` (amath gpu-l40s) | Completed, 01:07:10 |
+| 43917528 | `--seed 2 --out $R/fin-critic-s2` (amath gpu-l40s) | Completed, 01:07:17 |
+
+```bash
+# from agents/: the four-arm figures, the paired differences (printed), and the training curves
+python -m commsjax.figures learning_sender_gain learning_sender_gain_g99 learning_sender_gain_violin learning_sender_gain_g99_violin
+python -m commsjax.figures learning_sender_curves learning_sender_curves_g99 learning_sender_curves_mean learning_sender_curves_g99_mean
+```
