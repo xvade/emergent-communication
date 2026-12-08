@@ -1145,3 +1145,107 @@ R=$S/results
 python -m commsjax.forage_aggregate $R/forage-exp3-43895785 $R/forage-exp3-43895787      # the long pair
 python -m commsjax.forage_aggregate $R/forage-exp3-43895607 $R/forage-exp3-43895608      # the short pair
 ```
+
+## Foraging experiment 3: told where the other is, the agents collect 92 of 100, so the learned channel is worth 42% of what the position is worth (2026-12-07)
+
+Experiment 3 shows that the channel helps: 81.4 apples of 100 against 73.8
+without it. It does not say how much there was to win. The references were a
+scripted blind route (75), a scripted route with both spawn cells known (88)
+and the arithmetic bound (100), all hand-made. This run measures the ceiling
+instead, by giving each agent what the messages might carry.
+
+`--show-other-pos` adds every other agent's position to the scalars. It is
+not given through the view: experiment 3 runs `--view-radius 0` with both
+`--hide` flags, so the network has no convolutions, and `--view-radius 9`
+without `--hide-other` would switch them back on and change the architecture
+as well as the information. The split between scalars and messages in
+`obs["vec"]` now comes from the env rather than a module constant, since the
+flag moves it. With the flag off, `channel_names` and the observation are
+unchanged.
+
+The oracle runs with `--no-comm`. With the position given, the channel is not
+what is being measured, and leaving it on would let the agents learn to talk
+on top of knowing.
+
+Three runs, 8 seeds at 2e8 steps each, from the evaluation after training,
+2048 episodes per seed: mean over seeds [lowest, highest seed].
+
+| | No channel (43932691) | Channel (43932692) | Position given (43932693) |
+|---|---|---|---|
+| Apples eaten by both, of 100 | 73.9 [73.4, 74.5] | 81.7 [77.7, 85.7] | **92.3 [88.0, 95.2]** |
+| Apples per agent | 36.97 [36.70, 37.23] | 40.86 [38.87, 42.82] | 46.15 [44.03, 47.61] |
+| Different cells an agent stood on, of 50 | 49.39 | 49.17 | 48.78 |
+| Cells both agents stood on | 24.83 [24.57, 25.18] | 16.63 [13.70, 19.48] | 5.27 [2.66, 7.99] |
+| Message entropy per agent, of 4 bits | — | 3.92 | 0.00 |
+
+* **The first two runs reproduce the 2026-12-06 pair.** 81.7 against 81.4 and
+  73.9 against 73.8, a difference of +7.8 (+6.2 to +9.4) against +7.6 (+5.9 to
+  +9.3), higher in 8 of 8 seeds both times. The numbers below rest on that.
+* **Knowing where the other is, is worth 18.4 apples; the learned channel
+  recovers 7.8 of them, or 42%.** That is the share of the available gain the
+  agents' own messages carry.
+* **The ceiling is above the informed script, not at it.** The script gets 88,
+  these agents 92.3. So 88 was one hand-made strategy, not the most that
+  knowing the position is worth, and measuring the channel against it would
+  have put the share at 55% instead of 42%.
+* **The gain is the same mechanism throughout: staying out of each other's
+  way.** All three walk nearly perfect routes of their own (49.4, 49.2, 48.8
+  different cells in 50 steps). What separates them is the cells both stand
+  on: 24.8, 16.6 and 5.3. The arithmetic closes to 0.01 in each column,
+  2 x 48.78 - 5.27 = 92.29 for the oracle.
+* **The oracle does not use a channel.** Its message entropy is 0.00 bits and
+  swapping or removing the messages changes its return by 0.00, so the 92.3
+  is from the position alone.
+* **The oracle gives up a little of its own route to avoid the other.** It
+  stands on 48.78 different cells against the baseline's 49.39, the lowest of
+  the three, while sharing the fewest.
+
+What this run does not cover:
+
+* **It is a ceiling, not the value of information.** VoI asks what the best
+  reply to a *frozen* partner earns. This asks what a pair earns when neither
+  has to learn to talk. It bounds how much the messages could be worth; it
+  does not split the 7.8 into what the messages carry and what the partner
+  fails to use. That needs frozen-partner training (L).
+* Whether 92.3 is where the oracle levels off. Its return was still rising at
+  2e8 steps (46.0 at 1.4e8, 46.2 at 1.8e8, 46.1 at 2e8), as the channel runs
+  were.
+* The position is given as x / width and y / height and, with `--pos-onehot`,
+  as one number per column and row, the same as an agent's own. A coarser
+  signal might be worth less.
+* One setting of everything else: 16 messages, one shared network, individual
+  rewards, one set of PPO hyperparameters, 8 seeds, one seed set.
+
+Checks before the runs (`test_forage_oracle.sbatch`): `test_forage_env` and
+`test_forage_ppo` pass unchanged with the flag off, on CPU, against the same
+tests on the base commit; the channel list and `num_scalars` are unchanged
+with the flag off; and with it on, each agent's two extra scalars decode to
+the *other* agent's true position. `test_forage_ppo` fails 8 checks when run
+on a GPU, by 1e-4 to 8e-4 on values and log-probs; the base commit fails the
+same 8, so it is the platform, not the flag. Run the tests on CPU, as
+`test_forage.sbatch` does.
+
+Speed: 35 minutes per run, 8 seeds at 2e8 steps on an L40S, the three runs
+together on three GPUs.
+
+Reproduce. `forage_exp3.sbatch` sets `--account=amath` and an `SJ_ENV` under
+`/gscratch/amath`; the flags before the file name override the first and the
+two exports the second.
+
+```bash
+export SJ_ENV=/path/to/your/jax/env       # jax 0.4.35, flax, optax, distrax
+export CUDA_ROOT=$SJ_ENV/lib/python3.11/site-packages/nvidia/cuda_nvcc
+S=agents/experiments/commsjax
+sbatch -A gpu-l40s-kohlab -p gpu-l40s $S/forage_exp3.sbatch --no-comm   # 43932691
+sbatch -A gpu-l40s-kohlab -p gpu-l40s $S/forage_exp3.sbatch             # 43932692
+sbatch -A gpu-l40s-kohlab -p gpu-l40s $S/forage_oracle.sbatch           # 43932693
+R=$S/results
+python -m commsjax.forage_aggregate $R/forage-exp3-43932691 $R/forage-exp3-43932692
+python -m commsjax.forage_aggregate $R/forage-oracle-43932693
+sbatch $S/test_forage_oracle.sbatch                                     # the checks above
+```
+
+`CUDA_ROOT` is needed because jax 0.4.35 crashes probing the `nvidia-cuda-nvcc`
+wheel, a namespace package whose `__file__` is None; the variable is read
+first and returns early. `forage_oracle.sbatch` and `test_forage_oracle.sbatch`
+set it from `SJ_ENV` themselves.
