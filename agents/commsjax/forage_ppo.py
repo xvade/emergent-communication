@@ -36,8 +36,11 @@ the number of agents and `--vocab` the number of different messages (16;
 `--apple-spread s` draws each episode's apple probability uniformly from
 `--apple-prob` - s to `--apple-prob` + s. `--no-comm` removes the channel,
 `--hide-other` hides the other agents from the view and `--hide-apples` the
-apples. `--no-wrap` puts walls round the grid. The defaults are
-forage_env.py's.
+apples. `--no-wrap` puts walls round the grid. `--show-other-pos` gives each
+agent the other agents' positions among the scalars, whatever the view
+shows: the oracle a learned channel is measured against, and the only way
+to supply it without also turning the convolutions back on. The defaults
+are forage_env.py's.
 
 How the update differs between the two networks:
 * Feed-forward: the transitions of a rollout are shuffled and split into
@@ -121,15 +124,18 @@ def entropy_bits(p):
 
 
 NUM_SCALARS = 4               # pos_x, pos_y, can_move, speed
+# With --show-other-pos the env adds two more scalars per other agent, so
+# the count comes from the env (env.num_scalars) wherever the split between
+# scalars and messages matters. NUM_SCALARS stays the base count.
 
 
-def pos_onehot(vec, width, height):
-  """The position in packed observations, vec (n, >= 2) with x / width and
-  y / height first, as (n, width + height): one-hot column, then one-hot
-  row. The division is undone by rounding: cutting the product off instead
-  can land one cell low."""
-  x = jnp.round(vec[:, 0] * width).astype(jnp.int32)
-  y = jnp.round(vec[:, 1] * height).astype(jnp.int32)
+def pos_onehot(vec, width, height, offset=0):
+  """A position in packed observations, vec (n, >= offset + 2) with x /
+  width and y / height at `offset`, as (n, width + height): one-hot column,
+  then one-hot row. The division is undone by rounding: cutting the product
+  off instead can land one cell low."""
+  x = jnp.round(vec[:, offset] * width).astype(jnp.int32)
+  y = jnp.round(vec[:, offset + 1] * height).astype(jnp.int32)
   return jnp.concatenate([jax.nn.one_hot(x, width), jax.nn.one_hot(y, height)], -1)
 
 
@@ -141,13 +147,17 @@ class ActorCritic(nn.Module):
   (n, hidden). `reset` (n,) marks rows whose state is zeroed before this
   step. Without the LSTM, carry and reset pass through unused.
   use_view=False leaves the convolutions out (for a game whose view is
-  empty). grid=(width, height) adds the position as one-hot column and row."""
+  empty). grid=(width, height) adds the position as one-hot column and row,
+  and does the same for any other-agent positions the env supplies.
+  num_scalars is where the messages start in obs["vec"]; it grows past
+  NUM_SCALARS when the env is built with show_other_pos."""
   num_actions: int
   vocab: int
   lstm: bool = False
   hidden: int = 128
   use_view: bool = True
   grid: tuple = ()
+  num_scalars: int = NUM_SCALARS
 
   @nn.compact
   def __call__(self, carry, obs, reset):
@@ -157,10 +167,11 @@ class ActorCritic(nn.Module):
       x = nn.relu(nn.Conv(16, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
       x = nn.relu(nn.Conv(32, (3, 3), kernel_init=orthogonal(np.sqrt(2)))(x))
       parts.append(x.reshape((x.shape[0], -1)))
-    parts.append(vec[:, :NUM_SCALARS])
-    if self.grid:
-      parts.append(pos_onehot(vec, *self.grid))
-    msg = jax.nn.one_hot(vec[:, NUM_SCALARS:].astype(jnp.int32), self.vocab)
+    parts.append(vec[:, :self.num_scalars])
+    if self.grid:                       # own position, then any others given
+      for offset in [0, *range(NUM_SCALARS, self.num_scalars, 2)]:
+        parts.append(pos_onehot(vec, *self.grid, offset=offset))
+    msg = jax.nn.one_hot(vec[:, self.num_scalars:].astype(jnp.int32), self.vocab)
     parts.append(msg.reshape((msg.shape[0], -1)))
     x = jnp.concatenate(parts, -1)
     x = nn.relu(nn.Dense(128, kernel_init=orthogonal(np.sqrt(2)))(x))
@@ -181,7 +192,8 @@ def make_train(cfg):
       see_other=not cfg["hide_other"], num_agents=cfg["num_agents"],
       vocab=cfg["vocab"], slow_every=cfg["slow_every"],
       apple_spread=cfg["apple_spread"], wrap=not cfg["no_wrap"],
-      see_apples=not cfg["hide_apples"], payoff_mode=cfg.get("payoff_mode", "mixed"))
+      see_apples=not cfg["hide_apples"], payoff_mode=cfg.get("payoff_mode", "mixed"),
+      show_other_pos=cfg.get("show_other_pos", False))
   E, T, A = cfg["num_envs"], cfg["num_steps"], env.num_agents
   lstm, sep, stagger = cfg["lstm"], cfg["separate"], not cfg["no_stagger"]
   response_player = cfg.get("response_player")
@@ -201,8 +213,10 @@ def make_train(cfg):
   snapshot_slots = jnp.asarray(snapshot_slots)
   net = ActorCritic(env.num_actions, env.vocab, lstm=lstm, hidden=cfg["hidden"],
                     use_view=env.see_apples or env.see_other,
-                    grid=(env.width, env.height) if cfg["pos_onehot"] else ())
-  assert env.num_plain == A + NUM_SCALARS   # apple, others | scalars | messages
+                    grid=(env.width, env.height) if cfg["pos_onehot"] else (),
+                    num_scalars=env.num_scalars)
+  assert env.num_spatial == A              # apple, others | scalars | messages
+  assert env.num_plain == A + env.num_scalars
   tx = optax.chain(optax.clip_by_global_norm(cfg["max_grad_norm"]),
                    optax.adam(cfg["lr"], eps=1e-5))
   tm = lambda x: jnp.swapaxes(x, 0, 1)      # (n, L, ...) <-> (L, n, ...)
@@ -219,7 +233,7 @@ def make_train(cfg):
   def pack_game(obs):
     packed = pack(obs)
     if mask_incoming:
-      packed["vec"] = packed["vec"].at[:, response_player, NUM_SCALARS:].set(NO_MSG)
+      packed["vec"] = packed["vec"].at[:, response_player, env.num_scalars:].set(NO_MSG)
     return packed
 
   def init(rng):
@@ -447,10 +461,10 @@ def make_train(cfg):
     before it, for the same agent and sender. 2: every agent gets "no
     message"."""
     vec = obs["vec"]
-    msg = vec[..., NUM_SCALARS:]
+    msg = vec[..., env.num_scalars:]
     msg = jnp.where(mode == 1, jnp.roll(msg, 1, axis=0),
                     jnp.where(mode == 2, float(NO_MSG), msg))
-    return dict(obs, vec=jnp.concatenate([vec[..., :NUM_SCALARS], msg], -1))
+    return dict(obs, vec=jnp.concatenate([vec[..., :env.num_scalars], msg], -1))
 
   def evaluate(params, rng, comm_mode, random_act):
     """`eval_episodes` whole episodes in each of E envs, sampled actions.
@@ -550,6 +564,7 @@ DEFAULTS = dict(
     max_steps=50, no_comm=False, hide_other=False,
     num_agents=2, vocab=16, slow_every=1, apple_spread=0.0,
     no_wrap=False, hide_apples=False, pos_onehot=False, payoff_mode="mixed",
+    show_other_pos=False,
     lstm=False, hidden=128, separate=False, no_stagger=False,
     eval_episodes=4, checkpoints=0,
 )

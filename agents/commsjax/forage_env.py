@@ -98,11 +98,18 @@ def decode_action(action, vocab):
   return action // vocab, action % vocab
 
 
-def channel_names(num_agents):
-  """Observation channels, in order, for a game of `num_agents` agents."""
+def channel_names(num_agents, show_other_pos=False):
+  """Observation channels, in order, for a game of `num_agents` agents.
+  show_other_pos adds each other agent's position next to the scalars, so
+  it reaches the network the same way the agent's own position does and
+  not through the view."""
   others = range(1, num_agents)
+  other_pos = ()
+  if show_other_pos:
+    other_pos = tuple(name for j in others
+                      for name in (f"other_{j}_x", f"other_{j}_y"))
   return ("apple", *(f"other_{j}" for j in others), "pos_x", "pos_y",
-          "can_move", "speed", *(f"msg_{j}" for j in others))
+          "can_move", "speed", *other_pos, *(f"msg_{j}" for j in others))
 
 
 class State(NamedTuple):
@@ -119,7 +126,8 @@ class ForageCommsEnv:
   def __init__(self, height=40, width=40, apple_prob=0.2, view_radius=3,
                eat_radius=1, reward=1.0, max_steps=50, comm_enabled=True,
                see_other=True, num_agents=2, vocab=16, slow_every=1,
-               apple_spread=0.0, wrap=True, see_apples=True, payoff_mode="mixed"):
+               apple_spread=0.0, wrap=True, see_apples=True, payoff_mode="mixed",
+               show_other_pos=False):
     """comm_enabled=False removes the channel: every agent receives -1 (no
     message) whatever is sent. Observation and action spaces are unchanged,
     so the same network trains as a no-communication baseline.
@@ -128,6 +136,10 @@ class ForageCommsEnv:
     observation shape is the same either way. see_apples=False does the
     same to the apple channel. With both False an agent is given only its
     own position, can_move, speed and the messages.
+    show_other_pos=True adds every other agent's position to the scalars,
+    whatever see_other and the view radius are. It is the oracle against
+    which a learned channel is measured: what an agent could do if it were
+    told what the messages might carry.
     wrap=False puts walls round the grid."""
     if payoff_mode not in ("mixed", "common", "zero-sum"):
       raise ValueError("payoff_mode must be mixed, common, or zero-sum")
@@ -153,10 +165,14 @@ class ForageCommsEnv:
     self.slow_every = slow_every
     self.wrap = wrap
     self.see_apples = see_apples
+    self.show_other_pos = show_other_pos
     self.num_actions = NUM_MOVES * vocab
     self.view_size = 2 * view_radius + 1
-    self.channels = channel_names(num_agents)
+    self.channels = channel_names(num_agents, show_other_pos)
     self.num_plain = self.channels.index("msg_1")
+    # Planes that vary from cell to cell; the rest are one value each.
+    self.num_spatial = self.channels.index("pos_x")
+    self.num_scalars = self.num_plain - self.num_spatial
     self.obs_shape = (self.view_size, self.view_size, len(self.channels))
     # Steps between moves, per agent: slow_every for agent 0, 1 for the rest.
     self._period = np.array([slow_every] + [1] * (num_agents - 1), np.int32)
@@ -257,6 +273,10 @@ class ForageCommsEnv:
         planes.append(jnp.zeros(shape, jnp.float32))
     planes += [full(p[0] / self.width), full(p[1] / self.height),
                full((state.t % self._period[a]) == 0), full(self._speed[a])]
+    if self.show_other_pos:              # scaled as the agent's own position is
+      for j in range(1, n):
+        o = state.pos[(a + j) % n]
+        planes += [full(o[0] / self.width), full(o[1] / self.height)]
     planes += [full(state.msg[(a + j) % n]) for j in range(1, n)]
     return jnp.stack(planes, -1)
 
