@@ -219,16 +219,16 @@ All commands were run from the repository root on klone. Abbreviations:
 | 43908640 | Completed | 00:28:48 | gpu-l40s, sewoong | `sbatch --time=01:15:00 $X/joint.sbatch --init $H --out $R/pool-voi --warmup 1 --total-steps 5e7 --choice-inputs voi` | E3e part 1: scripted senders only; the choice sees the model's estimate of VoI alone |
 | 43908641 | Completed | 00:29:09 | gpu-l40s, sewoong | `sbatch --time=01:15:00 $X/joint.sbatch --init $H --out $R/pool-model --warmup 1 --total-steps 5e7 --choice-inputs model` | E3e part 1: scripted senders only; the choice sees all of the model's output, no counts |
 | 43908642 | Completed | 00:27:46 | gpu-l40s, sewoong | `sbatch --time=01:15:00 $X/joint.sbatch --init $H --out $R/pool-both --warmup 1 --total-steps 5e7 --choice-inputs both` | E3e part 1: scripted senders only; the choice sees counts and model output |
-| 43908804 | Completed | 00:05:47 | gpu-l40s, sewoong | `sbatch --time=00:30:00 $X/joint.sbatch --init $H --out $R/rule-smoke --total-steps 4e6 --eval-matches 8 --match-len 500 --threshold 0.1` | short run to confirm the credibility rule runs end to end; far too short to judge |
+| 43908804 | Completed | 00:05:47 | gpu-l40s, sewoong | `sbatch --time=00:30:00 $X/joint.sbatch --init $H --out $R/rule-smoke --total-steps 4e6 --eval-matches 8 --match-len 500 --threshold 0.1` | short run to confirm the predicted-credibility rule runs end to end; far too short to judge |
 | 43908805 | Completed | 00:05:19 | gpu-l40s, sewoong | the same with `--out $R/rule-smoke-resume --resume-listening` | the same for the rule that listens again |
-| 43909635 | Completed | 01:08:34 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0-final --threshold 0` | E3e part 2: credibility rule at threshold 0 against a learning sender; ignoring is final for the match |
-| 43909636 | Completed | 01:07:10 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0-resume --threshold 0 --resume-listening` | E3e part 2: credibility rule at threshold 0 against a learning sender; the receiver listens again when the credibility recovers |
-| 43909637 | Completed | 01:08:38 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.1-final --threshold 0.1` | E3e part 2: credibility rule at threshold 0.1 against a learning sender; ignoring is final for the match |
-| 43909638 | Completed | 01:08:14 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.1-resume --threshold 0.1 --resume-listening` | E3e part 2: credibility rule at threshold 0.1 against a learning sender; the receiver listens again when the credibility recovers |
-| 43909639 | Completed | 01:06:58 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.2-final --threshold 0.2` | E3e part 2: credibility rule at threshold 0.2 against a learning sender; ignoring is final for the match |
-| 43909640 | Completed | 01:08:04 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.2-resume --threshold 0.2 --resume-listening` | E3e part 2: credibility rule at threshold 0.2 against a learning sender; the receiver listens again when the credibility recovers |
-| 43909641 | Completed | 01:09:47 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.3-final --threshold 0.3` | E3e part 2: credibility rule at threshold 0.3 against a learning sender; ignoring is final for the match |
-| 43909642 | Completed | 01:05:50 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.3-resume --threshold 0.3 --resume-listening` | E3e part 2: credibility rule at threshold 0.3 against a learning sender; the receiver listens again when the credibility recovers |
+| 43909635 | Completed | 01:08:34 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0-final --threshold 0` | E3e part 2: predicted-credibility rule at threshold 0 against a learning sender; ignoring is final for the match |
+| 43909636 | Completed | 01:07:10 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0-resume --threshold 0 --resume-listening` | E3e part 2: predicted-credibility rule at threshold 0 against a learning sender; the receiver listens again when the credibility recovers |
+| 43909637 | Completed | 01:08:38 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.1-final --threshold 0.1` | E3e part 2: predicted-credibility rule at threshold 0.1 against a learning sender; ignoring is final for the match |
+| 43909638 | Completed | 01:08:14 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.1-resume --threshold 0.1 --resume-listening` | E3e part 2: predicted-credibility rule at threshold 0.1 against a learning sender; the receiver listens again when the credibility recovers |
+| 43909639 | Completed | 01:06:58 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.2-final --threshold 0.2` | E3e part 2: predicted-credibility rule at threshold 0.2 against a learning sender; ignoring is final for the match |
+| 43909640 | Completed | 01:08:04 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.2-resume --threshold 0.2 --resume-listening` | E3e part 2: predicted-credibility rule at threshold 0.2 against a learning sender; the receiver listens again when the credibility recovers |
+| 43909641 | Completed | 01:09:47 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.3-final --threshold 0.3` | E3e part 2: predicted-credibility rule at threshold 0.3 against a learning sender; ignoring is final for the match |
+| 43909642 | Completed | 01:05:50 | gpu-l40s, sewoong | `sbatch --time=02:30:00 $X/joint.sbatch --init $H --out $R/rule-k0.3-resume --threshold 0.3 --resume-listening` | E3e part 2: predicted-credibility rule at threshold 0.3 against a learning sender; the receiver listens again when the credibility recovers |
 
 The rows from 43900471 on are the follow-up batch of 2026-12-06: longer and shorter matches (`--match-len`), bonuses 0.8 to 3 with rule-off controls (`--sender-bias`), two more training seeds (`--seed`), and scripted senders for each new match length and bonus. Jobs on gpu-a40 took about 75 minutes per 1e8 steps, against 50 on gpu-l40s.
 
@@ -315,7 +315,7 @@ python "$X/forecast_across_games.py" --foraging "$FORAGING_REPLAY_JSON" --out ac
 For the last command, use `response-with-history.json` from the
 `forage_listening` experiment on the foraging results branch.
 
-Diagnostic runs for the threshold rule (2026-12-07): why do most senders stay honest against the credibility rule?
+Diagnostic runs for the threshold rule (2026-12-07): why do most senders stay honest against the predicted-credibility rule?
 Same settings as `rule-k0-final`, one change each.
 
 | Job | Command | Status |
@@ -323,7 +323,7 @@ Same settings as `rule-k0-final`, one change each.
 | 43911410 | `sbatch --time=02:30:00 agents/experiments/commsjax/joint.sbatch --init $H --out $R/rule-k0-final-measured --threshold 0 --rule-on measured` (the rule uses the gain measured in listened episodes, as in match.py) | Completed, 01:08:14 |
 | 43911411 | `sbatch --time=02:30:00 agents/experiments/commsjax/joint.sbatch --init $H --out $R/rule-k0-final-lastbit --threshold 0 --message last` (the message is the bit the receiver saw before its final move) | Completed, 01:08:33 |
 
-Credibility rule against measured-gain rule (plan E3e, follow-up of 2026-12-07). `C="--init $H --threshold 0 --message last"`;
+Predicted-credibility rule against observed-credibility rule (plan E3e, follow-up of 2026-12-07). `C="--init $H --threshold 0 --message last"`;
 all with `sbatch --time=02:30:00 agents/experiments/commsjax/joint.sbatch $C ...`. Seed 0 of the credibility arm is job 43911411 (`rule-k0-final-lastbit`).
 
 | Job | Arguments after $C | Status |

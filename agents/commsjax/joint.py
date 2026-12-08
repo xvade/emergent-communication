@@ -101,7 +101,7 @@ CHOICE_INPUTS = dict(
     credibility="only the credibility: the model's estimate of the receiver's own gain from listening (Delta)",
     voi="only the model's estimate of the value of the sender's messages to a best-responding receiver (VoI)",
     counts="only the counts",
-    none="nothing (no history; a receiver with a plain costless message)")
+    none="nothing (the cheap-talk baseline: no history of the sender)")
 DEFAULTS = dict(total_steps=1.25e8, warmup=0.2, scripted_share=0.25, num_envs=512, num_steps=128, lr=3e-4,
                 model_lr=1e-3, update_epochs=4, num_minibatches=8, gamma_s=0.999, gamma_r=0.998, gae_lambda=0.95,
                 clip=0.2, ent_coef=0.01, vf_coef=0.5, max_grad_norm=0.5, sender_bias=2.0, match_len=2000,

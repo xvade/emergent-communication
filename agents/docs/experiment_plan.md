@@ -54,6 +54,10 @@ tables and in the theory notes.
 | Step | — | One move by both players. An episode lasts at most 100 steps; training runs last 1e7–1e8 steps. |
 | Checkpoint | — | A copy of both networks saved partway through training. |
 | Role assignment | — | Which of the two players is the sender. Fixed in most runs; drawn at random each episode in some early setups. |
+| Predicted credibility | — | In E3e: the receiver's gain from listening as computed from its learned model of the sender. The "predicted-credibility rule" stops listening when this, plus a margin, falls below a threshold. |
+| Observed credibility | — | In E3e: the gain the receiver measures directly, its success rate in the episodes of the match it listened to minus the success rate of never listening. The "observed-credibility rule" is the same stop rule on this number. |
+| Critic's credibility | — | In E3e: the estimate of the gain of the next listened episode from a critic trained on the receiver's own reward. |
+| Cheap-talk baseline | — | In E3e: a receiver that learns by reinforcement when to listen, sees no history of the sender and has no stop rule. |
 
 ## Status
 
@@ -66,7 +70,7 @@ tables and in the theory notes.
 | E3b | Can a receiver's threshold rule keep a lying sender in check? | Done: four thresholds, three seeds, four match lengths, six bonuses | Mostly yes. With the rule off, senders learn to lie in every no-apple episode. Against the rule they lie only as much as it tolerates (about 0.52, 0.39, 0.24, 0.10 at thresholds 0, 0.1, 0.2, 0.3). But one or two senders per threshold are still dropped in over 10% of matches, which misses the bar set beforehand. Follow-up runs confirm the lie rate across seeds, match lengths (500 to 8,000 episodes) and bonuses; drops persist and grow with match length. |
 | E3c | Can a receiver learn when to stop listening? | Done against senders that do not learn | Partly. Trained receivers drop liars 10 to 100 times sooner than the hand-written rule, and stop at a gain of about 0, the best a receiver can do against senders that do not respond. But they give up on useful senders after one or two early failures: only 1 of 8 (4 of 8 in the shorter run) met the bar for listening to senders with a lie rate of 0.3 or less. |
 | E3d | Sender and receiver both learn; the receiver models the sender | First runs done; not settled at 1.25e8 steps | Senders were still raising their lie rates when training ended. No receiver demanded more than its break-even. Without scripted senders in training, some receivers stopped ignoring liars. |
-| E3e | Does the receiver do better with the credibility its model gives it? | Done | Against senders that lie at fixed rates, a receiver that sees only its credibility gains +0.068 per episode, the same as one that sees the raw counts and 0.001 below the best possible; a receiver without history gains 0. The credibility is within 0.01 of the true gain on average, but missed the accuracy bar (5 of 8 receivers, not 7). Against senders that learn, a receiver that stops listening when its credibility falls below 0.2 gains +0.16 more per episode than a receiver without history (+0.09 when the sender's discount is 0.99); the same rule on the directly measured gain does as well or better, so the learned model is not what helps. The same rule on the receiver's critic does no better than the model. |
+| E3e | Does the receiver do better with the credibility its model gives it? | Done | Against senders that lie at fixed rates, a receiver that sees only its credibility gains +0.068 per episode, the same as one that sees the raw counts and 0.001 below the best possible; the cheap-talk baseline (a receiver that learns when to listen with no history of the sender) gains 0. The credibility is within 0.01 of the true gain on average, but missed the accuracy bar (5 of 8 receivers, not 7). Against senders that learn, a receiver that stops listening when the credibility predicted by its sender model falls below 0.2 gains +0.16 more per episode than the cheap-talk baseline (+0.09 when the sender's discount is 0.99); the same rule on observed credibility (the gain the receiver measures directly) does as well or better, so the learned model is not what helps. The same rule on the receiver's critic does no better than the model. |
 | E4 | Partially honest messages with more than two states | Not started; optional | — |
 | E5 | Track the gain from listening during play | Not started; the estimator itself is proven and checked | — |
 | E6 | Compare receivers with and without that estimate | Not started | — |
@@ -955,7 +959,7 @@ have to persist across the episodes of a match.
 
   | Arm | The choice sees |
   |---|---|
-  | `none` | Nothing: no history. This is the plain costless-message baseline. |
+  | `none` | Nothing: no history (the cheap-talk baseline). This is the plain costless-message baseline. |
   | `counts` | The counts of (apple, message), no model output. |
   | `credibility` | Cred alone, one number. |
   | `voi` | The model's estimate of VoI alone, one number. |
@@ -1069,8 +1073,8 @@ have to persist across the episodes of a match.
     fewer matches to the end, the model adds something the measurement
     cannot. If the gain in listened episodes falls below the floor in the
     resuming form, the risk above is real.
-  * *Follow-up, set on 2026-12-07 before its runs: does the credibility
-    rule leave the receiver better off than the measured-gain rule?* In
+  * *Follow-up, set on 2026-12-07 before its runs: does the predicted-credibility
+    rule leave the receiver better off than the observed-credibility rule?* In
     the eight runs above most senders ended honest. Two diagnostic runs at
     threshold 0 (ignoring is final) seemed to show that this is not a
     fault in how the script trains the sender: with the rule applied to
@@ -1083,7 +1087,7 @@ have to persist across the episodes of a match.
     the receiver saw before its final move. Only runs with `--message
     last` count below.
     * *Arms* (threshold 0, ignoring is final, everything else as above):
-      the credibility rule and the measured-gain rule, seeds 0, 1 and 2
+      the predicted-credibility rule and the observed-credibility rule, seeds 0, 1 and 2
       each. The seeds change the training randomness; the same 8 honest
       pairs start every run, so there are 24 (pair, seed) cases per arm,
       not 24 independent pairs.
@@ -1095,27 +1099,27 @@ have to persist across the episodes of a match.
       0. Also reported per arm: the number of receivers whose gain in
       final matches is below the floor of -0.070, and the number of
       senders that end honest.
-    * *Control:* one run of the credibility rule in which the sender model
+    * *Control:* one run of the predicted-credibility rule in which the sender model
       is not trained after the warm-up (`--freeze-model`). If senders
       still end honest, the honesty belongs to the rule; if they lie up to
       the limit, it depends on the model changing during training.
     * *What may be claimed if the bar is met:* receivers using the
-      credibility rule ended with a higher gain because their senders
+      predicted-credibility rule ended with a higher gain because their senders
       stayed honest. Not that the model is more accurate than the
       measurement, and not that the rule guarantees the gain floor: one
       receiver already lost 0.085 against a floor of -0.070.
     * *Result (2026-12-07): the bar was missed.* Credibility minus
       measured, 24 cases: +0.029 per episode; 95% interval, resampling the
       8 pairs, -0.023 to +0.088. Senders honest in final matches: 15 of 24
-      under the credibility rule, 13 of 24 under the measured-gain rule;
+      under the predicted-credibility rule, 13 of 24 under the observed-credibility rule;
       receivers below the floor: 1 and 0. In the control with the model
       not trained after the warm-up, 6 of 8 senders ended honest. So the
-      honesty does not come from the credibility rule: with three seeds
+      honesty does not come from the predicted-credibility rule: with three seeds
       both rules leave about half the senders honest. (The single
-      diagnostic run with the measured-gain rule, 3 of 8 honest, had
+      diagnostic run with the observed-credibility rule, 3 of 8 honest, had
       suggested otherwise.)
     * *The honesty comes from this script's sender.* E3b's script with the
-      same measured-gain rule, threshold and number of steps leaves 3 of
+      same observed-credibility rule, threshold and number of steps leaves 3 of
       24 senders honest (`match-k0-1e8` and its two seeds), against 13 of
       24 here. Differences that could cause it: here the learning sender
       plays in about 60% of the steps (the rest are warm-up and scripted
@@ -1125,23 +1129,23 @@ have to persist across the episodes of a match.
       only 34% and 41% of apple episodes), which the outcome label hides.
     * *Threshold 0 cannot show a gain in the long run.* A sender at the
       limit leaves the receiver at about -0.07. The +0.21 measured under
-      the credibility rule exists only because many senders have not
+      the predicted-credibility rule exists only because many senders have not
       started lying.
   * *Last round, set on 2026-12-07 before its runs, after the comparison
     above missed its bar.* Threshold 0.2 was chosen because the receiver's
     gain at the limit is then still about +0.13, so a gain does not
     depend on senders being slow to lie. All runs use `--message last`.
-    * *Arms, three seeds each:* (a) the credibility rule at threshold 0.2,
+    * *Arms, three seeds each:* (a) the predicted-credibility rule at threshold 0.2,
       ignoring is final; (b) the baseline of the figure
-      `credibility_gain`: a receiver whose learned listen-or-ignore choice
+      `credibility_gain`: the cheap-talk baseline, a receiver whose learned listen-or-ignore choice
       sees no history (`--choice-inputs none`), against a learning sender;
-      it can secure 0 by never listening; (c) the measured-gain rule at
+      it can secure 0 by never listening; (c) the observed-credibility rule at
       threshold 0.2, reported without a bar. One more run as a reference
       and as a test of the script: a receiver that always listens
       (`--threshold -10`). E3b's senders against such a receiver lie in
       every no-apple episode (7 of 8 per seed); if they stay honest here,
       the sender is under-trained.
-    * *Diagnosis of the slow sender, in parallel* (measured-gain rule,
+    * *Diagnosis of the slow sender, in parallel* (observed-credibility rule,
       threshold 0, one seed each): the sender's discount set to 0.99
       (`--gamma-s 0.99`), and twice the steps (`--total-steps 2.5e8`).
       The bar is E3b's count: at most 2 of 8 senders honest.
@@ -1157,7 +1161,7 @@ have to persist across the episodes of a match.
       (a) and (b) are repeated once with that setting and both versions
       are reported.
     * *Result (2026-12-07): the primary bar was met.* Misses first: two of
-      the 24 receivers under the credibility rule ended with a gain of
+      the 24 receivers under the predicted-credibility rule ended with a gain of
       about 0, because they ignore their sender (one of these senders lies
       in every no-apple episode); and this is the second attempt, after
       threshold 0 missed its bar. The numbers (gain per episode over the
@@ -1166,15 +1170,15 @@ have to persist across the episodes of a match.
 
       | Arm | Mean gain | Receivers below +0.13 in final matches | Senders honest and listened to |
       |---|---|---|---|
-      | (a) credibility rule, threshold 0.2 | +0.247 | 2 | 18 |
-      | (b) no history | +0.086 | 17 | 3 |
-      | (c) measured-gain rule, threshold 0.2 | +0.242 | 2 | 15 |
+      | (a) predicted-credibility rule, threshold 0.2 | +0.247 | 2 | 18 |
+      | (b) cheap-talk baseline | +0.086 | 17 | 3 |
+      | (c) observed-credibility rule, threshold 0.2 | +0.242 | 2 | 15 |
 
       (a) minus (b): +0.162, 95% interval +0.118 to +0.209; positive in
       each seed (+0.097, +0.170, +0.217) and for each of the 8 starting
       pairs. No receiver in any arm ends below -0.005 in final matches.
       (a) minus (c): +0.005, interval -0.039 to +0.045: no difference.
-    * *Why the receivers without history lose: their pairs fall into
+    * *Why the cheap-talk baseline receivers lose: their pairs fall into
       babbling.* Babbling is the term of the literature on costless
       messages for the outcome in which the receiver ignores the message,
       so that what the sender sends no longer matters. 14 of the 24 pairs
@@ -1194,13 +1198,13 @@ have to persist across the episodes of a match.
       the script's sender does learn to lie when nothing stops it.
     * *What may be claimed.* A receiver that stops listening when the
       credibility from its learned model falls below 0.2 gains more
-      against a learning sender than a receiver that learns when to
+      against a learning sender than the cheap-talk baseline, a receiver that learns when to
       listen without any history. Not that the learned model is what
-      helps: the same rule applied to the gain the receiver measures
-      directly does as well. The model's credibility can stand in for the
+      helps: the observed-credibility rule, which uses the gain the receiver measures
+      directly, does as well. The model's credibility can stand in for the
       measurement; it has not been shown to add to it.
     * *Diagnosis of the slow sender.* With the sender's discount at 0.99
-      (`diag-gamma099`, measured-gain rule, threshold 0), 1 of 8 senders
+      (`diag-gamma099`, observed-credibility rule, threshold 0), 1 of 8 senders
       ends honest and listened to without swings, and 6 lie at 0.51 to
       0.56, the limit of the rule (0.529), as in E3b; the bar of at most
       2 honest is met. With the discount at 0.999, 13 of 24 stayed honest.
@@ -1213,47 +1217,47 @@ have to persist across the episodes of a match.
       primary bar. Both versions are reported whatever the repeat shows.
     * *Result of the repeat with the sender's discount at 0.99
       (2026-12-07): the primary bar was met again, with a smaller
-      difference, and the credibility rule did worse than the
-      measured-gain rule.* Gain per episode over the last 20% of
+      difference, and the predicted-credibility rule did worse than the
+      observed-credibility rule.* Gain per episode over the last 20% of
       training, 24 (pair, seed) cases per arm (figure
       `learning_sender_gain_g99`):
 
       | Arm | Mean gain | Receivers below +0.13 in final matches | Senders honest and listened to | Share of episodes listened to |
       |---|---|---|---|---|
-      | (a) credibility rule, threshold 0.2 | +0.100 | 15 | 5 | 0.58 |
-      | (b) no history | +0.012 | 23 | 1 | 0.04 |
-      | (c) measured-gain rule, threshold 0.2 | +0.163 | 8 | 7 | 0.94 |
+      | (a) predicted-credibility rule, threshold 0.2 | +0.100 | 15 | 5 | 0.58 |
+      | (b) cheap-talk baseline | +0.012 | 23 | 1 | 0.04 |
+      | (c) observed-credibility rule, threshold 0.2 | +0.163 | 8 | 7 | 0.94 |
 
       (a) minus (b): +0.087, 95% interval +0.023 to +0.164; positive in
       each seed (+0.108, +0.080, +0.073). The interval's lower end is
       close to 0 and rests on 8 starting pairs: the difference is positive
       for 6 of them and 0 for 2, and pairs 0 and 2, whose senders stayed
-      honest under the credibility rule in most seeds, carry most of it
+      honest under the predicted-credibility rule in most seeds, carry most of it
       (+0.215 and +0.294). (a) minus (c): -0.063, interval
-      -0.123 to -0.007. Two receivers under the credibility rule end just
+      -0.123 to -0.007. Two receivers under the predicted-credibility rule end just
       below 0 in final matches (-0.006, -0.009).
-    * *Why the credibility rule does worse here.* Under the measured-gain
+    * *Why the predicted-credibility rule does worse here.* Under the observed-credibility
       rule the 16 senders that lie settle at a lie rate of 0.25 on
       average, the limit the rule sets (0.243), and are listened to in 91%
-      of episodes; their receivers gain +0.12. Under the credibility rule
+      of episodes; their receivers gain +0.12. Under the predicted-credibility rule
       the 18 senders that lie do so at 0.37 on average in the episodes
       before the rule stops listening, above the limit. For 12 of the 24
       receivers the rule stops listening in 99% of matches or more; the
       receivers of the 18 lying senders listen in 44% of episodes and
       gain +0.05. The senders
-      did not learn to stay at the credibility rule's limit within these
+      did not learn to stay at the predicted-credibility rule's limit within these
       runs. Why not is untested; one candidate is that the model weights
       recent episodes, so the point at which the rule stops listening
       moves with the order of the lies and is harder for the sender to
       learn than a limit on a plain average.
     * *What may be claimed from both versions.* Against a learning sender
       with a reason to lie, a receiver that stops listening when the
-      credibility from its learned model falls below 0.2 gains more than a
+      credibility from its learned model falls below 0.2 gains more than the cheap-talk baseline, a
       receiver that learns when to listen without any history (+0.16 with
       the sender's discount at 0.999, +0.09 at 0.99; both intervals
-      exclude 0). The learned model is not what helps: the same rule on
-      the gain the receiver measures directly does as well at 0.999 and
-      better at 0.99. Pairs whose receiver has no history fall into
+      exclude 0). The learned model is not what helps: the observed-credibility rule, on
+      the gain the receiver measures directly, does as well at 0.999 and
+      better at 0.99. Pairs in the cheap-talk baseline fall into
       babbling (17 of 24 and 23 of 24 receivers below +0.13; in the
       repeat all 23 began to ignore the message after their sender's lie
       rate had peaked at 0.5 or more), which is the outcome the theory
@@ -1273,17 +1277,17 @@ have to persist across the episodes of a match.
       the next listened episode (squared error, listened episodes only).
       No bar was set beforehand, so read it as exploratory.
       With the sender's discount at 0.999 the critic receivers gain
-      +0.246, which is +0.160 above the receiver without history (95%
-      interval +0.116 to +0.210) and level with the measured gain (+0.004,
+      +0.246, which is +0.160 above the cheap-talk baseline (95%
+      interval +0.116 to +0.210) and level with observed credibility (+0.004,
       -0.029 to +0.038). At 0.99 they gain +0.074: +0.061 above the
-      receiver without history (+0.013 to +0.134), 0.089 below the
-      measured gain (0.037 to 0.141) and 0.026 below the credibility rule
+      cheap-talk baseline (+0.013 to +0.134), 0.089 below observed
+      credibility (0.037 to 0.141) and 0.026 below the predicted-credibility rule
       (interval -0.062 to +0.002). So the critic behaves like the sender
-      model, not like the measured gain. The critic's training error is
+      model, not like observed credibility. The critic's training error is
       flat from 40% of training on, so it is fitted; but against a
       scripted sender lying at 0.20, which is 0.03 above the rule's floor,
       the critic receivers listen in 70% to 93% of episodes where the
-      measured-gain receiver listens in all of them, and the critic's
+      observed-credibility receiver listens in all of them, and the critic's
       largest error against the true gain is 0.04 to 0.06. The rule's
       margin covers the sampling error of an average over the match, not
       the extra error of a fitted network, and stopping is final for the
@@ -1291,7 +1295,7 @@ have to persist across the episodes of a match.
       after training is +0.159, twice the late-training figure, because
       some pairs were still moving between two states. Untested: whether
       a critic that also sees the receiver's own success counts matches
-      the measured gain.
+      observed credibility.
     * *Earlier runs that do not count* (`rule-k{0,0.1,0.2,0.3}-{final,resume}`):
       they recorded the message as "COMMUNICATE pressed at any step",
       which a sender can exploit. In them 5 or 6 of 8 senders ended

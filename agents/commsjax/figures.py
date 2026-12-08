@@ -72,7 +72,7 @@ PNG and PDF. What a caption needs to say is listed here.
       The receiver's gain per episode against the sender's lie rate, same
       senders and matches. "uses its credibility": receivers whose
       listen-or-ignore choice sees only the credibility; line: mean of 8
-      receivers, band: lowest to highest receiver. "no history": receivers
+      receivers, band: lowest to highest receiver. "cheap-talk baseline": receivers
       trained the same way whose choice sees nothing (the plain
       costless-message baseline); mean of 8. "always listens": 0.3 - 0.7 x
       lie rate, the gain of following every message (measured within 0.001
@@ -426,7 +426,7 @@ def credibility_gain(results, out):
   g0 = np.array([e["scripted"]["gain"] for e in none[0]["eval"]])
   fig, ax = plt.subplots(figsize=SIZE)
   ax.plot(rates, P - (1 - P) * rates, color=INK, lw=1.4, ls=(0, (4, 2)), label="always listens", zorder=5)
-  ax.plot(rates, g0.mean(0), color=ORANGE, label="no history")
+  ax.plot(rates, g0.mean(0), color=ORANGE, label="cheap-talk baseline")
   ax.fill_between(rates, g.min(0), g.max(0), color=BLUE, alpha=0.18, lw=0)
   ax.plot(rates, g.mean(0), color=BLUE, label="uses its credibility")
   ax.set_xlim(0, 1)
@@ -435,14 +435,14 @@ def credibility_gain(results, out):
   ax.legend(loc="lower left")
   save(fig, out, "credibility_gain")
   print(f"  credibility_gain: mean over lie rates: credibility {g.mean():+.4f} (receivers {g.mean(1).min():+.4f} to "
-        f"{g.mean(1).max():+.4f}), no history {g0.mean():+.4f}, always listens {(P - (1 - P) * rates).mean():+.4f}, "
+        f"{g.mean(1).max():+.4f}), cheap-talk baseline {g0.mean():+.4f}, always listens {(P - (1 - P) * rates).mean():+.4f}, "
         f"best possible {np.maximum(P - (1 - P) * rates, 0).mean():+.4f}")
 
 GREEN = "#3a9a5c"
 PURPLE = "#8a5cc7"
 PER_UPDATE = 512 * 128                             # environment steps per training update in joint.py's default setting
-RULE_ARMS = (("credibility rule", BLUE, ("rule-k0-final-lastbit", "cmp-cred-s1", "cmp-cred-s2")),
-             ("measured-gain rule", ORANGE, ("cmp-meas-s0", "cmp-meas-s1", "cmp-meas-s2")))
+RULE_ARMS = (("predicted\ncredibility", BLUE, ("rule-k0-final-lastbit", "cmp-cred-s1", "cmp-cred-s2")),
+             ("observed\ncredibility", ORANGE, ("cmp-meas-s0", "cmp-meas-s1", "cmp-meas-s2")))
 FINAL_ARMS = (("predicted\ncredibility", BLUE, ("fin-cred-s0", "fin-cred-s1", "fin-cred-s2")),
               ("cheap-talk\nbaseline", ORANGE, ("fin-none-s0", "fin-none-s1", "fin-none-s2")),
               ("observed\ncredibility", GREEN, ("fin-meas-s0", "fin-meas-s1", "fin-meas-s2")),
@@ -525,12 +525,12 @@ def _arms(results, out, name, arms, floor, style="box"):
 
 
 def rule_gain(results, out):
-  """Threshold 0: credibility rule against measured-gain rule (plan E3e, follow-up; its bar was missed)."""
+  """Threshold 0: predicted credibility against observed credibility (plan E3e, follow-up; its bar was missed)."""
   _arms(results, out, "rule_gain", RULE_ARMS, -0.070)
 
 
 def learning_sender_gain(results, out):
-  """Threshold 0.2: credibility rule, no-history receiver, measured-gain rule (plan E3e, last round)."""
+  """Threshold 0.2: predicted credibility, cheap-talk baseline, observed credibility, critic's credibility (plan E3e, last round)."""
   _arms(results, out, "learning_sender_gain", FINAL_ARMS, 0.130)
 
 
