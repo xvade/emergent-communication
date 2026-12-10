@@ -1154,6 +1154,12 @@ scripted blind route (75), a scripted route with both spawn cells known (88)
 and the arithmetic bound (100), all hand-made. This run measures the ceiling
 instead, by giving each agent what the messages might carry.
 
+Why it matters: the gain from the channel means little without knowing how
+much a channel could add. The answer here is that the agents' own messages get
+42% of the way from no channel to full knowledge of the other's position. That
+ceiling is the scale against which VoI and L on this game, when they are
+measured, should be read.
+
 `--show-other-pos` adds every other agent's position to the scalars. It is
 not given through the view: experiment 3 runs `--view-radius 0` with both
 `--hide` flags, so the network has no convolutions, and `--view-radius 9`
@@ -1205,8 +1211,9 @@ What this run does not cover:
 * **It is a ceiling, not the value of information.** VoI asks what the best
   reply to a *frozen* partner earns. This asks what a pair earns when neither
   has to learn to talk. It bounds how much the messages could be worth; it
-  does not split the 7.8 into what the messages carry and what the partner
-  fails to use. That needs frozen-partner training (L).
+  does not split the 7.8 into what the messages carry (VoI) and what the
+  agent's own partner fails to use (L = VoI − Δ). That needs new partners
+  trained against frozen agents, as `payoff_response.py` does.
 * Whether 92.3 is where the oracle levels off. Its return was still rising at
   2e8 steps (46.0 at 1.4e8, 46.2 at 1.8e8, 46.1 at 2e8), as the channel runs
   were.
