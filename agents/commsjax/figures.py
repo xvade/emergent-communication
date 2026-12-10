@@ -374,6 +374,50 @@ def relearning(results, out, job="flip-43632928"):
   save(fig, out, "relearning_after_flip")
 
 
+def relearning_voi_loss(results, out, job="flip-43632928", j0=0.5):
+  """The relearning figure with the theory's quantities beside it: the
+  receiver's success rate, the value of the sender's signal (VoI) and the
+  loss L = VoI - gain, where gain = success rate - j0. The apple appears in
+  half of the episodes in these runs, so a receiver without the channel
+  succeeds in j0 = 0.5 of them.
+
+  The sender is frozen, so its VoI does not change during training. It is
+  measured per run as the best late success rate any receiver reached against
+  that sender (either line, last 10 updates) minus j0. That is a lower bound
+  on the VoI; it cannot exceed 1 - j0."""
+  f = os.path.join(results, job, "flip.npz")
+  if not os.path.exists(f):
+    return print(f"relearning_voi_loss: {f} not found; skipped")
+  z = np.load(f)
+  with open(os.path.join(results, job, "flip_summary.json")) as fh:
+    total = json.load(fh)["total_steps"]
+  modes = (("fresh-frozen", ORANGE, "untrained receiver"), ("mismatch-frozen", BLUE, "receiver that learned the opposite code"))
+  succ = {m: z[f"{m}/success"] for m, _, _ in modes}                       # [run, update]; row r has the same sender in both
+  voi = np.max([s[:, -10:].mean(1) for s in succ.values()], axis=0) - j0   # [run]
+  print(f"  relearning_voi_loss: VoI per run, lowest {voi.min():.3f}, median {np.median(voi):.3f}, highest {voi.max():.3f} "
+        f"(ceiling {1 - j0:.3f}); {len(voi)} runs")
+  fig, axs = plt.subplots(1, 3, figsize=(SIZE[0] * 2.4, SIZE[1] * 0.9), sharex=True)
+  for m, color, name in modes:
+    s = succ[m]
+    steps = (np.arange(s.shape[1]) + 1) * total / s.shape[1] / 1e6
+    panels = (s, np.repeat(voi[:, None], s.shape[1], 1), voi[:, None] - (s - j0))
+    for k, (ax, v) in enumerate(zip(axs, panels)):
+      lo, med, hi = np.percentile(v, [25, 50, 75], axis=0)
+      ax.fill_between(steps, lo, hi, color=color, alpha=0.18, lw=0)
+      # the two VoI lines coincide (same frozen senders): the first is dashed and drawn on top so both show
+      over = k == 1 and m == modes[0][0]
+      ax.plot(steps, med, color=color, label=name, ls=(0, (4, 4)) if over else "-", zorder=3 if over else 2)
+    print(f"  relearning_voi_loss: {name}: median loss at the first update {np.median(panels[2][:, 0]):.3f}, "
+          f"at 1e6 steps {np.median(panels[2][:, np.searchsorted(steps, 1.0)]):.3f}, at the end {np.median(panels[2][:, -1]):.3f}")
+  for ax, label, lim in zip(axs, ("Receiver's success rate", "Value of the signal (VoI)", "Loss (L = VoI − Δ)"),
+                            ((-0.02, 1.02), (-0.02, 1.02 - j0 + 0.1), (-0.05, 1.05))):
+    ax.set_xlim(0, 4); ax.set_ylim(*lim)
+    ax.set_xlabel("training steps (millions)")
+    ax.set_ylabel(label)
+  _legend_above(fig, axs[0])
+  save(fig, out, "relearning_voi_loss")
+
+
 def _pool(results, name):
   """Scores of a joint.py run against scripted lie rates: (summary, arrays), or None."""
   d = os.path.join(results, name)
@@ -680,6 +724,7 @@ FIGURES = dict(learning_sender_curves=learning_sender_curves, learning_sender_cu
                length_lie_rate=length_lie_rate, length_gain=length_gain, bonus_lie_rate=bonus_lie_rate,
                flip_delay=flip_delay, flip_vs_retraining=flip_vs_retraining,
                commitment_sender=commitment_sender, commitment_receiver=commitment_receiver, relearning=relearning,
+               relearning_voi_loss=relearning_voi_loss,
                credibility_estimate=credibility_estimate, credibility_gain=credibility_gain,
                rule_gain=rule_gain, learning_sender_gain=learning_sender_gain)
 
